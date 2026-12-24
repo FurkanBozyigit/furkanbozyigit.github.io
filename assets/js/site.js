@@ -454,21 +454,27 @@
   }
   FTB.cubuk();
 
-  // Telefonda sayfanın en altına inince tarayıcının alt çubuğunun arkası beyaz kalmasın: alt bilgi görünürken sayfanın zemini alt bilginin rengi olur
+  // Telefonda sayfa bitince tarayıcının alt çubuğunun arkasında boşluk kalır: sabit bir katman alt bilginin bittiği yerden ekranın altına kadar boyanır (css: html::after)
   const altBilgi = document.querySelector(".alt-bilgi");
-  if (altBilgi && "IntersectionObserver" in window) {
-    new IntersectionObserver(
-      (g) => {
-        let renk = "";
-        document.documentElement.classList.toggle("alt-dolu", g[g.length - 1].isIntersecting && telefon.matches);
-        if (g[g.length - 1].isIntersecting && telefon.matches) {
-          const c = getComputedStyle(altBilgi).backgroundColor;
-          if (c && !/transparent|rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(c)) renk = c;
-        }
-        document.documentElement.style.backgroundColor = renk;
-      },
-      { threshold: 0, rootMargin: "0px 0px -110px 0px" } // alt bilgi ekranın alt 110 pikselini tamamen kaplayınca
-    ).observe(altBilgi);
+  if (altBilgi) {
+    let altBeklemede = false;
+    let altSon = "";
+    const altKatman = () => {
+      altBeklemede = false;
+      const ust = telefon.matches ? Math.round(altBilgi.getBoundingClientRect().bottom) + "px" : "";
+      if (ust === altSon) return;
+      altSon = ust;
+      if (ust) document.documentElement.style.setProperty("--alt-ust", ust);
+      else document.documentElement.style.removeProperty("--alt-ust");
+    };
+    const altIste = () => {
+      if (altBeklemede) return;
+      altBeklemede = true;
+      requestAnimationFrame(altKatman);
+    };
+    addEventListener("scroll", altIste, { passive: true });
+    addEventListener("resize", altIste, { passive: true });
+    altKatman();
   }
 
   // Telefonda ana sayfa kapağına dokununca sayfa bir sonraki bölüme kayar

@@ -2184,24 +2184,21 @@ body[data-sayfa="hakkimda"] .alt-bilgi {
 }
 
 /* Telefonda sayfa bittikten sonra tarayıcının alt çubuğunun arkasında kalan boşluk, alt bilginin rengiyle dolsun.
-   Katman sabit ve içeriğin arkasında durur; alt bilgi alttaki 110 pikseli tamamen kapladığında (yani sayfa bitmeye yakınken) açılır. */
+   iPhone bu boşluğu sayfanın zemin rengiyle boyamıyor ama sabit katmanlar oraya ulaşıyor: katman, alt bilginin bittiği yerden
+   ekranın en altına kadar uzanır (site.js --alt-ust'ü ayarlar). Alt bilgi ekranın altını taşıyorsa katman yoktur. */
 @media (max-width: 809px) {
-  html::before {
+  html::after {
     content: "";
     position: fixed;
     left: 0;
     right: 0;
+    top: var(--alt-ust, 100%);
     bottom: 0;
-    height: 110px;
     background: #000;
-    z-index: -1;
+    z-index: 15;
     pointer-events: none;
-    opacity: 0;
   }
-  html.alt-dolu::before {
-    opacity: 1;
-  }
-  html:has(body[data-sayfa="ana"])::before {
+  html:has(body[data-sayfa="ana"])::after {
     background: var(--kapak-renk);
   }
 }
