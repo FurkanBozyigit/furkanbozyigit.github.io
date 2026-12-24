@@ -454,6 +454,22 @@
   }
   FTB.cubuk();
 
+  // Telefonda sayfanın en altına inince tarayıcının alt çubuğunun arkası beyaz kalmasın: alt bilgi görünürken sayfanın zemini alt bilginin rengi olur
+  const altBilgi = document.querySelector(".alt-bilgi");
+  if (altBilgi && "IntersectionObserver" in window) {
+    new IntersectionObserver(
+      (g) => {
+        let renk = "";
+        if (g[g.length - 1].isIntersecting && telefon.matches) {
+          const c = getComputedStyle(altBilgi).backgroundColor;
+          if (c && !/transparent|rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(c)) renk = c;
+        }
+        document.documentElement.style.backgroundColor = renk;
+      },
+      { threshold: 0 }
+    ).observe(altBilgi);
+  }
+
   // Telefonda ana sayfa kapağına dokununca sayfa bir sonraki bölüme kayar
   const anaKapak = document.querySelector(".kapak");
   if (anaKapak)
