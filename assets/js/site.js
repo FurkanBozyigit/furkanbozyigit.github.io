@@ -460,13 +460,14 @@
     new IntersectionObserver(
       (g) => {
         let renk = "";
+        document.documentElement.classList.toggle("alt-dolu", g[g.length - 1].isIntersecting && telefon.matches);
         if (g[g.length - 1].isIntersecting && telefon.matches) {
           const c = getComputedStyle(altBilgi).backgroundColor;
           if (c && !/transparent|rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(c)) renk = c;
         }
         document.documentElement.style.backgroundColor = renk;
       },
-      { threshold: 0 }
+      { threshold: 0, rootMargin: "0px 0px -110px 0px" } // alt bilgi ekranın alt 110 pikselini tamamen kaplayınca
     ).observe(altBilgi);
   }
 

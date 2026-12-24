@@ -2183,6 +2183,29 @@ body[data-sayfa="hakkimda"] .alt-bilgi {
   }
 }
 
+/* Telefonda sayfa bittikten sonra tarayıcının alt çubuğunun arkasında kalan boşluk, alt bilginin rengiyle dolsun.
+   Katman sabit ve içeriğin arkasında durur; alt bilgi alttaki 110 pikseli tamamen kapladığında (yani sayfa bitmeye yakınken) açılır. */
+@media (max-width: 809px) {
+  html::before {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 110px;
+    background: #000;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+  }
+  html.alt-dolu::before {
+    opacity: 1;
+  }
+  html:has(body[data-sayfa="ana"])::before {
+    background: var(--kapak-renk);
+  }
+}
+
 /* Çentikli telefon yan tutulunca içerik çentiğin altında kalmasın */
 body,
 .menu {
