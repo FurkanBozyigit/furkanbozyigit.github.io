@@ -2250,7 +2250,9 @@ body,
     text-align: left;
   }
   .kapak__ust-satir {
-    padding-left: 0.8vw;
+    align-self: stretch;
+    text-align: center;
+    padding-left: 2.6vw; /* yazı kutusu ile harflerin görünen ortası arasındaki farkı kapatır */
     font-size: clamp(11px, 3.45vw, 26px);
     line-height: 1.2;
     letter-spacing: 0.1em;
