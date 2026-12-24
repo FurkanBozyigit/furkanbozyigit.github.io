@@ -2018,59 +2018,37 @@ body[data-sayfa="hakkimda"] .alt-bilgi {
     visibility: visible;
     transition: none;
   }
-  /* Bulanıklık menü düğmesinin olduğu sağ üst köşeden sol alt köşeye yayılır.
-     Hareketi yalnızca transform yapar (ekran kartı halleder, JS her karede bir şey çizmez): geniş bir kare, sağ üst köşeye
-     yaslı, 225deg maskesi sabit. Kapalıyken köşeye doğru kaydırılmış durur, açılırken yerine gelir. */
+  /* Bulanıklık menü düğmesinin olduğu sağ üst köşeden sol alt köşeye yayılır */
   .tam-menu__bulanik {
     position: absolute;
     inset: -70px; /* bulanıklık ekranın kenarında kesilmesin */
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .tam-menu__bulanik::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: calc(100vw + 100vh + 280px);
-    height: calc(100vw + 100vh + 280px);
     background: rgba(0, 0, 0, 0.72);
     -webkit-backdrop-filter: blur(22px);
     backdrop-filter: blur(22px);
-    -webkit-mask-image: linear-gradient(225deg, #000 62%, transparent 78%);
-    mask-image: linear-gradient(225deg, #000 62%, transparent 78%);
-    transform: translate3d(80%, -80%, 0);
-    transition: transform 0.52s cubic-bezier(0.42, 0, 0.58, 1);
-    will-change: transform;
+    /* --p (0'dan 1'e) site.js'te değişir: ön çizgi sağ üst köşeden sol alt köşeye ilerler */
+    --p: 0;
+    /* 225deg: sağ üstten sol alta, tam 45 derece çapraz */
+    -webkit-mask-image: linear-gradient(225deg, #000 calc(var(--p) * 120% - 20%), transparent calc(var(--p) * 120%));
+    mask-image: linear-gradient(225deg, #000 calc(var(--p) * 120% - 20%), transparent calc(var(--p) * 120%));
   }
-  .tam-menu.acik .tam-menu__bulanik::before {
-    transform: none;
-    transition-duration: 0.95s;
-    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
-  }
-  body[data-sayfa="ana"] .tam-menu__bulanik::before {
-    background: rgba(4, 16, 18, 0.45);
-  }
-  /* Android'de bazı telefonlarda kayan maskeli bulanıklık takılıyor: orada bulanıklık yerinde belirir (yalnızca saydamlık değişir) */
-  .hafif-menu .tam-menu__bulanik::before {
-    width: 100%;
-    height: 100%;
+  .hafif-menu .tam-menu__bulanik {
     -webkit-mask-image: none;
     mask-image: none;
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    transform: none;
-    will-change: auto;
     opacity: 0;
     transition: opacity 0.3s ease;
   }
-  .hafif-menu .tam-menu.acik .tam-menu__bulanik::before {
+  .hafif-menu .tam-menu.acik .tam-menu__bulanik {
     opacity: 1;
     transition: opacity 0.45s ease;
   }
   .hafif-menu .tam-menu__baglanti,
   .hafif-menu .tam-menu__alt {
     filter: none !important;
+  }
+  body[data-sayfa="ana"] .tam-menu__bulanik {
+    background: rgba(4, 16, 18, 0.45);
   }
   .tam-menu__liste {
     position: absolute;

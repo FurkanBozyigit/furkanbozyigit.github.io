@@ -364,11 +364,31 @@
   const tamMenu = document.getElementById("tam-menu");
   const menuDugmesi = document.querySelector(".menu__ac");
   if (tamMenu && menuDugmesi) {
-    // Bulanıklık sağ üstten sol alta yayılarak açılır: hareketi CSS yapar (yalnızca transform), JS her karede bir şey çizmez
-    // Android'de bazı telefonlarda takıldığı için orada bulanıklık yerinde belirir (yalnızca saydamlık değişir)
-    if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("hafif-menu");
+    // Bulanıklık sağ üstten sol alta yayılarak açılır, kapanırken geri çekilir
+    const bulanik = tamMenu.querySelector(".tam-menu__bulanik");
+    // Android'de kayan maskeli bulanıklık bazı telefonlarda takılıyor: orada bulanıklık yerinde belirir (yalnızca saydamlık değişir)
+    const hafif = /Android/i.test(navigator.userAgent);
+    if (hafif) document.documentElement.classList.add("hafif-menu");
+    let ilerleme = 0;
+    let kare = 0;
+    const bulaniklastir = (hedef) => {
+      cancelAnimationFrame(kare);
+      if (hafif) return void bulanik.style.setProperty("--p", (ilerleme = hedef));
+      const bas = ilerleme;
+      const t0 = performance.now();
+      const sure = azHareket ? 1 : hedef ? 950 : 520;
+      const adim = (simdi) => {
+        const k = Math.min(1, (simdi - t0) / sure);
+        const e = hedef ? 1 - Math.pow(1 - k, 3) : k * k * (3 - 2 * k);
+        ilerleme = bas + (hedef - bas) * e;
+        bulanik.style.setProperty("--p", ilerleme.toFixed(4));
+        if (k < 1) kare = requestAnimationFrame(adim);
+      };
+      kare = requestAnimationFrame(adim);
+    };
     const menuyuAyarla = (acik) => {
       if (acik === menu.classList.contains("acik")) return;
+      bulaniklastir(acik ? 1 : 0);
       menu.classList.toggle("acik", acik);
       tamMenu.classList.toggle("acik", acik);
       tamMenu.inert = !acik;
