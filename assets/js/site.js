@@ -665,7 +665,7 @@
     // Android'de tarayıcı ya hiç izin istemez ya da sormadan "granted" döner; ikisinde de önce düğmeye dokunulmasını bekleriz
     const sor = () => (typeof izinIste === "function" ? izinIste.call(DeviceOrientationEvent) : Promise.resolve("granted"));
     const dugmeyiGoster = async () => {
-      if (!dugme || depo.oku("ftb-derinlik")) return;
+      if (!dugme) return;
       await bekle(600);
       dugme.hidden = false;
       dugme.addEventListener("click", () => {
@@ -677,7 +677,6 @@
           })
           .catch(() => {})
           .then(() => {
-            depo.yaz("ftb-derinlik", "1");
             dugme.classList.add("gitti");
             setTimeout(() => (dugme.hidden = true), 400);
           });
@@ -685,7 +684,12 @@
     };
     // Daha önce onaylandıysa Android'de doğrudan başlar; iPhone yeni sekmede dokunuş ister, o zaman düğme yine çıkar.
     // Düğme yalnızca telefon görünümünde var; Android tablette eğme doğrudan çalışır.
-    if (depo.oku("ftb-derinlik-onay", true) || !telefon.matches) sor().then((c) => c !== "denied" && dinle(), dugmeyiGoster);
+    // iPhone izni aynı sekmede hatırlayıp eğmeyi sessizce başlatabilir; düğme yine de her açılışta görünür (Android'de onay kalıcıysa gerek yok).
+    if (depo.oku("ftb-derinlik-onay", true) || !telefon.matches)
+      sor().then((c) => {
+        if (c !== "denied") dinle();
+        if (typeof izinIste === "function" && telefon.matches) dugmeyiGoster();
+      }, dugmeyiGoster);
     else dugmeyiGoster();
   }
 
