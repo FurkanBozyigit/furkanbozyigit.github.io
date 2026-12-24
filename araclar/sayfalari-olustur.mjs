@@ -141,8 +141,19 @@ function menu(kok, aktif) {
     ${sayfaBaglantilari(kok, aktif, ["galeri", "mikatia", "caravania", "hakkimda"], "menu__baglanti")}
     <div class="menu__dil"><button type="button" data-dil="tr" lang="tr">TR</button><span>/</span><button type="button" data-dil="en" lang="en">EN</button></div>
     <button class="ses-dugmesi" type="button" aria-label="Sesi aç"></button>
+    <button class="menu__dugme" type="button" aria-label="Menü" aria-expanded="false" aria-controls="tam-menu"><span></span><span></span><span></span></button>
   </div>
-</nav>`;
+</nav>
+<div class="tam-menu" id="tam-menu">
+  <div class="tam-menu__zemin"></div>
+  <nav class="tam-menu__liste" aria-label="Telefon menüsü">
+    ${aktif ? `<a class="tam-menu__baglanti" href="${kok}index.html">Anasayfa</a>` : `<a class="tam-menu__baglanti" href="#ana-sayfa" aria-current="page">Anasayfa</a>`}${sayfaBaglantilari(kok, aktif, ["galeri", "mikatia", "caravania", "hakkimda"], "tam-menu__baglanti")}
+  </nav>
+  <div class="tam-menu__alt">
+    <a href="${ARTSTATION}" target="_blank" rel="noopener">ArtStation ↗</a>
+    <div class="menu__dil"><button type="button" data-dil="tr" lang="tr">TR</button><span>/</span><button type="button" data-dil="en" lang="en">EN</button></div>
+  </div>
+</div>`;
 }
 
 const isiklar = (adet, boyut, parlaklik, ust, alt, tohum) =>
@@ -297,7 +308,7 @@ sayfa({
   <div class="katman kapak__yazi-katmani" data-derinlik="44" data-solma>
     <div class="kapak__yazi">
       <p class="kapak__ust-satir">2D Oyun Çizimi &amp; İllüstrasyonlar</p>
-      <h1 class="y-kapak kapak__baslik"><a href="${kok}konsept-art/index.html" data-gecis="portfolio">Portfolyo</a></h1>
+      <h1 class="y-kapak kapak__baslik"><a href="${kok}konsept-art/index.html" data-gecis="portfolio">Port<span class="kapak__satir">folyo</span></a></h1>
     </div>
   </div>
   <div class="katman" data-derinlik="120">${resim("5-on-sol.webp", " kapak__on-sol")}</div>
@@ -307,6 +318,7 @@ sayfa({
     <div class="geyik-kafa geyik-kafa--anne" data-pivot="0.5334,0.5778">${resim("4a-anne-bas.webp")}${resim("4c-anne-goz.webp", " anne-goz")}</div>
     <div class="geyik-kafa geyik-kafa--yavru" data-pivot="0.4254,0.7398">${resim("4b-yavru-bas.webp")}</div>
   </div>
+  <button class="kapak__egim" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2" transform="rotate(18 12 12)"/><path d="M3 9v6M21 9v6"/></svg><span>Derinlik için dokun</span></button>
   <div class="kapak__ipucu" aria-hidden="true"><span>Aşağı kaydır</span><span class="ipucu-cizgi"></span></div>
 </header>
 

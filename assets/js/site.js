@@ -318,7 +318,35 @@
     });
   }
 
-  /* ---------- Fare parallax'ı ---------- */
+  /* ---------- Telefonda tam ekran menü ---------- */
+
+  const tamMenu = document.getElementById("tam-menu");
+  const menuDugmesi = document.querySelector(".menu__dugme");
+  if (tamMenu && menuDugmesi) {
+    const arkadakiler = document.querySelectorAll("main, .alt-bilgi");
+    const dar = matchMedia("(max-width: 809px)");
+    const menuAyarla = (acik) => {
+      if (acik === tamMenu.classList.contains("acik")) return;
+      tamMenu.classList.toggle("acik", acik);
+      menu.classList.toggle("tam-acik", acik);
+      menuDugmesi.setAttribute("aria-expanded", String(acik));
+      menuDugmesi.setAttribute("aria-label", acik ? "Menüyü kapat" : "Menü");
+      arkadakiler.forEach((el) => (el.inert = acik));
+      document.documentElement.style.overflow = acik ? "hidden" : "";
+    };
+    menuDugmesi.addEventListener("click", () => menuAyarla(!tamMenu.classList.contains("acik")));
+    addEventListener("keydown", (e) => e.key === "Escape" && menuAyarla(false));
+    dar.addEventListener("change", () => menuAyarla(false));
+    addEventListener("pageshow", (e) => e.persisted && menuAyarla(false));
+    // Bulunulan sayfanın adına dokununca menü kapanır, sayfanın başına dönülür
+    tamMenu.querySelector('[aria-current="page"]')?.addEventListener("click", (e) => {
+      e.preventDefault();
+      menuAyarla(false);
+      scrollTo({ top: 0, behavior: azHareket ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- Fare (telefonda eğim) parallax'ı ---------- */
 
   const katmanlar = [...document.querySelectorAll("[data-derinlik]")].map((el) => ({
     el,
@@ -332,15 +360,73 @@
   }));
   let nx = 0;
   let ny = 0;
+  let egimVar = false;
   if (!azHareket)
     addEventListener(
       "pointermove",
       (e) => {
+        if (egimVar && e.pointerType === "touch") return;
         nx = e.clientX / innerWidth - 0.5;
         ny = e.clientY / innerHeight - 0.5;
       },
       { passive: true }
     );
+
+  // Telefon eğilince katmanlar kayar. Telefonun o anki tutuluşu orta sayılır ve tutuluş değişince yavaşça ona uyar.
+  function egimDinle() {
+    const R = Math.PI / 180;
+    const TAM = 22; // bu kadar derece eğince kayma en büyük olur
+    const sinirla = (v) => Math.max(-0.4, Math.min(0.4, (v / TAM) * 0.4));
+    let x0 = null;
+    let y0 = null;
+    addEventListener("deviceorientation", (e) => {
+      if (e.beta === null || e.gamma === null) return;
+      // Yerçekiminin ekrana göre yönü: telefon dik tutulurken açıların sıçramasını önler, yan çevirmede de doğru kalır
+      const b = e.beta * R;
+      const g = e.gamma * R;
+      const a = ((screen.orientation ? screen.orientation.angle : window.orientation) || 0) * R;
+      const vx = Math.cos(b) * Math.sin(g);
+      const vy = -Math.sin(b);
+      const x = Math.asin(Math.max(-1, Math.min(1, vx * Math.cos(a) - vy * Math.sin(a)))) / R;
+      const y = Math.atan2(-(vx * Math.sin(a) + vy * Math.cos(a)), Math.cos(b) * Math.cos(g)) / R;
+      if (x0 === null || Math.abs(y - y0) > 90) {
+        x0 = x;
+        y0 = y;
+      }
+      x0 += (x - x0) * 0.004;
+      y0 += (y - y0) * 0.004;
+      egimVar = true;
+      nx = sinirla(x - x0);
+      ny = sinirla(y - y0);
+    });
+  }
+  if (!azHareket && matchMedia("(pointer: coarse)").matches) {
+    // Eğim yoksa ya da izin verilmediyse parmak sürüklenince kayar, bırakınca ortaya döner
+    const birak = (e) => {
+      if (!egimVar && e.pointerType === "touch") nx = ny = 0;
+    };
+    addEventListener("pointerup", birak);
+    addEventListener("pointercancel", birak);
+
+    const Egim = window.DeviceOrientationEvent;
+    const izinIste = Egim && Egim.requestPermission;
+    if (Egim && !izinIste) egimDinle();
+    else if (izinIste) {
+      // iPhone: izin yalnızca dokununca istenebilir. Bu ziyarette verildiyse sonraki sayfalarda yeniden sorulmaz.
+      const dugme = document.querySelector(".kapak__egim");
+      const sor = () =>
+        Egim.requestPermission().then((s) => {
+          depo.yaz("ftb-egim", s);
+          if (s === "granted") egimDinle();
+          if (dugme) dugme.hidden = true;
+        });
+      const goster = () => dugme && (dugme.hidden = false);
+      const once = depo.oku("ftb-egim");
+      if (once === "granted") sor().catch(goster);
+      else if (once !== "denied") goster();
+      if (dugme) dugme.addEventListener("click", () => sor().catch(() => (dugme.hidden = true)));
+    }
+  }
   if (katmanlar.length) {
     let once = performance.now();
     const SERT = 50,
@@ -614,7 +700,11 @@
 
   const ipucu = document.querySelector(".kapak__ipucu");
   if (ipucu) {
-    const k = () => ipucu.classList.toggle("gizlendi", scrollY > 40);
+    const egimDugmesi = document.querySelector(".kapak__egim");
+    const k = () => {
+      ipucu.classList.toggle("gizlendi", scrollY > 40);
+      egimDugmesi.classList.toggle("gizlendi", scrollY > 40);
+    };
     addEventListener("scroll", k, { passive: true });
     k();
   }

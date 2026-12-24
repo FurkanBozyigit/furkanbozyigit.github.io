@@ -325,6 +325,13 @@ body[data-sayfa="caravania"] .menu {
   height: 18px;
 }
 
+/* ---------- Telefon menüsü (yalnızca dar ekranda) ---------- */
+
+.menu__dugme,
+.tam-menu {
+  display: none;
+}
+
 /* ---------- Sayfa geçişleri ---------- */
 
 #gecis-perdesi {
@@ -1916,6 +1923,254 @@ body[data-sayfa="hakkimda"] .alt-bilgi {
     padding-left: 20px;
     padding-right: 20px;
   }
+}
+
+/* ---------- Telefon: menü ---------- */
+
+@media (max-width: 809px) {
+  .menu {
+    padding: 10px 8px 10px 20px;
+  }
+  .menu__logo {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+  .menu__sag {
+    gap: 0;
+  }
+  .menu__sag > .menu__baglanti,
+  .menu__sag > .menu__dil {
+    display: none;
+  }
+  .menu .ses-dugmesi,
+  .menu__dugme {
+    display: grid;
+    place-content: center;
+    width: 46px;
+    height: 48px;
+  }
+  .menu .ses-dugmesi svg {
+    width: 20px;
+    height: 20px;
+  }
+  .menu__dugme {
+    gap: 6px;
+  }
+  .menu__dugme span {
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 0.5s var(--yumusak),
+      opacity 0.25s ease;
+  }
+  .menu.tam-acik {
+    color: #fff !important;
+    mix-blend-mode: normal;
+  }
+  .menu.tam-acik .menu__dugme span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .menu.tam-acik .menu__dugme span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  .menu.tam-acik .menu__dugme span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .tam-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 20px max(28px, env(safe-area-inset-bottom));
+    color: #fff;
+    text-align: right;
+    overflow: hidden auto;
+    visibility: hidden;
+    transition: visibility 0s 0.6s;
+  }
+  .tam-menu.acik {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  /* Bulanıklık sol üst köşeden sağ alta doğru yumuşak bir kenarla yayılır */
+  .tam-menu__zemin {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 15, 13, 0.5);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    -webkit-mask: linear-gradient(135deg, #000 36%, transparent 62%) 100% 100% / 300% 300% no-repeat;
+    mask: linear-gradient(135deg, #000 36%, transparent 62%) 100% 100% / 300% 300% no-repeat;
+    transition:
+      -webkit-mask-position 0.6s cubic-bezier(0.4, 0, 0.6, 1),
+      mask-position 0.6s cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  .acik .tam-menu__zemin {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    transition-duration: 0.95s;
+  }
+  .tam-menu__liste {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-top: max(96px, 17vh);
+  }
+  .tam-menu__baglanti {
+    padding: 8px 0;
+    font: 800 clamp(38px, 12.4vw, 60px) / 1.1 var(--f-baslik);
+    letter-spacing: -0.03em;
+  }
+  .tam-menu__baglanti[aria-current="page"] {
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .tam-menu__alt {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .tam-menu__alt > a {
+    padding: 12px 0;
+  }
+  .tam-menu .menu__dil {
+    align-items: center;
+    font-size: 16px;
+  }
+  .tam-menu .menu__dil button {
+    padding: 14px 6px;
+  }
+  .tam-menu__baglanti,
+  .tam-menu__alt {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translate(-36px, -22px);
+    transition:
+      opacity 0.25s ease,
+      filter 0.25s ease,
+      transform 0s 0.3s;
+  }
+  .acik .tam-menu__baglanti,
+  .acik .tam-menu__alt {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+    transition: 0.75s var(--yumusak) calc(0.22s + var(--sira, 0) * 0.07s);
+    transition-property: opacity, filter, transform;
+  }
+  .tam-menu__baglanti:nth-child(2) {
+    --sira: 1;
+  }
+  .tam-menu__baglanti:nth-child(3) {
+    --sira: 2;
+  }
+  .tam-menu__baglanti:nth-child(4) {
+    --sira: 3;
+  }
+  .tam-menu__baglanti:nth-child(5) {
+    --sira: 4;
+  }
+  .tam-menu__alt {
+    --sira: 5;
+  }
+}
+
+/* ---------- Telefon: ana sayfa ---------- */
+
+@media (max-width: 809px) {
+  .kapak {
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+  }
+  /* Geyiğin sırtı kapağın hep %53'ünde durur (görsel boya göre ölçekleniyor); FOLYO'nun altı oraya, arkasına girer */
+  .kapak__yazi {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: calc(47% - 0.24 * var(--dev));
+    width: auto;
+    max-width: none;
+    transform: none;
+    align-items: flex-start;
+    gap: 14px;
+    text-align: left;
+    --dev: min(29.2vw, 21vh);
+  }
+  .kapak__baslik {
+    margin-left: -0.075em;
+    font-size: var(--dev);
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+  }
+  .kapak__satir {
+    display: block;
+  }
+  .kapak__ust-satir {
+    font-size: clamp(12px, 3.6vw, 18px);
+    letter-spacing: 0.08em;
+  }
+  .kapak__ipucu {
+    bottom: 24px;
+  }
+  .sanatci {
+    min-height: 0;
+    padding-top: 190px;
+    padding-bottom: 88px;
+  }
+  .sanatci .kap {
+    gap: 56px;
+  }
+}
+
+/* iPhone'da eğim izni düğmesi; görünürken "Aşağı kaydır"ın yerini alır */
+.kapak__egim {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: opacity 0.35s ease-out;
+}
+
+.kapak__egim svg {
+  width: 20px;
+  height: 20px;
+}
+
+.kapak__egim[hidden] {
+  display: none;
+}
+
+.kapak__egim.gizlendi {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kapak__egim:not([hidden]) + .kapak__ipucu {
+  display: none;
 }
 
 /* ---------- Hareketi azaltma ayarı açık olanlar ---------- */
