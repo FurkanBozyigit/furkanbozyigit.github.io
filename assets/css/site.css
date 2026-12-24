@@ -2221,7 +2221,7 @@ body,
   /* Kapak, adres çubuğunun arkasında da sürer; --alt-pay çubuğun kaplayabileceği yer */
   @supports (height: 100svh) {
     .kapak {
-      --alt-pay: calc(100lvh - 100svh + 40px);
+      --alt-pay: calc(max(100lvh, var(--yuk, 0px)) - 100svh + 40px); /* --yuk: site.js ekranın gerçek boyunu ölçer */
       --boy: calc(max(100svh, 520px) + var(--alt-pay));
     }
   }
@@ -2239,7 +2239,7 @@ body,
   /* PORT ve FOLYO ekranı kenardan kenara doldurur, FOLYO'nun altı geyiğin sırtının arkasına girer.
      Geyiğin sırtı kapak resminin %53,2'sinde; resim kapaktan 90px taşar. */
   .kapak__yazi {
-    left: 4.4vw;
+    left: 5.1vw;
     top: auto;
     bottom: calc(100% - (0.532 * (var(--boy) + 180px) - 90px + 4.5vw));
     width: auto;
@@ -2265,11 +2265,11 @@ body,
     line-height: 0.74;
   }
   .baslik-ust {
-    font-size: 31.6vw;
+    font-size: 30.2vw;
   }
   .baslik-alt {
     margin-top: 0.15em;
-    font-size: 26.4vw;
+    font-size: 25.2vw;
   }
   .kapak__derinlik {
     position: absolute;
@@ -2717,7 +2717,7 @@ body,
   }
   @supports (height: 100svh) {
     .eser {
-      --alt-pay: calc(100lvh - 100svh + 40px);
+      --alt-pay: calc(max(100lvh, var(--yuk, 0px)) - 100svh + 40px); /* --yuk: site.js ekranın gerçek boyunu ölçer */
       --boy: max(100svh, 520px);
     }
   }

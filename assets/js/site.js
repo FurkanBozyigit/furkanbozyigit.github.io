@@ -455,6 +455,24 @@
   FTB.cubuk();
 
   // Telefonda sayfa bitince tarayıcının alt çubuğunun arkasında boşluk kalır: sabit bir katman alt bilginin bittiği yerden ekranın altına kadar boyanır (css: html::after)
+  // Telefonda kapak ilk açılışta bütün ekranı kaplasın. Bazı telefonlarda 100svh/100lvh adres çubuğunun arkasını saymıyor;
+  // sabit konumlu bir kutu ise ekranın tamamını (alt çubuğun arkası dahil) verir. Yalnız açılışta ve genişlik/yön değişince ölçülür, kaydırırken kapak oynamasın.
+  {
+    const olcer = document.createElement("div");
+    olcer.style.cssText = "position:fixed;left:0;top:0;bottom:0;width:1px;visibility:hidden;pointer-events:none";
+    document.documentElement.appendChild(olcer);
+    let olcuGenislik = 0;
+    const olc = () => {
+      if (!telefon.matches) { document.documentElement.style.removeProperty("--yuk"); olcuGenislik = 0; return; }
+      if (innerWidth === olcuGenislik) return;
+      olcuGenislik = innerWidth;
+      document.documentElement.style.setProperty("--yuk", olcer.offsetHeight + "px");
+    };
+    olc();
+    addEventListener("resize", olc, { passive: true });
+    addEventListener("orientationchange", () => { olcuGenislik = 0; setTimeout(olc, 250); });
+  }
+
   const altBilgi = document.querySelector(".alt-bilgi");
   if (altBilgi) {
     let altBeklemede = false;
