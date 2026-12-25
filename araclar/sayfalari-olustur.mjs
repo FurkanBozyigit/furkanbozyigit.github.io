@@ -15,7 +15,9 @@ const KOK = join(ARAC, "..");
 
 const ISIM = "Furkan Taha Bozyiğit";
 const ARTSTATION = "https://www.artstation.com/yelyre_art";
-const EPOSTA = "mailto:furkanbozyigitt@hotmail.com";
+// Alt bilgideki e-posta adresi bu dosyada durmaz; betiği çalıştıran kişi ILETISIM_EPOSTA ortam değişkenine yazar
+if (!process.env.ILETISIM_EPOSTA) throw new Error("ILETISIM_EPOSTA ortam değişkenine sitedeki e-posta adresini yaz, sonra betiği yeniden çalıştır.");
+const EPOSTA = `mailto:${process.env.ILETISIM_EPOSTA}`;
 
 // Galerideki sırayla. Her eserin görselleri assets/img/eserler/<slug>/ klasöründedir:
 //   kapak.jpg, yakin-1..3.jpg, katman-1.jpg (en arka) ve katman-2..4.webp (öne doğru), eski-1..2.jpg, once.jpg
