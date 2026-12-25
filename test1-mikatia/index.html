@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* Dokunmatik tablet (iPad) dik tutulunca site 800px genişliğinde, yani telefon düzeninde açılır; yatayda masaüstü düzeni */
+(function () {
+  var m = document.querySelector('meta[name="viewport"]'), son = "";
+  var ayarla = function () {
+    var kisa = Math.min(screen.width, screen.height), dik = matchMedia("(orientation: portrait)").matches;
+    var icerik = navigator.maxTouchPoints > 0 && kisa >= 700 && kisa <= 1100 && dik ? "width=800, viewport-fit=cover" : "width=device-width, initial-scale=1, viewport-fit=cover";
+    if (icerik !== son) m.setAttribute("content", (son = icerik));
+  };
+  ayarla();
+  addEventListener("orientationchange", function () { setTimeout(ayarla, 60); });
+  matchMedia("(orientation: portrait)").addEventListener("change", ayarla);
+})();</script>
+<title>Mikatia · Furkan Taha Bozyiğit</title>
+<meta name="description" content="Mikatia: elle çizilmiş bir 2D aksiyon RPG.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Furkan Taha Bozyiğit">
+<meta property="og:title" content="Mikatia · Furkan Taha Bozyiğit">
+<meta property="og:description" content="Mikatia: elle çizilmiş bir 2D aksiyon RPG.">
+<meta property="og:url" content="https://furkanbozyigit.github.io/test1-mikatia/">
+<link rel="canonical" href="https://furkanbozyigit.github.io/test1-mikatia/">
+<link rel="alternate" hreflang="tr" href="https://furkanbozyigit.github.io/test1-mikatia/">
+<link rel="alternate" hreflang="en" href="https://furkanbozyigit.github.io/en/test1-mikatia/">
+<link rel="alternate" hreflang="x-default" href="https://furkanbozyigit.github.io/test1-mikatia/">
+<meta property="og:image" content="https://furkanbozyigit.github.io/assets/img/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" media="(max-width: 809px)" content="#06110e">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/css/site.css?v=50a9bf66">
+<script src="../assets/js/dil.js?v=68b05adb" defer></script>
+<script src="../assets/js/site.js?v=b53395e1" defer></script>
+<script src="../assets/js/mikatia.js?v=363b0f7d" defer></script>
+</head>
+<body data-sayfa="mikatia-oyun" data-kok="../" data-karsi="../en/test1-mikatia/index.html" style="--ust:#06110e">
+<script>
+(function () {
+  // Sayfalar arası hafıza: açılış görüldü mü, geçiş, dil, ses.
+  // Site dosyadan (çift tıklayarak) açılınca Firefox her sayfayı ayrı site sayar ve tarayıcı hafızasını paylaştırmaz.
+  // O yüzden hafıza orada bir sonraki sayfaya adresin sonunda taşınır, varınca adres temizlenir.
+  var dosyadan = location.protocol === "file:", ISARET = "#ftb=", kutu = {};
+  var sakla = function (adres) {
+    try { history.replaceState({ ftb: kutu }, "", adres || location.href); } catch (e) {}
+  };
+  if (dosyadan) {
+    try {
+      if (location.hash.indexOf(ISARET) === 0) {
+        kutu = JSON.parse(decodeURIComponent(location.hash.slice(ISARET.length)));
+        sakla(location.href.split("#")[0]);
+      } else if (history.state && history.state.ftb) kutu = history.state.ftb;
+    } catch (e) {}
+  }
+  var depo = (window.__ftbDepo = {
+    // kalici: tarayıcı kapansa da hatırlansın (dil)
+    oku: function (ad, kalici) {
+      if (ad in kutu) return kutu[ad];
+      try { return (kalici ? localStorage : sessionStorage).getItem(ad); } catch (e) { return null; }
+    },
+    yaz: function (ad, deger, kalici) {
+      if (dosyadan) {
+        kutu[ad] = deger;
+        if (ad !== "ftb-gecis") sakla(); // geçiş yalnızca sonraki sayfaya gider, geri tuşunda yeniden oynamasın
+      }
+      try { (kalici ? localStorage : sessionStorage).setItem(ad, deger); } catch (e) {}
+    },
+    sil: function (ad) {
+      if (dosyadan) { delete kutu[ad]; sakla(); }
+      try { sessionStorage.removeItem(ad); } catch (e) {}
+    },
+    git: function (adres) {
+      location.href = dosyadan ? adres.split("#")[0] + ISARET + encodeURIComponent(JSON.stringify(kutu)) : adres;
+    },
+  });
+  var g = null, a = depo.oku("ftb-acilis-goruldu"), geri = false;
+  try {
+    g = JSON.parse(depo.oku("ftb-gecis"));
+    geri = performance.getEntriesByType("navigation")[0].type === "back_forward";
+  } catch (e) {}
+  depo.sil("ftb-gecis");
+  window.__ftbSiteIcinden = !!g || geri;
+  window.__ftbUcanYap = function (u) {
+    var d = document.createElement("div"), i = document.createElement("div");
+    var yer = function (n, r) { n.style.left = r[0] + "px"; n.style.top = r[1] + "px"; n.style.width = r[2] + "px"; n.style.height = r[3] + "px"; };
+    d.id = "ucan-gorsel";
+    yer(d, u.kutu);
+    yer(i, u.ic);
+    i.style.backgroundImage = 'url("' + u.src + '")';
+    d.appendChild(i);
+    return d;
+  };
+  var p = document.createElement("div");
+  p.id = "gecis-perdesi";
+  p.setAttribute("aria-hidden", "true");
+  if (!a && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.body.insertAdjacentHTML("afterbegin", '<div class="acilis" id="acilis" aria-hidden="true"><div class="acilis__panel"><div class="acilis__yazi" lang="en">Welcome</div><div class="acilis__bar"><div class="acilis__dolum"></div></div></div></div>');
+  } else if (g) {
+    p.style.background = g.renk;
+    p.style.opacity = "1";
+  }
+  document.body.appendChild(p);
+  var u = g && g.ucus ? document.body.appendChild(window.__ftbUcanYap(g.ucus)) : null;
+  if (!g) return;
+  // Geliş: sayfa hazır olur olmaz perde kalkar. Resimler beklenmez; kart görseli perde kalkarken yerine uçar.
+  var html = document.documentElement, geldi = false;
+  if (u) html.classList.add("ucuyor"); // büyük görsel, kopya yerine varana kadar gizli
+  var gel = function () {
+    if (geldi) return;
+    geldi = true;
+    var ana = u && document.getElementById("ana-gorsel");
+    var ac = p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease-out" });
+    p.style.opacity = "0";
+    ac.onfinish = function () { p.style.pointerEvents = ""; };
+    if (u && ana) uc(u, g.ucus, ana);
+    else if (u) { u.remove(); html.classList.remove("ucuyor"); }
+  };
+  // Hedefin yeri her karede yeniden okunur: sayfa o sırada oynasa da kopya doğru yere varır
+  var uc = function (u, b, ana) {
+    var ic = u.firstElementChild, img = ana.querySelector("img"), t0 = 0, SURE = 420;
+    var kose = parseFloat(getComputedStyle(ana).borderTopLeftRadius) || 0;
+    if (img) ic.style.backgroundPosition = getComputedStyle(img).objectPosition;
+    var yaz = function (n, r) { n.style.left = r[0] + "px"; n.style.top = r[1] + "px"; n.style.width = r[2] + "px"; n.style.height = r[3] + "px"; };
+    var kare = function (t) {
+      if (!u.isConnected) return;
+      t0 = t0 || t;
+      var x = Math.min(1, (t - t0) / SURE), e = 1 - Math.pow(1 - x, 3), h = ana.getBoundingClientRect();
+      var ara = function (a, z) { return a.map(function (n, i) { return n + (z[i] - n) * e; }); };
+      yaz(u, ara(b.kutu, [h.left, h.top, h.width, h.height]));
+      yaz(ic, ara(b.ic, [0, 0, h.width, h.height]));
+      u.style.borderRadius = 10 + (kose - 10) * e + "px";
+      if (x < 1) return requestAnimationFrame(kare);
+      html.classList.remove("ucuyor");
+      // Büyük resim daha inmediyse kart görseli onun yerinde arka plan olarak bekler; başlık ve düğmeler kopyanın altında kalmaz
+      if (img && !img.complete) {
+        ana.style.background = ic.style.backgroundImage + " " + ic.style.backgroundPosition + " / cover no-repeat";
+        img.addEventListener("load", function () { setTimeout(function () { ana.style.background = ""; }, 600); }, { once: true });
+      }
+      u.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" }).onfinish = function () { u.remove(); };
+    };
+    requestAnimationFrame(kare);
+  };
+  document.addEventListener("DOMContentLoaded", gel);
+  // İnternet yavaşsa betikleri de bekleme (İngilizce çeviri ve Caravania sahneleri betikle gelir, onlar bekler)
+  if (depo.oku("ftb-dil", true) !== "en" && document.body.dataset.sayfa !== "caravania")
+    setTimeout(function () { if (document.querySelector("main")) gel(); }, 400);
+})();
+</script>
+<nav class="menu" aria-label="Ana menü">
+  <a class="menu__logo" href="../index.html">Furkan Taha Bozyiğit</a>
+  <div class="menu__sag">
+    <a class="menu__baglanti" href="../index.html">Anasayfa</a>
+    <a class="menu__baglanti" href="../konsept-art/index.html">Galeri</a><a class="menu__baglanti" href="../mikatia/index.html" aria-current="page">Mikatia</a><a class="menu__baglanti" href="../caravania/index.html">Caravania</a><a class="menu__baglanti" href="../hakkimda/index.html">Bana ulaş</a>
+    <div class="menu__dil"><button type="button" data-dil="tr" lang="tr">TR</button><span>/</span><button type="button" data-dil="en" lang="en">EN</button></div>
+    <button class="ses-dugmesi" type="button" aria-label="Sesi aç"></button>
+    <button class="menu__ac" type="button" aria-label="Menü" aria-expanded="false" aria-controls="tam-menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="tam-menu" id="tam-menu" inert>
+  <div class="tam-menu__bulanik"></div>
+  <nav class="tam-menu__liste" aria-label="Tam ekran menü">
+    <a class="tam-menu__baglanti" href="../index.html">Anasayfa</a>
+    <a class="tam-menu__baglanti" href="../konsept-art/index.html">Galeri</a><a class="tam-menu__baglanti" href="../mikatia/index.html" aria-current="page">Mikatia</a><a class="tam-menu__baglanti" href="../caravania/index.html">Caravania</a><a class="tam-menu__baglanti" href="../hakkimda/index.html">Bana ulaş</a>
+  </nav>
+  <div class="tam-menu__alt">
+    <div class="menu__dil"><button type="button" data-dil="tr" lang="tr">TR</button><span>/</span><button type="button" data-dil="en" lang="en">EN</button></div>
+    <a href="https://www.artstation.com/yelyre_art" target="_blank" rel="noopener">ArtStation ↗</a>
+  </div>
+</div>
+<main>
+<div class="mk-koyu" data-sahneler>
+  <header class="mk-sahne mk-kapak">
+    <div class="katman" data-derinlik="24"><div class="mk-kutu"><div class="mk-tuval"><picture><source media="(max-width: 809px)" srcset="../assets/img/mikatia/kapak-tel-arka.webp"><img src="../assets/img/mikatia/kapak-pc-arka.webp" alt="" decoding="async"></picture></div></div></div>
+    <div class="katman" data-derinlik="60"><div class="mk-kutu"><div class="mk-tuval"><picture><source media="(max-width: 809px)" srcset="../assets/img/mikatia/kapak-tel-orta.webp"><img src="../assets/img/mikatia/kapak-pc-orta.webp" alt="" decoding="async"></picture><div class="mk-bekleyen"></div></div></div></div>
+    <div class="katman" data-derinlik="44"><div class="isiklar" data-adet="18" data-renk="#F1EDC0" data-boyut="4" data-parlaklik="0.9" data-ust="20" data-alt="80" data-tohum="5"></div></div>
+    <div class="katman" data-derinlik="90"><div class="mk-kutu"><div class="mk-tuval"><picture><source media="(max-width: 809px)" srcset="../assets/img/mikatia/kapak-tel-on.webp"><img src="../assets/img/mikatia/kapak-pc-on.webp" alt="" decoding="async"></picture></div></div></div>
+    <div class="mk-perde"></div>
+    <div class="mk-kapak__yazi"><div class="kap">
+      <h1 class="mk-kapak__baslik" lang="en">Mikatia</h1>
+      <p class="mk-kapak__tanitim">Bir Paladin, bir balta ve ormanın altında bekleyen zindanlar.</p>
+    </div></div>
+    <div class="mk-kunye"><dl class="kap">
+      <div><dt>Tür</dt><dd>2D aksiyon RPG</dd></div>
+      <div><dt>Görsel dünya</dt><dd>Elle çizilmiş</dd></div>
+      <div><dt>Durum</dt><dd>Erken geliştirme</dd></div>
+    </dl></div>
+    <button class="kapak__derinlik" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4.5" width="8" height="15" rx="1.8" transform="rotate(14 12 12)"/><path d="M4 9v6M20 9v6"/></svg><span>Derinlik için dokun</span></button>
+  </header>
+  <section class="mk-sahne mk-hikaye" aria-labelledby="mk-hikaye-baslik">
+    <div class="mk-kutu" aria-hidden="true"><div class="mk-tuval"><picture><source media="(max-width: 809px)" srcset="../assets/img/mikatia/hikaye-tel.webp"><img src="../assets/img/mikatia/hikaye.webp" alt="" decoding="async" loading="lazy"></picture></div></div>
+    <div class="mk-perde"></div>
+    <div class="kap">
+      <h2 class="y-bolum" id="mk-hikaye-baslik" data-yazi="harf">Elle çizilmiş bir Orta Çağ masalı</h2>
+      <p class="y-govde" data-yazi="satir">Paladin ormanda ilerler, taş kapıların ardındaki zindanlara iner. Her ağaç, taş ve kapı tek tek elle çizildi.</p>
+    </div>
+  </section>
+  <section class="mk-sahne mk-kahraman" aria-labelledby="mk-kahraman-baslik">
+    <div class="mk-kutu" aria-hidden="true"><div class="mk-tuval"><picture><source media="(max-width: 809px)" srcset="../assets/img/mikatia/kahraman-tel.webp"><img src="../assets/img/mikatia/kahraman.webp" alt="" decoding="async" loading="lazy"></picture><div class="mk-paladin" data-yol="../assets/img/mikatia/"></div></div></div>
+    <div class="mk-perde"></div>
+    <div class="kap">
+      <div class="mk-kahraman__giris">
+        <h2 class="y-bolum" id="mk-kahraman-baslik">Paladin</h2>
+        <p class="y-govde">Oyunun kahramanı. Baltasıyla vurur, fırlatır; baltası elinde değilken kalkanıyla dövüşür.</p>
+      </div>
+      <ul class="mk-hareketler">
+        <li><button type="button" data-klip="kos" aria-pressed="false">Koşu</button><p class="y-govde">Ormanda ve zindanda yol alır.</p></li>
+        <li><button type="button" data-klip="zipla" aria-pressed="false">Zıplama</button><p class="y-govde">Kayaların ve boşlukların üzerinden geçer.</p></li>
+        <li><button type="button" data-klip="vur" aria-pressed="true">Balta vuruşu</button><p class="y-govde">Yakındaki düşmana ağır bir darbe.</p></li>
+        <li><button type="button" data-klip="firlat" aria-pressed="false">Balta fırlatma</button><p class="y-govde">Balta düşmanların arasından geçer, en arkadakine saplanır.</p></li>
+        <li><button type="button" data-klip="kalkan" aria-pressed="false">Kalkan vuruşu</button><p class="y-govde">Baltası elinde değilken kalkanıyla vurur.</p></li>
+      </ul>
+      <button class="mk-ok mk-ok--geri" type="button" aria-label="Önceki hareket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="mk-ok mk-ok--ileri" type="button" aria-label="Sonraki hareket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="mk-noktalar" aria-hidden="true"><i></i><i></i><i class="secili"></i><i></i><i></i></div>
+    </div>
+  </section>
+  <section class="mk-sahne mk-sahneler" aria-labelledby="mk-sahneler-baslik">
+    <div class="kap">
+      <h2 class="y-bolum" id="mk-sahneler-baslik" data-yazi="harf">Oyundan sahneler</h2>
+      <div class="mk-galeri">
+        <div class="mk-galeri__buyuk"><picture class="secili"><source media="(max-width: 809px)" srcset="../assets/img/mikatia/sahne-1-tel.webp"><img src="../assets/img/mikatia/sahne-1.webp" alt="Zindan kapısına koşan Paladin" decoding="async" loading="lazy"></picture><picture><source media="(max-width: 809px)" srcset="../assets/img/mikatia/sahne-2-tel.webp"><img src="../assets/img/mikatia/sahne-2.webp" alt="Ormanda zıplayan Paladin" decoding="async" loading="lazy"></picture><picture><source media="(max-width: 809px)" srcset="../assets/img/mikatia/sahne-3-tel.webp"><img src="../assets/img/mikatia/sahne-3.webp" alt="Zindanın içinde Paladin" decoding="async" loading="lazy"></picture><picture><source media="(max-width: 809px)" srcset="../assets/img/mikatia/sahne-4-tel.webp"><img src="../assets/img/mikatia/sahne-4.webp" alt="Işık huzmelerinin altında Paladin" decoding="async" loading="lazy"></picture></div>
+        <div class="mk-galeri__kucuk"><button type="button" aria-label="Zindan kapısına koşan Paladin" aria-pressed="true"><picture><source media="(max-width: 809px)" srcset="../assets/img/mikatia/sahne-1-tel.webp"><img src="../assets/img/mikatia/sahne-1.webp" alt="" decoding="async" loading="lazy"></picture></button><button type="button" aria-label="Ormanda zıplayan Paladin" aria-pressed="false"><picture><source media="(max-width: 809px)" srcset="../assets/img/mikatia/sahne-2-tel.webp"><img src="../assets/img/mikatia/sahne-2.webp" alt="" decoding="async" loading="lazy"></picture></button><button type="button" aria-label="Zindanın içinde Paladin" aria-pressed="false"><picture><source media="(max-width: 809px)" srcset="../assets/img/mikatia/sahne-3-tel.webp"><img src="../assets/img/mikatia/sahne-3.webp" alt="" decoding="async" loading="lazy"></picture></button><button type="button" aria-label="Işık huzmelerinin altında Paladin" aria-pressed="false"><picture><source media="(max-width: 809px)" srcset="../assets/img/mikatia/sahne-4-tel.webp"><img src="../assets/img/mikatia/sahne-4.webp" alt="" decoding="async" loading="lazy"></picture></button></div>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="mk-cizimler" aria-labelledby="mk-cizimler-baslik">
+  <div class="kap">
+    <h2 class="y-bolum" id="mk-cizimler-baslik" data-yazi="harf">Dünyayı kuran parçalar</h2>
+    <p class="y-govde" data-yazi="satir">Orman ve zindan, tek tek çizilmiş bu parçaların üst üste gelmesiyle kuruluyor.</p>
+    <div class="mk-sekmeler" role="tablist" aria-labelledby="mk-cizimler-baslik"><button type="button" role="tab" id="mk-sekme-0" aria-controls="mk-panel-0" aria-selected="true"><span>Orman</span><span>8</span></button><button type="button" role="tab" id="mk-sekme-1" aria-controls="mk-panel-1" aria-selected="false" tabindex="-1"><span>Zindan</span><span>4</span></button></div>
+    <div class="mk-izgaralar">
+      <div class="mk-izgara" role="tabpanel" id="mk-panel-0" aria-labelledby="mk-sekme-0">
+        <figure><div><img src="../assets/img/mikatia/cizim-kapi.webp" width="560" height="242" alt="" loading="lazy"></div><figcaption>Zindan kapısı</figcaption></figure>
+        <figure><div><img src="../assets/img/mikatia/cizim-agac.webp" width="401" height="560" alt="" loading="lazy"></div><figcaption>Yaşlı ağaç</figcaption></figure>
+        <figure><div><img src="../assets/img/mikatia/cizim-agac2.webp" width="432" height="560" alt="" loading="lazy"></div><figcaption>Orman ağacı</figcaption></figure>
+        <figure><div><img src="../assets/img/mikatia/cizim-kaya.webp" width="495" height="447" alt="" loading="lazy"></div><figcaption>Yosunlu kaya</figcaption></figure>
+        <figure><div><img src="../assets/img/mikatia/cizim-taslar.webp" width="424" height="178" alt="" loading="lazy"></div><figcaption>Taşlar</figcaption></figure>
+        <figure><div><img src="../assets/img/mikatia/cizim-cicek.webp" width="560" height="549" alt="" loading="lazy"></div><figcaption>Orman çiçeği</figcaption></figure>
+        <figure><div><img src="../assets/img/mikatia/cizim-dal.webp" width="560" height="486" alt="" loading="lazy"></div><figcaption>Yapraklı dal</figcaption></figure>
+        <figure><div><img src="../assets/img/mikatia/cizim-cim.webp" width="409" height="155" alt="" loading="lazy"></div><figcaption>Çimen</figcaption></figure>
+      </div>
+      <div class="mk-izgara" role="tabpanel" id="mk-panel-1" aria-labelledby="mk-sekme-1" hidden>
+        <figure><div><img src="../assets/img/mikatia/cizim-duvar2.webp" width="560" height="356" alt="" loading="lazy"></div><figcaption>Zindan duvarı</figcaption></figure>
+        <figure><div><img src="../assets/img/mikatia/cizim-kemer2.webp" width="293" height="560" alt="" loading="lazy"></div><figcaption>Tuğla kemer</figcaption></figure>
+        <figure><div><img src="../assets/img/mikatia/cizim-sutun.webp" width="111" height="580" alt="" loading="lazy"></div><figcaption>Taş sütun</figcaption></figure>
+        <figure><div><img src="../assets/img/mikatia/cizim-tugla.webp" width="405" height="121" alt="" loading="lazy"></div><figcaption>Yıkık tuğlalar</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="alt-bilgi">
+  <div class="alt-bilgi__sahne" aria-hidden="true">
+    <div class="alt-bilgi__katman alt-bilgi__katman--arka" data-derinlik="6" data-kaydirma="0"><img src="../assets/img/kapak/1-arka.jpg" alt="" loading="lazy"></div>
+    <div class="alt-bilgi__karartma"></div>
+    <div class="isiklar" data-adet="22" data-renk="#F3E38A" data-boyut="4" data-parlaklik="0.9" data-ust="5" data-alt="75" data-tohum="11"></div>
+    <div class="alt-bilgi__katman" data-derinlik="16" data-kaydirma="0"><img src="../assets/img/kapak/5-on-sol.webp" alt="" loading="lazy"></div>
+    <div class="alt-bilgi__katman" data-derinlik="16" data-kaydirma="0"><img src="../assets/img/kapak/6-on-sag.webp" alt="" loading="lazy"></div>
+  </div>
+  <div class="alt-bilgi__icerik">
+    <div class="alt-bilgi__kimlik">
+      <p class="alt-bilgi__isim"><a href="../index.html">Furkan Taha Bozyiğit</a></p>
+      <p class="alt-bilgi__unvan">2D Oyun Sanatı ve İllüstrasyon</p>
+    </div>
+    <div class="alt-bilgi__sutunlar">
+      <div class="alt-bilgi__grup"><a class="alt-bilgi__baglanti" href="../mikatia/index.html" aria-current="page">Mikatia</a><a class="alt-bilgi__baglanti" href="../konsept-art/index.html">Galeri</a><a class="alt-bilgi__baglanti" href="../caravania/index.html">Caravania</a><a class="alt-bilgi__baglanti" href="../hakkimda/index.html">Bana ulaş</a></div>
+      <div class="alt-bilgi__grup"><a class="alt-bilgi__baglanti" href="https://www.artstation.com/yelyre_art" target="_blank" rel="noopener">ArtStation</a></div>
+    </div>
+    <p class="alt-bilgi__telif">© 2026 Furkan Taha Bozyiğit. Tüm hakları saklıdır.</p>
+  </div>
+</footer>
+</body>
+</html>

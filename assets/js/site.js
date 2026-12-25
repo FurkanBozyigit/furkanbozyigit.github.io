@@ -1322,7 +1322,7 @@
     window.addEventListener("scroll", kaydi, { passive: true });
     window.addEventListener("resize", boyut);
   }
-  if (["ana", "mikatia"].includes(document.body.dataset.sayfa)) sahneKaydirma(document.querySelector("main"));
+  if (["ana", "mikatia-oyun"].includes(document.body.dataset.sayfa)) sahneKaydirma(document.querySelector("main"));
 
   /* ---------- Ses dosyası okuma ---------- */
 

@@ -3274,13 +3274,13 @@ body,
 
 /* ---------- Mikatia ---------- */
 
-body[data-sayfa="mikatia"] .menu {
+body[data-sayfa="mikatia-oyun"] .menu {
   color: #f4eed9;
   mix-blend-mode: normal;
 }
 
 /* Açık zeminli "Dünyayı kuran parçalar" bölümünde menü koyulaşır (mikatia.js) */
-body[data-sayfa="mikatia"] .menu.koyu-yazi:not(.acik) {
+body[data-sayfa="mikatia-oyun"] .menu.koyu-yazi:not(.acik) {
   color: #17120f;
 }
 

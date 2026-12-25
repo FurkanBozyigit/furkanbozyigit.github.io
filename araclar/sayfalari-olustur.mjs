@@ -15,9 +15,9 @@ const KOK = join(ARAC, "..");
 
 const ISIM = "Furkan Taha Bozyiğit";
 const ARTSTATION = "https://www.artstation.com/yelyre_art";
-// Alt bilgideki e-posta adresi bu dosyada durmaz; betiği çalıştıran kişi ILETISIM_EPOSTA ortam değişkenine yazar
-if (!process.env.ILETISIM_EPOSTA) throw new Error("ILETISIM_EPOSTA ortam değişkenine sitedeki e-posta adresini yaz, sonra betiği yeniden çalıştır.");
-const EPOSTA = `mailto:${process.env.ILETISIM_EPOSTA}`;
+// Sitedeki e-posta adresi bu dosyada durmaz; betiği çalıştıran kişi ILETISIM_EPOSTA ortam değişkenine yazar.
+// Yazılmamışsa yalnızca deneme sayfaları (test: true) üretilir ve onlarda e-posta bağlantısı olmaz; diğer sayfalar olduğu gibi kalır.
+const EPOSTA = process.env.ILETISIM_EPOSTA ? `mailto:${process.env.ILETISIM_EPOSTA}` : "";
 
 // Galerideki sırayla. Her eserin görselleri assets/img/eserler/<slug>/ klasöründedir:
 //   kapak.jpg, yakin-1..3.jpg, katman-1.jpg (en arka) ve katman-2..4.webp (öne doğru), eski-1..2.jpg, once.jpg
@@ -226,7 +226,7 @@ function altBilgi(kok, aktif) {
     </div>
     <div class="alt-bilgi__sutunlar">
       <div class="alt-bilgi__grup">${sayfaBaglantilari(kok, aktif, ["mikatia", "galeri", "caravania", "hakkimda"], "alt-bilgi__baglanti")}</div>
-      <div class="alt-bilgi__grup"><a class="alt-bilgi__baglanti" href="${ARTSTATION}" target="_blank" rel="noopener">ArtStation</a><a class="alt-bilgi__baglanti" href="${EPOSTA}">E-posta</a></div>
+      <div class="alt-bilgi__grup"><a class="alt-bilgi__baglanti" href="${ARTSTATION}" target="_blank" rel="noopener">ArtStation</a>${EPOSTA ? `<a class="alt-bilgi__baglanti" href="${EPOSTA}">E-posta</a>` : ""}</div>
     </div>
     <p class="alt-bilgi__telif">© 2026 ${ISIM}. Tüm hakları saklıdır.</p>
   </div>
@@ -405,6 +405,7 @@ ${satirlar.join("\n")}
 });
 
 function sayfa(ayar) {
+  if (!EPOSTA && !ayar.test) return;
   const yolBas = ayar.yol ? ayar.yol.replace(/\/?$/, "/") : "";
   if (!ayar.test) SITE_HARITASI.push(yolBas); // test: deneme sayfası, arama motorlarına kapalı
   const derin = ayar.yol.split("/").filter(Boolean).length;
@@ -685,7 +686,7 @@ for (const e of ESERLER)
 // Asıl adres şimdilik boş sayfa; yeni sayfa onaylanana kadar /test1-mikatia/ adresinde denenir (aşağıda).
 sayfa({
   yol: "mikatia",
-  id: "mikatia-bos",
+  id: "mikatia",
   aktif: "mikatia",
   baslik: `Mikatia · ${ISIM}`,
   aciklama: "Mikatia: elle çizilmiş bir 2D aksiyon macera oyunu.",
@@ -813,7 +814,7 @@ function mikatia(kok) {
 sayfa({
   yol: "test1-mikatia",
   test: true,
-  id: "mikatia",
+  id: "mikatia-oyun",
   aktif: "mikatia",
   ust: "#06110e",
   betikler: ["mikatia"],
