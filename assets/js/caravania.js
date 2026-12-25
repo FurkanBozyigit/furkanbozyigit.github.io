@@ -1728,7 +1728,7 @@
         {
           ref: kutu,
           onPointerDown: (e) => {
-            if (e.button) return;
+            if (e.button || araSahne) return; // ara sahnede sahne elle kaydırılmaz
             const d = durum.current;
             d.tut = { x: e.clientX, t: performance.now() };
             d.dokun = { x: e.clientX, y: e.clientY, t: performance.now() };
