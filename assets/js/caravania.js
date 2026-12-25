@@ -1225,7 +1225,7 @@
 .cvc-ik:disabled{opacity:.35;cursor:default}
 .cvc-ik svg{width:24px;height:24px;display:block}
 .cvc-onizleme{position:absolute;left:64px;right:14px;top:64px;bottom:44px;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;touch-action:none;cursor:grab}
-.cvc-hayalet{flex:none;opacity:.4}.cvc-ust,.cvc-alt{position:absolute;left:50%;transform:translateX(-50%)}.cvc-ust{top:8px}.cvc-alt{bottom:8px}
+.cvc-serit{position:absolute;inset:0}.cvc-oge{position:absolute;left:50%;top:50%;display:block;transform-origin:50% 50%;will-change:transform}
 .cvc-orta{flex:none;animation-duration:.22s;animation-timing-function:ease-out}
 .cvc-gir-sol{animation-name:cvcSol}.cvc-gir-sag{animation-name:cvcSag}.cvc-gir-yukari{animation-name:cvcYukari}.cvc-gir-asagi{animation-name:cvcAsagi}
 .cvc-adet{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font:700 13px 'Space Grotesk',sans-serif;color:#7a7067}
@@ -1286,10 +1286,10 @@
   function BinekCekmecesi({ liste, degistir }) {
     const [acik, setAcik] = useState(false);
     const [bilgi, setBilgi] = useState(() => !bilgiGoruldu());
-    const [gir, setGir] = useState({ yon: "", n: 0 });
     const kap = useRef(null);
     const panel = useRef(null);
-    const orta = useRef(null);
+    const serit = useRef(null);
+    const cek = useRef({ x: 0, y: 0, anim: 0 });
     const tut = useRef(null);
     const parmak = useRef(null);
     useEffect(() => {
@@ -1301,17 +1301,14 @@
     const H = HAYVANLAR[a];
     const turle = (ai, bi, ci) => HAYVANLAR[ai].halleri[bi][1] + "_" + HAYVANLAR[ai].renkler[ci];
     const guncelle = (tur) => degistir(liste.map((x) => (x.id === son.id ? { ...x, tur } : x)));
-    const girisYap = (yon) => setGir((g) => ({ yon, n: g.n + 1 }));
-    const renk = (d, yon) => {
-      girisYap(yon);
+    const renk = (d) => {
       guncelle(turle(a, b, (c + d + 4) % 4));
     };
-    const hayvan = (d, yon) => {
+    const hayvan = (d) => {
       const na = (a + d + 3) % 3;
       const eskiHal = H.halleri[b][0];
       let nb = HAYVANLAR[na].halleri.findIndex((x) => x[0] === eskiHal);
       if (nb < 0) nb = HAYVANLAR[na].halleri.findIndex((x) => x[0] === "Yüksüz");
-      girisYap(yon);
       guncelle(turle(na, nb, c));
     };
     const hal = (ad) => {
@@ -1322,17 +1319,66 @@
     const insanAcik = H.halleri[b][0] === "Binicili";
     const insanVar = H.halleri.some((x) => x[0] === "Binicili");
     const olcekler = (tur, hedef) => Math.max(1, Math.floor(hedef / BINEK[tur][1]));
-    const onceki = turle(a, b, (c + 3) % 4);
-    const sonraki = turle(a, b, (c + 1) % 4);
-    // yukarı/aşağı komşular: önceki ve sonraki hayvan, aynı hal ve renkte
+    // Ragamaya'daki zırhlar gibi: bütün sıra parmakla kayar. Yatayda renkler, dikeyde hayvanlar; ortadaki ortak.
     const komsuHayvan = (d) => {
-      const na = (a + d + 3) % 3;
+      const na = (((a + d) % 3) + 3) % 3;
       let nb = HAYVANLAR[na].halleri.findIndex((x) => x[0] === H.halleri[b][0]);
       if (nb < 0) nb = HAYVANLAR[na].halleri.findIndex((x) => x[0] === "Yüksüz");
       return turle(na, nb, c);
     };
-    const ustteki = komsuHayvan(1);
-    const alttaki = komsuHayvan(-1);
+    const ogeler = [[0, 0, son.tur]];
+    for (const o of [-2, -1, 1, 2]) ogeler.push([o, 0, turle(a, b, (((c + o) % 4) + 4) % 4)]);
+    for (const o of [-2, -1, 1, 2]) ogeler.push([0, o, komsuHayvan(o)]);
+    const ADIM_X = 118;
+    const ADIM_Y = 100;
+    const yerlestir = () => {
+      const el = serit.current;
+      if (!el) return;
+      const { x: cx, y: cy } = cek.current;
+      for (const k of el.children) {
+        const ox = +k.dataset.x;
+        const oy = +k.dataset.y;
+        let px = 0;
+        let py = 0;
+        let soluk = 1;
+        if (oy === 0) {
+          px = ox * ADIM_X + cx;
+          py = ox === 0 ? cy : 0;
+          if (ox !== 0) soluk = 1 - Math.min(1, Math.abs(cy) / ADIM_Y);
+        } else {
+          py = oy * ADIM_Y + cy;
+          soluk = 1 - Math.min(1, Math.abs(cx) / ADIM_X);
+        }
+        const t = Math.min(2, Math.hypot(px / ADIM_X, py / ADIM_Y));
+        const olc = 1 - 0.62 * Math.min(1, t);
+        const op = (t <= 1 ? 1 - 0.6 * t : Math.max(0, 0.4 - (t - 1) * 0.8)) * soluk;
+        k.style.transform = "translate(-50%,-50%) translate(" + px + "px," + py + "px) scale(" + olc + ")";
+        k.style.opacity = op;
+        k.style.zIndex = t < 0.5 ? 2 : 1;
+      }
+    };
+    useEffect(() => {
+      cancelAnimationFrame(cek.current.anim);
+      cek.current = { x: 0, y: 0, anim: 0 };
+      yerlestir();
+    });
+    const kaydirBitir = (hedefX, hedefY, sonra) => {
+      const c0 = cek.current;
+      const x0 = c0.x;
+      const y0 = c0.y;
+      const t0 = performance.now();
+      const adim = (t) => {
+        const p = Math.min(1, (t - t0) / 180);
+        const e = 1 - Math.pow(1 - p, 3);
+        cek.current.x = x0 + (hedefX - x0) * e;
+        cek.current.y = y0 + (hedefY - y0) * e;
+        yerlestir();
+        if (p < 1) cek.current.anim = requestAnimationFrame(adim);
+        else if (sonra) sonra();
+      };
+      cancelAnimationFrame(c0.anim);
+      c0.anim = requestAnimationFrame(adim);
+    };
     const bilgiKapat = () => {
       if (!bilgi) return;
       setBilgi(false);
@@ -1364,34 +1410,31 @@
       if (!t.hareket) return setAcik(!acik);
       setAcik(t.taban + t.dx < t.w / 2);
     };
-    // Önizleme: sağa sola kaydır = renk, yukarı aşağı kaydır = binek
+    // Önizleme: sağa sola kaydır = renk, yukarı aşağı kaydır = binek (ikisi de sonsuz döner)
     const onDown = (e) => {
-      parmak.current = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
+      cancelAnimationFrame(cek.current.anim);
+      parmak.current = { x: e.clientX - cek.current.x, y: e.clientY - cek.current.y, eksen: "" };
       e.currentTarget.setPointerCapture(e.pointerId);
       bilgiKapat();
     };
     const onMove = (e) => {
       const g = parmak.current;
       if (!g) return;
-      g.dx = e.clientX - g.x;
-      g.dy = e.clientY - g.y;
-      const el = e.currentTarget.querySelector(".cvc-orta"); // anahtar değişince eleman yenilenir, ref'e güvenme
-      if (!el) return;
-      el.style.animation = "none";
-      el.style.transform = Math.abs(g.dx) >= Math.abs(g.dy) ? "translateX(" + g.dx * 0.6 + "px)" : "translateY(" + g.dy * 0.6 + "px)";
+      const dx = e.clientX - g.x;
+      const dy = e.clientY - g.y;
+      if (!g.eksen && Math.hypot(dx, dy) > 6) g.eksen = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+      cek.current.x = g.eksen === "x" ? dx : 0;
+      cek.current.y = g.eksen === "y" ? dy : 0;
+      yerlestir();
     };
-    const onUp = (e) => {
+    const onUp = () => {
       const g = parmak.current;
       parmak.current = null;
-      const el = e.currentTarget.querySelector(".cvc-orta");
-      if (el) {
-        el.style.transform = "";
-        el.style.animation = "";
-      }
       if (!g) return;
-      const yatay = Math.abs(g.dx) >= Math.abs(g.dy);
-      if (yatay && Math.abs(g.dx) > 28) renk(g.dx < 0 ? 1 : -1, g.dx < 0 ? "sag" : "sol");
-      else if (!yatay && Math.abs(g.dy) > 28) hayvan(g.dy < 0 ? 1 : -1, g.dy < 0 ? "yukari" : "asagi");
+      const { x: cx, y: cy } = cek.current;
+      if (Math.abs(cx) > 36) kaydirBitir(cx < 0 ? -ADIM_X : ADIM_X, 0, () => renk(cx < 0 ? 1 : -1));
+      else if (Math.abs(cy) > 30) kaydirBitir(0, cy < 0 ? -ADIM_Y : ADIM_Y, () => hayvan(cy < 0 ? 1 : -1));
+      else kaydirBitir(0, 0);
     };
     const ekle = () => liste.length < EN_COK && degistir([...liste, yeniBinek(siradaki(liste))]);
     const cikar = () => liste.length > 1 && degistir(liste.slice(0, -1));
@@ -1420,15 +1463,13 @@
         oge(
           "div",
           { className: "cvc-onizleme", onPointerDown: onDown, onPointerMove: onMove, onPointerUp: onUp, onPointerCancel: onUp },
-          oge("span", { className: "cvc-hayalet cvc-ust" }, oge(BinekResmi, { tur: ustteki, olcek: olcekler(ustteki, 60), yuru: false })),
-          oge("span", { className: "cvc-hayalet cvc-alt" }, oge(BinekResmi, { tur: alttaki, olcek: olcekler(alttaki, 60), yuru: false })),
-          oge("span", { className: "cvc-hayalet" }, oge(BinekResmi, { tur: onceki, olcek: olcekler(onceki, 60), yuru: false })),
           oge(
-            "span",
-            { ref: orta, key: gir.n, className: "cvc-orta" + (gir.yon ? " cvc-gir-" + gir.yon : ""), style: { display: "block" } },
-            oge(BinekResmi, { tur: son.tur, olcek: olcekler(son.tur, 170), yuru: true }),
+            "div",
+            { ref: serit, className: "cvc-serit" },
+            ...ogeler.map(([ox, oy, tur]) =>
+              oge("span", { className: "cvc-oge", "data-x": ox, "data-y": oy }, oge(BinekResmi, { tur, olcek: olcekler(tur, 170), yuru: ox === 0 && oy === 0 })),
+            ),
           ),
-          oge("span", { className: "cvc-hayalet" }, oge(BinekResmi, { tur: sonraki, olcek: olcekler(sonraki, 60), yuru: false })),
         ),
         bilgi && acik
           ? oge(
