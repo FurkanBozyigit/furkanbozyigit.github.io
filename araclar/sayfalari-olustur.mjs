@@ -520,12 +520,12 @@ function eserSayfasi(kok, e) {
   const katmanlar = e.katman
     ? `
       <div class="katmanlar" id="katmanlar">
-        ${e.katman.map((ad, i) => `<div class="katman-panel" data-ad="${k(ad[0].toLocaleUpperCase("tr") + ad.slice(1))}"><img src="${g(`katman-${i + 1}.${uzanti(i)}`)}" alt="${alt(ad)}" draggable="false"></div>`).join("\n        ")}
+        ${e.katman.map((ad, i) => `<div class="katman-panel" data-ad="${k(ad[0].toLocaleUpperCase("tr") + ad.slice(1))}"><img data-src="${g(`katman-${i + 1}.${uzanti(i)}`)}" alt="${alt(ad)}" draggable="false"></div>`).join("\n        ")}
         <p class="katmanlar__ipucu">Tıkla ve önizle</p>
       </div>`
     : "";
   bolumler.push(`<div class="ana-gorsel" id="ana-gorsel" style="--odak:${e.odak}%;--eser-ust:${e.ust}">
-      <img src="${g("kapak.jpg")}" alt="${k(e.alt)}" draggable="false">${e.yil ? `<span class="yil">${e.yil}</span>` : ""}${katmanlar}
+      <picture><source media="${TELEFON}" srcset="${g("kapak-telefon.jpg")}"><img src="${g("kapak.jpg")}" data-tam="${g("kapak.jpg")}" alt="${k(e.alt)}" draggable="false"></picture>${e.yil ? `<span class="yil">${e.yil}</span>` : ""}${katmanlar}
       <div class="eser__ipucu" aria-hidden="true"><span>Dokun veya aşağı kaydır</span><span class="ipucu-cizgi"></span></div>
       <div class="palet" id="palet" data-renkler="${k(JSON.stringify(RENKLER[e.slug]))}"></div>
     </div>`);
@@ -547,8 +547,8 @@ function eserSayfasi(kok, e) {
 
   if (e.surgu)
     bolumler.push(`<div class="surgu">
-      <img src="${g(e.surgu.sonra)}" alt="${k(e.alt)}" draggable="false">
-      <img class="surgu__once" src="${g(e.surgu.once)}" alt="${alt(e.surgu.onceAlt)}" draggable="false">
+      <img src="${g(e.surgu.sonra)}" alt="${k(e.alt)}" draggable="false" loading="lazy">
+      <img class="surgu__once" src="${g(e.surgu.once)}" alt="${alt(e.surgu.onceAlt)}" draggable="false" loading="lazy">
       <span class="surgu__cizgi"></span><span class="surgu__tutamac" aria-hidden="true">↔</span>
       <span class="surgu__etiket">${e.surgu.sol}</span><span class="surgu__etiket surgu__etiket--sag">${e.surgu.sag}</span>
     </div>`);

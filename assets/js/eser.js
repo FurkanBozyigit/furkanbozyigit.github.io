@@ -125,6 +125,28 @@
   let penceredeKatman = false; // katman penceresi açık mı
   let birlesik = false;
   const paneller = katmanKutusu ? [...katmanKutusu.querySelectorAll(".katman-panel")] : [];
+  // Katman resimleri sayfa açılırken inmez: katman düğmesine dokunulunca (bilgisayarda sayfa boşa çıkınca da) iner
+  let katmanSozu = null,
+    katmanHazir = false;
+  function katmanlariYukle() {
+    if (!katmanSozu)
+      katmanSozu = Promise.all(
+        paneller.map((p) => {
+          const im = p.querySelector("img");
+          if (!im.getAttribute("src") && im.dataset.src) im.src = im.dataset.src;
+          return im.decode ? im.decode().catch(() => {}) : null;
+        })
+      ).then(() => (katmanHazir = true));
+    return katmanSozu;
+  }
+  if (paneller.length) {
+    const bosta = () =>
+      setTimeout(() => {
+        if (!telefon.matches) (window.requestIdleCallback || setTimeout)(katmanlariYukle);
+      }, 3000);
+    if (document.readyState === "complete") bosta();
+    else addEventListener("load", bosta);
+  }
   const COS_ACI = Math.cos((ACI * Math.PI) / 180);
   const SIN_ACI = Math.sin((ACI * Math.PI) / 180);
   let katmanOlcu = { W: 0, H: 0 };
@@ -337,8 +359,20 @@
       d.classList.toggle("acik", acik);
       d.setAttribute("aria-label", acik ? "Katmanları kapat" : "Katmanları göster");
     };
+    ["pointerenter", "pointerdown", "focus"].forEach((t) => d.addEventListener(t, katmanlariYukle, { passive: true }));
     d.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (!katmanHazir) {
+        // resimler daha inmediyse kısa bir bekleme (en çok 2,5 sn), sonra aynı dokunuş yeniden işlenir
+        if (d.classList.contains("yukleniyor")) return;
+        d.classList.add("yukleniyor");
+        Promise.race([katmanlariYukle(), new Promise((r) => setTimeout(r, 2500))]).then(() => {
+          katmanHazir = true;
+          d.classList.remove("yukleniyor");
+          d.click();
+        });
+        return;
+      }
       if (telefon.matches) return yiginAc(!d.closest(".tam-ekran")); // kapaktaysa katmanlar kapağın kendi görüntüsünden ayrışır, önizlemedeyse düzleşip açılır
       if (kapaniyor) return; // kapanma animasyonu bitene kadar bekle
       acik = !acik;
@@ -1033,6 +1067,7 @@
       if (!v) kapat();
     };
     ikon.addEventListener("click", () => ac(!acik));
+    ikon.addEventListener("pointerdown", () => window.FTB.tamHazirla(anaImg), { passive: true }); // renk seçilmeden tam resim insin
 
     const ikiKareSonra = (f) => requestAnimationFrame(() => requestAnimationFrame(f));
 
@@ -1043,7 +1078,7 @@
       const maske = new Image();
       maske.src = document.body.dataset.kok + gruplar[i].maske;
       try {
-        await maske.decode();
+        await Promise.all([maske.decode(), window.FTB.tamHazirla(anaImg)]); // vurgu tam resimden çizilir
       } catch {
         if (secili === i) secili = -1;
         return;

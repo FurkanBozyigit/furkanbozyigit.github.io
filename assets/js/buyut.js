@@ -17,7 +17,47 @@
 
   FTB.telefon = telefon;
   // parmakla: resim olduğu yerde ve boyda başlar, hareketi ikiParmak sürdürür (geri verilen nesneyle)
+  /* Telefona kırpılmış küçük kopya giden resimlerde (data-tam) tam resim ilk gerektiğinde iner; inince <source> kalkar,
+     resim aynı görünümle tam haline geçer. Söz, tam resim yerine oturunca tamamlanır. */
+  const hazirlik = new Map();
+  FTB.tamHazirla = function (img) {
+    if (!img || !img.dataset.tam || img.dataset.tamOldu) return Promise.resolve();
+    if (hazirlik.has(img)) return hazirlik.get(img);
+    const on = new Image();
+    on.src = img.dataset.tam;
+    const soz = (on.decode ? on.decode() : Promise.resolve())
+      .catch(() => {})
+      .then(
+        () =>
+          new Promise((bitti) => {
+            const resim = img.parentElement && img.parentElement.tagName === "PICTURE" ? img.parentElement : null;
+            const tamam = () => {
+              img.dataset.tamOldu = "1";
+              bitti();
+            };
+            if (!resim || !resim.querySelector("source") || (img.currentSrc || "").endsWith(img.dataset.tam.split("/").pop()))
+              return resim && resim.querySelectorAll("source").forEach((s) => s.remove()), tamam();
+            img.addEventListener("load", tamam, { once: true });
+            setTimeout(tamam, 1500);
+            resim.querySelectorAll("source").forEach((s) => s.remove());
+          })
+      );
+    hazirlik.set(img, soz);
+    return soz;
+  };
+
   FTB.tamEkran = function (kaynak, parmakla) {
+    if (kaynak.dataset.tam && !kaynak.dataset.tamOldu) {
+      // tam resim henüz yok: indir, sonra aç (iki parmakla başlayan hareket bu sefer pencere açmaz)
+      if (!kaynak.dataset.bekliyor) {
+        kaynak.dataset.bekliyor = "1";
+        FTB.tamHazirla(kaynak).then(() => {
+          delete kaynak.dataset.bekliyor;
+          if (!parmakla) FTB.tamEkran(kaynak);
+        });
+      }
+      return;
+    }
     if (acik.has(kaynak) || !kaynak.naturalWidth) return;
     acik.add(kaynak);
     const perde = document.createElement("div");

@@ -1103,7 +1103,8 @@ body[data-sayfa="ana"] .alt-bilgi {
   pointer-events: none;
 }
 
-.ana-gorsel > img {
+.ana-gorsel > img,
+.ana-gorsel > picture > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2754,7 +2755,8 @@ body,
     -webkit-user-select: none;
     user-select: none;
   }
-  .ana-gorsel > img {
+  .ana-gorsel > img,
+  .ana-gorsel > picture > img {
     object-position: var(--odak, 50%) 50%;
   }
   .ana-gorsel::after {
@@ -3262,3 +3264,10 @@ body,
 @media (prefers-reduced-motion: reduce) {
   .car-ipucu, .car-ipucu__ok { animation: none !important; }
 }
+
+/* Katman resimleri inerken katman düğmesi hafifçe nabız atar */
+.katman-ikonu.yukleniyor svg { animation: katmanNabiz 0.9s ease-in-out infinite alternate; }
+@keyframes katmanNabiz { from { opacity: 1; } to { opacity: 0.35; } }
+
+/* Telefonda eser kapağı yalnızca görünen dik kısmı indirir (kapak-telefon.jpg); tam resim önizlemede iner */
+.ana-gorsel > picture { display: contents; }
