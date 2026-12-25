@@ -1242,8 +1242,8 @@
 .cvc-ipucu .h{width:34px;height:34px;margin-bottom:5px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.25);display:grid;place-items:center}
 .cvc-ipucu svg{width:14px;height:14px;display:block}
 .cvc-sol{left:0}.cvc-sag{right:0}
-.cvc-durdur{position:absolute;left:50%;top:50%;z-index:3;width:56px;height:56px;margin:-28px 0 0 -28px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#2B1A1D;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer;animation:cvcBelir .3s ease-out}
-.cvc-durdur svg{width:20px;height:20px;display:block}
+.cvc-durdur{position:absolute;left:50%;bottom:26px;z-index:3;width:40px;height:40px;margin-left:-20px;padding:0;border:0;border-radius:12px;background:rgba(255,255,255,.94);color:#8a7f76;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer;animation:cvcBelir .3s ease-out}
+.cvc-durdur svg{width:16px;height:16px;display:block}
 @keyframes cvcBelir{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 .cvc-ipuclari .cvc-ipucu{opacity:0;transition:opacity .6s ease}
 .cvc-ipuclari.cvc-goster .cvc-ipucu{opacity:1}
@@ -1837,7 +1837,7 @@
         oge(
           "button",
           { type: "button", className: "cvc-durdur", "aria-label": "Ara sahneyi durdur", onClick: durdur },
-          oge("svg", { viewBox: "0 0 14 14", "aria-hidden": "true" }, oge("rect", { x: "3", y: "3", width: "8", height: "8", rx: "1.5", fill: "currentColor" })),
+          oge("svg", { viewBox: "0 0 14 14", "aria-hidden": "true" }, oge("rect", { x: "3", y: "2", width: "2.8", height: "10", rx: "1", fill: "currentColor" }), oge("rect", { x: "8.2", y: "2", width: "2.8", height: "10", rx: "1", fill: "currentColor" })),
         ),
       tel && oge(BinekCekmecesi, { liste: liste, sonuc: sonucUygula, gizli: araSahne }),
       menu && !tel && oge(VaryasyonMenusu, { liste: liste, degistir: setListe, kapat: () => setMenu(false) }),
