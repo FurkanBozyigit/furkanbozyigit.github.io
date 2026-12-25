@@ -853,6 +853,11 @@ body[data-sayfa="ana"] .alt-bilgi {
   letter-spacing: -0.01em;
 }
 
+.alt-bilgi__isim a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .alt-bilgi__unvan {
   font-size: 14px;
   font-weight: 400;

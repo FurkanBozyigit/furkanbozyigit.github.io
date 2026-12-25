@@ -219,7 +219,7 @@ function altBilgi(kok, aktif) {
   return `<footer class="alt-bilgi">${sahne}
   <div class="alt-bilgi__icerik">
     <div class="alt-bilgi__kimlik">
-      <p class="alt-bilgi__isim">${ISIM}</p>
+      <p class="alt-bilgi__isim"><a href="${kok}index.html">${ISIM}</a></p>
       <p class="alt-bilgi__unvan">2D Oyun Sanatı ve İllüstrasyon</p>
     </div>
     <div class="alt-bilgi__sutunlar">
