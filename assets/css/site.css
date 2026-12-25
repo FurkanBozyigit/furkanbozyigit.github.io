@@ -3271,3 +3271,667 @@ body,
 
 /* Telefonda eser kapağı yalnızca görünen dik kısmı indirir (kapak-telefon.jpg); tam resim önizlemede iner */
 .ana-gorsel > picture { display: contents; }
+
+/* ---------- Mikatia ---------- */
+
+body[data-sayfa="mikatia"] .menu {
+  color: #f4eed9;
+  mix-blend-mode: normal;
+}
+
+/* Açık zeminli "Dünyayı kuran parçalar" bölümünde menü koyulaşır (mikatia.js) */
+body[data-sayfa="mikatia"] .menu.koyu-yazi:not(.acik) {
+  color: #17120f;
+}
+
+.mk-koyu {
+  background: #06110e;
+  color: #f4eed9;
+}
+
+.mk-sahne {
+  position: relative;
+  z-index: 0;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
+  overflow: clip;
+  background: #06110e;
+}
+
+.mk-sahne .kap {
+  position: relative;
+}
+
+.mk-koyu .y-govde {
+  color: #f4eed9;
+}
+
+/* Sahne resmi bölümü kaplar; Paladin aynı kutunun içinde yüzdeyle durduğu için zemindeki yeri hiç kaymaz.
+   --en-boy: resmin en/boy oranı, --tasma: katmanlar kayarken kenarın açılmaması için pay */
+.mk-kutu {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.mk-tuval {
+  --en-boy: 1.77778;
+  --tasma: 0px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw + var(--tasma), (100cqh + var(--tasma)) * var(--en-boy));
+  aspect-ratio: var(--en-boy);
+  transform: translate(-50%, -50%);
+}
+
+.mk-tuval img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.mk-kapak .mk-tuval {
+  --tasma: 180px;
+}
+
+.mk-perde {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mk-kapak .mk-perde {
+  background: linear-gradient(0deg, rgba(5, 10, 8, 0.93) 5%, rgba(5, 10, 8, 0) 28%), linear-gradient(90deg, rgba(5, 16, 13, 0.72), rgba(5, 16, 13, 0) 62%);
+}
+
+/* Bekleme animasyonu: oyundaki 8 kare, saniyede 4 kare */
+.mk-bekleyen {
+  position: absolute;
+  left: 55.3125%;
+  top: 64.5238%;
+  width: 7.9018%;
+  height: 14.7619%;
+  background: url("../img/mikatia/kapak-pc-paladin.webp") 0 0 / 800% 100% no-repeat;
+  animation: mk-bekle 2s steps(8, jump-none) infinite;
+}
+
+@keyframes mk-bekle {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+.mk-kapak.uzakta .mk-bekleyen {
+  animation-play-state: paused;
+}
+
+.mk-kapak__yazi {
+  position: absolute;
+  inset: 24% 0 auto;
+}
+
+.mk-kapak__baslik {
+  margin-left: -8px; /* M'nin boşluğu: harf alttaki yazıyla aynı hizada başlasın */
+  font: 800 176px/1 var(--f-baslik);
+  letter-spacing: -0.03em;
+  text-shadow: 0 4px 50px rgba(4, 20, 17, 0.7);
+}
+
+.mk-kapak__tanitim {
+  max-width: 470px;
+  margin-top: 20px;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 14px #04140f;
+}
+
+.mk-kunye {
+  position: absolute;
+  inset: auto 0 42px;
+}
+
+.mk-kunye dl {
+  display: flex;
+  gap: 64px;
+}
+
+.mk-kunye dt {
+  margin-bottom: 3px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.mk-kunye dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+/* Hikâye */
+.mk-hikaye .mk-perde {
+  background: linear-gradient(90deg, rgba(5, 16, 13, 0.9), rgba(5, 16, 13, 0) 62%);
+}
+
+.mk-hikaye .kap {
+  top: 20%;
+}
+
+.mk-hikaye h2 {
+  max-width: 640px;
+  font-size: 72px;
+  line-height: 1;
+}
+
+.mk-hikaye .y-govde {
+  max-width: 500px;
+  margin-top: 22px;
+  font-weight: 400;
+  font-size: 20px;
+}
+
+/* Kahraman */
+.mk-kahraman .mk-perde {
+  background: linear-gradient(90deg, rgba(7, 17, 14, 0.92), rgba(7, 17, 14, 0.1) 33%, rgba(7, 17, 14, 0) 40%, rgba(7, 17, 14, 0) 66%, rgba(7, 17, 14, 0.88) 74%, rgba(7, 17, 14, 0.95));
+}
+
+.mk-kahraman .kap {
+  top: 17%;
+}
+
+.mk-kahraman__giris {
+  max-width: 260px;
+}
+
+.mk-kahraman__giris .y-govde {
+  margin-top: 14px;
+}
+
+/* Bir karenin sahnedeki yeri: oyundaki 640×560'lık kare, aynı kamerayla */
+.mk-paladin {
+  position: absolute;
+  left: 28.3%;
+  top: 40.35%;
+  width: 34.99%;
+  height: 54.5%;
+}
+
+.mk-paladin i {
+  position: absolute;
+  inset: 0;
+  background: 0 0 no-repeat;
+  visibility: hidden;
+}
+
+.mk-paladin i.gorunur {
+  visibility: visible;
+}
+
+.mk-hareketler {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-hareketler li + li {
+  border-top: 1px solid rgba(244, 238, 217, 0.18);
+}
+
+.mk-hareketler button {
+  display: block;
+  width: 100%;
+  padding: 15px 0;
+  font: 700 21px/1.25 var(--f-baslik);
+  letter-spacing: -0.01em;
+  text-align: left;
+  color: rgba(244, 238, 217, 0.66);
+  transition: color 0.25s;
+}
+
+.mk-hareketler button[aria-pressed="true"] {
+  color: #fabd38;
+}
+
+.mk-hareketler p {
+  display: none;
+  margin: -7px 0 15px;
+}
+
+.mk-hareketler button[aria-pressed="true"] + p {
+  display: block;
+}
+
+.mk-ok,
+.mk-noktalar {
+  display: none;
+}
+
+@media (hover: hover) {
+  .mk-hareketler button:not([aria-pressed="true"]):hover {
+    color: #f4eed9;
+  }
+}
+
+/* Oyundan sahneler */
+.mk-sahneler {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 96px 0 40px;
+  background: #0b1a17;
+}
+
+.mk-galeri {
+  --buyuk: min(900px, (100vh - 250px) * 1.7778); /* büyük kare ekranın boyuna da sığar */
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.mk-galeri__buyuk {
+  position: relative;
+  width: var(--buyuk);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #06110e;
+}
+
+.mk-galeri__buyuk img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+.mk-galeri__buyuk .secili img {
+  opacity: 1;
+}
+
+.mk-galeri__kucuk {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 214px;
+}
+
+.mk-galeri__kucuk button {
+  display: block;
+  overflow: hidden;
+  height: calc((100% - 33px) / 4);
+  border-radius: 8px;
+  opacity: 0.6;
+  transition: opacity 0.25s;
+}
+
+.mk-galeri__kucuk button[aria-pressed="true"] {
+  opacity: 1;
+  box-shadow: 0 0 0 3px #fabd38;
+}
+
+.mk-galeri__kucuk img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) {
+  .mk-galeri__kucuk button:hover {
+    opacity: 1;
+  }
+}
+
+/* Dünyayı kuran parçalar */
+.mk-cizimler {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 96px 0 40px;
+  background: #eef1ea;
+  color: #17120f;
+}
+
+.mk-cizimler .y-govde {
+  max-width: 600px;
+  margin-top: 14px;
+  color: #17120f;
+}
+
+.mk-sekmeler {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0 22px;
+}
+
+.mk-sekmeler button {
+  padding: 11px 16px;
+  border-radius: 99px;
+  background: #dfe5da;
+  font: 600 14px/1.3 var(--f-metin);
+  transition: background 0.25s, color 0.25s;
+}
+
+.mk-sekmeler button[aria-selected="true"] {
+  background: #12312b;
+  color: #f4eed9;
+}
+
+.mk-sekmeler span + span {
+  margin-left: 5px;
+  opacity: 0.6;
+}
+
+.mk-izgaralar {
+  display: grid;
+}
+
+.mk-izgara {
+  --kare: clamp(120px, 22vh, 210px);
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-columns: repeat(4, 1fr);
+  align-content: start;
+  gap: 14px;
+}
+
+.mk-izgara[hidden] {
+  display: grid; /* sekme değişince bölümün boyu oynamasın */
+  visibility: hidden;
+}
+
+.mk-izgara figure > div {
+  display: grid;
+  place-items: center;
+  height: var(--kare);
+  padding: 16px;
+  border-radius: 10px;
+  background: #dfe5da;
+}
+
+.mk-izgara img {
+  width: auto;
+  height: auto;
+  max-height: calc(var(--kare) - 32px);
+}
+
+.mk-izgara figcaption {
+  margin-top: 7px;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1199px) {
+  .mk-sahne .kap,
+  .mk-cizimler .kap {
+    padding: 0 40px;
+  }
+  .mk-hareketler {
+    right: 40px;
+    width: 250px;
+  }
+  .mk-kapak__baslik {
+    font-size: 140px;
+  }
+  .mk-hikaye h2 {
+    font-size: 56px;
+  }
+}
+
+/* Yan tutulan telefon */
+@media (min-width: 810px) and (max-height: 500px) {
+  .mk-sahne {
+    min-height: 0;
+  }
+  .mk-kapak__baslik {
+    font-size: 84px;
+  }
+  .mk-kapak__tanitim {
+    margin-top: 8px;
+    font-size: 18px;
+  }
+  .mk-kunye {
+    bottom: 20px;
+  }
+  .mk-hikaye h2 {
+    font-size: 40px;
+  }
+  .mk-hareketler button {
+    padding: 7px 0;
+    font-size: 17px;
+  }
+  .mk-hareketler p {
+    margin: -2px 0 7px;
+    font-size: 14px;
+  }
+  .mk-sahneler {
+    height: auto;
+    padding: 80px 0 32px;
+  }
+  .mk-galeri {
+    --buyuk: 72%;
+  }
+}
+
+@media (max-width: 809px) {
+  .mk-sahne .kap,
+  .mk-cizimler .kap {
+    padding: 0 20px;
+  }
+  .mk-tuval {
+    --en-boy: 0.462;
+  }
+  .mk-sahne {
+    min-height: 520px;
+  }
+  /* Kapak adres çubuğunun arkasında da sürer; künye ve düğme çubuğun üstünde kalır */
+  .mk-kapak {
+    --alt-pay: 0px;
+  }
+  @supports (height: 100svh) {
+    .mk-sahne {
+      height: 100svh;
+    }
+    .mk-kapak {
+      --alt-pay: calc(max(100lvh, var(--yuk, 0px)) - 100svh);
+      height: calc(max(100svh, 520px) + var(--alt-pay));
+    }
+  }
+  .mk-kapak .mk-tuval {
+    --en-boy: 0.52632;
+  }
+  .mk-kapak .mk-perde {
+    background: linear-gradient(0deg, rgba(5, 10, 8, 0.93) 5%, rgba(5, 10, 8, 0) 28%), linear-gradient(180deg, rgba(5, 16, 13, 0.72), rgba(5, 16, 13, 0) 50%);
+  }
+  .mk-bekleyen {
+    left: 39%;
+    top: 60.4211%;
+    width: 22%;
+    height: 12.1579%;
+    background-image: url("../img/mikatia/kapak-tel-paladin.webp");
+  }
+  .mk-kapak__yazi {
+    top: 15%;
+    text-align: center;
+  }
+  .mk-kapak__baslik {
+    margin-left: 0;
+    font-size: min(22.5vw, 150px);
+  }
+  .mk-kapak__tanitim {
+    max-width: 290px;
+    margin: 12px auto 0;
+    font-size: 18px;
+  }
+  .mk-kunye {
+    bottom: calc(34px + var(--alt-pay));
+  }
+  .mk-kunye dl {
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mk-kunye dt {
+    font-size: 12px;
+  }
+  .mk-kunye dd {
+    font-size: 14.5px;
+  }
+  .mk-kapak .kapak__derinlik {
+    bottom: calc(96px + var(--alt-pay));
+  }
+
+  .mk-hikaye .mk-perde {
+    background: linear-gradient(180deg, rgba(5, 16, 13, 0.9) 25%, rgba(5, 16, 13, 0) 62%);
+  }
+  .mk-hikaye .kap {
+    top: 14%;
+  }
+  .mk-hikaye h2 {
+    font-size: min(10vw, 64px);
+  }
+  .mk-hikaye .y-govde {
+    font-size: 17px;
+  }
+
+  /* Hareketler: seçili olanın adı ortada, oklarla değişir */
+  .mk-kahraman .mk-perde {
+    background: linear-gradient(180deg, rgba(7, 17, 14, 0.92), rgba(7, 17, 14, 0.55) 28%, rgba(7, 17, 14, 0) 42%, rgba(7, 17, 14, 0) 68%, rgba(7, 17, 14, 0.94) 80%, #07110e);
+  }
+  .mk-kahraman .kap {
+    position: absolute;
+    inset: 0;
+  }
+  .mk-kahraman__giris {
+    max-width: 340px;
+    padding-top: 12vh;
+  }
+  .mk-paladin {
+    left: -10.6%;
+    top: 38.66%;
+    width: 104.4%;
+    height: 42.25%;
+  }
+  .mk-hareketler {
+    inset: auto 20px 64px;
+    width: auto;
+    height: 86px;
+    text-align: center;
+  }
+  .mk-hareketler li {
+    display: none;
+  }
+  .mk-hareketler li + li {
+    border: 0;
+  }
+  .mk-hareketler li:has([aria-pressed="true"]) {
+    display: block;
+  }
+  .mk-hareketler button {
+    padding: 0 40px;
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 34px;
+    text-align: center;
+  }
+  .mk-hareketler p {
+    max-width: 300px;
+    margin: 8px auto 0;
+    line-height: 1.4;
+  }
+  .mk-ok {
+    position: absolute;
+    z-index: 1;
+    bottom: 111px;
+    left: 8px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 44px;
+  }
+  .mk-ok--ileri {
+    left: auto;
+    right: 8px;
+  }
+  .mk-ok svg {
+    width: 22px;
+    height: 22px;
+  }
+  .mk-noktalar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 36px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  .mk-noktalar i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(244, 238, 217, 0.35);
+    transition: background 0.25s;
+  }
+  .mk-noktalar i.secili {
+    background: #fabd38;
+  }
+
+  .mk-sahneler {
+    justify-content: flex-start;
+    height: auto;
+    min-height: 100vh;
+    padding: 14vh 0 40px;
+  }
+  .mk-galeri {
+    display: block;
+  }
+  .mk-galeri__buyuk {
+    width: auto;
+    aspect-ratio: 900 / 1160;
+  }
+  .mk-galeri__kucuk {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    max-width: none;
+    margin-top: 12px;
+  }
+  .mk-galeri__kucuk button {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .mk-cizimler {
+    justify-content: flex-start;
+    padding: 12vh 0 56px;
+  }
+  .mk-izgara {
+    --kare: 130px;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .mk-izgara[hidden] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-bekleyen {
+    animation: none;
+  }
+}

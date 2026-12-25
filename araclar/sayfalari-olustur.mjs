@@ -404,7 +404,7 @@ ${satirlar.join("\n")}
 
 function sayfa(ayar) {
   const yolBas = ayar.yol ? ayar.yol.replace(/\/?$/, "/") : "";
-  SITE_HARITASI.push(yolBas);
+  if (!ayar.test) SITE_HARITASI.push(yolBas); // test: deneme sayfası, arama motorlarına kapalı
   const derin = ayar.yol.split("/").filter(Boolean).length;
   const ADRES = "https://furkanbozyigit.github.io/";
   const diller = `<link rel="alternate" hreflang="tr" href="${ADRES}${yolBas}">
@@ -414,7 +414,7 @@ function sayfa(ayar) {
   sayfaYaz({ ...ayar, kok: "../".repeat(derin + 1), dil: "en", diller, karsi: "../".repeat(derin + 1) + yolBas + "index.html" });
 }
 
-function sayfaYaz({ yol, baslik, aciklama, id, aktif, betikler = [], ust, govde, kok, dil, diller, karsi }) {
+function sayfaYaz({ yol, test, baslik, aciklama, id, aktif, betikler = [], ust, govde, kok, dil, diller, karsi }) {
   const js = ["dil", "site", ...betikler].map((ad) => `<script src="${kok}${surumlu(`assets/js/${ad}.js`)}" defer></script>`).join("\n");
   const html = `<!DOCTYPE html>
 <html lang="tr">
@@ -446,7 +446,7 @@ ${diller}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-${ust ? `<meta name="theme-color" media="(max-width: 809px)" content="${ust}">\n` : ""}<meta name="theme-color" content="${id === "hakkimda" ? "#000000" : "#ffffff"}">
+${test ? '<meta name="robots" content="noindex">\n' : ""}${ust ? `<meta name="theme-color" media="(max-width: 809px)" content="${ust}">\n` : ""}<meta name="theme-color" content="${id === "hakkimda" ? "#000000" : "#ffffff"}">
 <link rel="stylesheet" href="${kok}${surumlu("assets/css/site.css")}">
 ${js}
 </head>
@@ -465,6 +465,10 @@ ${altBilgi(kok, aktif)}
   writeFileSync(dosya, webpla(dil === "en" ? ingilizceYap(html, kok) : html));
   console.log("yazıldı:", join(dil === "en" ? "en" : "", yol, "index.html"));
 }
+
+// Telefonu eğince katmanların kaymasını başlatan düğme (yalnızca telefonda görünür)
+const DERINLIK_DUGMESI =
+  '<button class="kapak__derinlik" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4.5" width="8" height="15" rx="1.8" transform="rotate(14 12 12)"/><path d="M4 9v6M20 9v6"/></svg><span>Derinlik için dokun</span></button>';
 
 /* ---------- Ana sayfa ---------- */
 
@@ -498,7 +502,7 @@ sayfa({
     <div class="geyik-kafa geyik-kafa--anne" data-pivot="0.5334,0.5778">${resim("4a-anne-bas.webp")}${resim("4c-anne-goz.webp", " anne-goz")}</div>
     <div class="geyik-kafa geyik-kafa--yavru" data-pivot="0.4254,0.7398">${resim("4b-yavru-bas.webp")}</div>
   </div>
-  <button class="kapak__derinlik" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4.5" width="8" height="15" rx="1.8" transform="rotate(14 12 12)"/><path d="M4 9v6M20 9v6"/></svg><span>Derinlik için dokun</span></button>
+  ${DERINLIK_DUGMESI}
   <div class="kapak__ipucu" aria-hidden="true"><span class="yalniz-genis">Aşağı kaydır</span><span class="yalniz-telefon">Dokun veya aşağı kaydır</span><span class="ipucu-cizgi"></span></div>
 </header>
 
@@ -674,15 +678,146 @@ for (const e of ESERLER)
     govde: (kok) => eserSayfasi(kok, e),
   });
 
-/* ---------- Mikatia: sayfa daha sonra eklenecek ---------- */
+/* ---------- Mikatia ---------- */
 
+// Asıl adres şimdilik boş sayfa; yeni sayfa onaylanana kadar /test1-mikatia/ adresinde denenir (aşağıda).
 sayfa({
   yol: "mikatia",
-  id: "mikatia",
+  id: "mikatia-bos",
   aktif: "mikatia",
   baslik: `Mikatia · ${ISIM}`,
   aciklama: "Mikatia: elle çizilmiş bir 2D aksiyon macera oyunu.",
   govde: () => `<section class="bos-sayfa"><h1 class="gizli">Mikatia</h1></section>`,
+});
+
+// [ad, açıklama, klip]: kareler assets/img/mikatia/paladin-<klip>.webp, hızları assets/js/mikatia.js içinde
+const HAREKETLER = [
+  ["Koşu", "Ormanda ve zindanda yol alır.", "kos"],
+  ["Zıplama", "Kayaların ve boşlukların üzerinden geçer.", "zipla"],
+  ["Balta vuruşu", "Yakındaki düşmana ağır bir darbe.", "vur"],
+  ["Balta fırlatma", "Balta düşmanların arasından geçer, en arkadakine saplanır.", "firlat"],
+  ["Kalkan vuruşu", "Baltası elinde değilken kalkanıyla vurur.", "kalkan"],
+];
+const ILK_HAREKET = 2;
+
+// Sırayla sahne-1..4.webp; telefonda büyük karede dik kırpılmış sahne-1..4-tel.webp
+const MIKATIA_SAHNELER = [
+  "Zindan kapısına koşan Paladin",
+  "Ormanda zıplayan Paladin",
+  "Zindanın içinde Paladin",
+  "Işık huzmelerinin altında Paladin",
+];
+
+// [ad, dosya, en, boy]
+const CIZIMLER = {
+  Orman: [
+    ["Zindan kapısı", "kapi", 560, 242],
+    ["Yaşlı ağaç", "agac", 401, 560],
+    ["Orman ağacı", "agac2", 432, 560],
+    ["Yosunlu kaya", "kaya", 495, 447],
+    ["Taşlar", "taslar", 424, 178],
+    ["Orman çiçeği", "cicek", 560, 549],
+    ["Yapraklı dal", "dal", 560, 486],
+    ["Çimen", "cim", 409, 155],
+  ],
+  Zindan: [
+    ["Zindan duvarı", "duvar2", 560, 356],
+    ["Tuğla kemer", "kemer2", 293, 560],
+    ["Taş sütun", "sutun", 111, 580],
+    ["Yıkık tuğlalar", "tugla", 405, 121],
+  ],
+};
+
+function mikatia(kok) {
+  const R = `${kok}assets/img/mikatia/`;
+  const resim = (pc, tel, { alt = "", sinif = "", gec = true } = {}) =>
+    `<picture${sinif && ` class="${sinif}"`}><source media="(max-width: 809px)" srcset="${R}${tel}.webp"><img src="${R}${pc}.webp" alt="${k(alt)}" decoding="async"${gec ? ' loading="lazy"' : ""}></picture>`;
+  const katman = (derinlik, ad, ek = "") =>
+    `<div class="katman" data-derinlik="${derinlik}"><div class="mk-kutu"><div class="mk-tuval">${resim(`kapak-pc-${ad}`, `kapak-tel-${ad}`, { gec: false })}${ek}</div></div></div>`;
+  const zemin = (ad, ek = "") => `<div class="mk-kutu" aria-hidden="true"><div class="mk-tuval">${resim(ad, `${ad}-tel`)}${ek}</div></div>
+    <div class="mk-perde"></div>`;
+  const ok = (yon, ad, yol) =>
+    `<button class="mk-ok mk-ok--${yon}" type="button" aria-label="${ad}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${yol}"/></svg></button>`;
+  return `<div class="mk-koyu" data-sahneler>
+  <header class="mk-sahne mk-kapak">
+    ${katman(24, "arka")}
+    ${katman(60, "orta", '<div class="mk-bekleyen"></div>')}
+    <div class="katman" data-derinlik="44"><div class="isiklar" data-adet="18" data-renk="#F1EDC0" data-boyut="4" data-parlaklik="0.9" data-ust="20" data-alt="80" data-tohum="5"></div></div>
+    ${katman(90, "on")}
+    <div class="mk-perde"></div>
+    <div class="mk-kapak__yazi"><div class="kap">
+      <h1 class="mk-kapak__baslik" lang="en">Mikatia</h1>
+      <p class="mk-kapak__tanitim">Bir Paladin, bir balta ve ormanın altında bekleyen zindanlar.</p>
+    </div></div>
+    <div class="mk-kunye"><dl class="kap">
+      <div><dt>Tür</dt><dd>2D aksiyon RPG</dd></div>
+      <div><dt>Görsel dünya</dt><dd>Elle çizilmiş</dd></div>
+      <div><dt>Durum</dt><dd>Erken geliştirme</dd></div>
+    </dl></div>
+    ${DERINLIK_DUGMESI}
+  </header>
+  <section class="mk-sahne mk-hikaye" aria-labelledby="mk-hikaye-baslik">
+    ${zemin("hikaye")}
+    <div class="kap">
+      <h2 class="y-bolum" id="mk-hikaye-baslik" data-yazi="harf">Elle çizilmiş bir Orta Çağ masalı</h2>
+      <p class="y-govde" data-yazi="satir">Paladin ormanda ilerler, taş kapıların ardındaki zindanlara iner. Her ağaç, taş ve kapı tek tek elle çizildi.</p>
+    </div>
+  </section>
+  <section class="mk-sahne mk-kahraman" aria-labelledby="mk-kahraman-baslik">
+    ${zemin("kahraman", `<div class="mk-paladin" data-yol="${R}"></div>`)}
+    <div class="kap">
+      <div class="mk-kahraman__giris">
+        <h2 class="y-bolum" id="mk-kahraman-baslik">Paladin</h2>
+        <p class="y-govde">Oyunun kahramanı. Baltasıyla vurur, fırlatır; baltası elinde değilken kalkanıyla dövüşür.</p>
+      </div>
+      <ul class="mk-hareketler">
+        ${HAREKETLER.map(([ad, yazi, klip], i) => `<li><button type="button" data-klip="${klip}" aria-pressed="${i === ILK_HAREKET}">${ad}</button><p class="y-govde">${yazi}</p></li>`).join("\n        ")}
+      </ul>
+      ${ok("geri", "Önceki hareket", "M15 5l-7 7 7 7")}
+      ${ok("ileri", "Sonraki hareket", "M9 5l7 7-7 7")}
+      <div class="mk-noktalar" aria-hidden="true">${HAREKETLER.map((_, i) => `<i${i === ILK_HAREKET ? ' class="secili"' : ""}></i>`).join("")}</div>
+    </div>
+  </section>
+  <section class="mk-sahne mk-sahneler" aria-labelledby="mk-sahneler-baslik">
+    <div class="kap">
+      <h2 class="y-bolum" id="mk-sahneler-baslik" data-yazi="harf">Oyundan sahneler</h2>
+      <div class="mk-galeri">
+        <div class="mk-galeri__buyuk">${MIKATIA_SAHNELER.map((alt, i) => resim(`sahne-${i + 1}`, `sahne-${i + 1}-tel`, { alt, sinif: i ? "" : "secili" })).join("")}</div>
+        <div class="mk-galeri__kucuk">${MIKATIA_SAHNELER.map((alt, i) => `<button type="button" aria-label="${alt}" aria-pressed="${!i}">${resim(`sahne-${i + 1}`, `sahne-${i + 1}-tel`)}</button>`).join("")}</div>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="mk-cizimler" aria-labelledby="mk-cizimler-baslik">
+  <div class="kap">
+    <h2 class="y-bolum" id="mk-cizimler-baslik" data-yazi="harf">Dünyayı kuran parçalar</h2>
+    <p class="y-govde" data-yazi="satir">Orman ve zindan, tek tek çizilmiş bu parçaların üst üste gelmesiyle kuruluyor.</p>
+    <div class="mk-sekmeler" role="tablist" aria-labelledby="mk-cizimler-baslik">${Object.entries(CIZIMLER)
+      .map(([ad, liste], i) => `<button type="button" role="tab" id="mk-sekme-${i}" aria-controls="mk-panel-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ""}><span>${ad}</span><span>${liste.length}</span></button>`)
+      .join("")}</div>
+    <div class="mk-izgaralar">${Object.values(CIZIMLER)
+      .map(
+        (liste, i) => `
+      <div class="mk-izgara" role="tabpanel" id="mk-panel-${i}" aria-labelledby="mk-sekme-${i}"${i ? " hidden" : ""}>
+        ${liste.map(([ad, dosya, en, boy]) => `<figure><div><img src="${R}cizim-${dosya}.webp" width="${en}" height="${boy}" alt="" loading="lazy"></div><figcaption>${ad}</figcaption></figure>`).join("\n        ")}
+      </div>`
+      )
+      .join("")}
+    </div>
+  </div>
+</section>`;
+}
+
+sayfa({
+  yol: "test1-mikatia",
+  test: true,
+  id: "mikatia",
+  aktif: "mikatia",
+  ust: "#06110e",
+  betikler: ["mikatia"],
+  baslik: `Mikatia · ${ISIM}`,
+  aciklama: "Mikatia: elle çizilmiş bir 2D aksiyon RPG.",
+  govde: mikatia,
 });
 
 /* ---------- Caravania ---------- */

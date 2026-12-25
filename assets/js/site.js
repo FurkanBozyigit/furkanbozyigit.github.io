@@ -420,7 +420,7 @@
   // Kapak ekrandayken kapağın üst rengi, tam ekran bir pencere açıkken onun zemini, diğer yerlerde beyaz
   const ustRenk = document.body.style.getPropertyValue("--ust");
   const cubukMeta = document.querySelector('meta[name="theme-color"][media]');
-  const cubukKapak = document.querySelector(".kapak, .ana-gorsel");
+  const cubukKapak = document.querySelector(".kapak, .ana-gorsel, .mk-koyu");
   let kapakGorunur = cubukKapak ? cubukKapak.getBoundingClientRect().bottom > 0 : false;
   let cubukSimdi = ustRenk;
   FTB.cubuk = () => {
@@ -630,7 +630,7 @@
 
   // Telefonu eğme, kapaktaki "Derinlik için dokun" düğmesine basılınca başlar. iPhone ayrıca kendi iznini ister ve bunu ancak bir dokunuşta sorar.
   // İzin verilmezse katmanlar yalnızca kaydırdıkça hareket eder.
-  if (document.querySelector(".kapak") && !azHareket && window.DeviceOrientationEvent && matchMedia("(pointer: coarse)").matches) {
+  if (document.querySelector(".kapak, .mk-kapak") && !azHareket && window.DeviceOrientationEvent && matchMedia("(pointer: coarse)").matches) {
     const EN_COK = 18; // bu kadar derece eğince katmanlar en uca gelir
     const RAD = Math.PI / 180;
     const sinirla = (v) => Math.max(-0.5, Math.min(0.5, v));
@@ -1232,7 +1232,8 @@
       const ekran = window.innerHeight;
       const enAlt = document.documentElement.scrollHeight - ekran;
       const y = [];
-      for (const c of Array.from(el.children)) {
+      // [data-sahneler]: içindeki her bölüm ayrı bir sahnedir (Mikatia)
+      for (const c of Array.from(el.children).flatMap((c) => (c.hasAttribute("data-sahneler") ? Array.from(c.children) : c))) {
         const r = c.getBoundingClientRect();
         if (r.height < 100) continue;
         y.push(r.top + window.scrollY);
@@ -1321,7 +1322,7 @@
     window.addEventListener("scroll", kaydi, { passive: true });
     window.addEventListener("resize", boyut);
   }
-  if (document.body.dataset.sayfa === "ana") sahneKaydirma(document.querySelector("main"));
+  if (["ana", "mikatia"].includes(document.body.dataset.sayfa)) sahneKaydirma(document.querySelector("main"));
 
   /* ---------- Ses dosyası okuma ---------- */
 
