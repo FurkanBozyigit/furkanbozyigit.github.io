@@ -3156,12 +3156,15 @@ body,
     left: 0;
     right: 0;
     top: 0;
-    height: 150px;
+    height: 70px;
     background: linear-gradient(180deg, #2b1a1d, #1f1c3a);
     pointer-events: none;
   }
   .car-sahne--gece .car-sahne__yazi {
-    padding-top: 150px;
+    padding-top: 70px;
+  }
+  .car-ticaret {
+    padding-bottom: 40px;
   }
   /* parçalar: gece kampının üstüne çıkan çekmece */
   .car-parcalar {

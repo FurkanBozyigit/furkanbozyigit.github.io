@@ -1224,7 +1224,7 @@
 .cvc-ik:disabled{opacity:.35;cursor:default}
 .cvc-ik svg{width:24px;height:24px;display:block}
 .cvc-onizleme{position:absolute;left:14px;right:64px;top:64px;bottom:44px;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;touch-action:none;cursor:grab}
-.cvc-hayalet{flex:none;opacity:.4}
+.cvc-hayalet{flex:none;opacity:.4}.cvc-ust,.cvc-alt{position:absolute;left:50%;transform:translateX(-50%)}.cvc-ust{top:8px}.cvc-alt{bottom:8px}
 .cvc-orta{flex:none;animation-duration:.22s;animation-timing-function:ease-out}
 .cvc-gir-sol{animation-name:cvcSol}.cvc-gir-sag{animation-name:cvcSag}.cvc-gir-yukari{animation-name:cvcYukari}.cvc-gir-asagi{animation-name:cvcAsagi}
 .cvc-adet{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font:700 13px 'Space Grotesk',sans-serif;color:#7a7067}
@@ -1316,6 +1316,15 @@
     const olcekler = (tur, hedef) => Math.max(1, Math.floor(hedef / BINEK[tur][1]));
     const onceki = turle(a, b, (c + 3) % 4);
     const sonraki = turle(a, b, (c + 1) % 4);
+    // yukarı/aşağı komşular: önceki ve sonraki hayvan, aynı hal ve renkte
+    const komsuHayvan = (d) => {
+      const na = (a + d + 3) % 3;
+      let nb = HAYVANLAR[na].halleri.findIndex((x) => x[0] === H.halleri[b][0]);
+      if (nb < 0) nb = HAYVANLAR[na].halleri.findIndex((x) => x[0] === "Yüksüz");
+      return turle(na, nb, c);
+    };
+    const ustteki = komsuHayvan(1);
+    const alttaki = komsuHayvan(-1);
     const bilgiKapat = () => {
       if (!bilgi) return;
       setBilgi(false);
@@ -1403,6 +1412,8 @@
         oge(
           "div",
           { className: "cvc-onizleme", onPointerDown: onDown, onPointerMove: onMove, onPointerUp: onUp, onPointerCancel: onUp },
+          oge("span", { className: "cvc-hayalet cvc-ust" }, oge(BinekResmi, { tur: ustteki, olcek: olcekler(ustteki, 60), yuru: false })),
+          oge("span", { className: "cvc-hayalet cvc-alt" }, oge(BinekResmi, { tur: alttaki, olcek: olcekler(alttaki, 60), yuru: false })),
           oge("span", { className: "cvc-hayalet" }, oge(BinekResmi, { tur: onceki, olcek: olcekler(onceki, 60), yuru: false })),
           oge(
             "span",
