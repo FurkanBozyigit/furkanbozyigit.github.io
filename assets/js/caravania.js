@@ -1238,10 +1238,17 @@
 .cvc-bilgi .u{top:10px;left:0;right:0;flex-direction:column;gap:2px}.cvc-bilgi .a{bottom:10px;left:0;right:0;flex-direction:column;gap:2px}
 .cvc-bilgi .l{left:10px;top:50%;transform:translateY(-50%)}.cvc-bilgi .r{right:10px;top:50%;transform:translateY(-50%)}
 .cvc-bilgi i{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.35);box-shadow:0 0 0 8px rgba(255,255,255,.15)}
-.cvc-ipucu{position:absolute;bottom:16px;width:50%;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font:600 12px/1.2 'Space Grotesk',sans-serif;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.65);pointer-events:none}
+.cvc-ipucu{position:absolute;bottom:16px;width:50%;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font:600 12px/1.2 'Space Grotesk',sans-serif;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.6);pointer-events:none}
 .cvc-ipucu .h{width:34px;height:34px;margin-bottom:5px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.25);display:grid;place-items:center}
 .cvc-ipucu svg{width:14px;height:14px;display:block}
 .cvc-sol{left:0}.cvc-sag{right:0}
+.cvc-ipuclari .cvc-ipucu{opacity:0;transition:opacity .6s ease}
+.cvc-ipuclari.cvc-goster .cvc-ipucu{opacity:1}
+@keyframes cvcBas{0%,55%,100%{transform:scale(1)}20%{transform:scale(.82)}}
+@keyframes cvcHalka{0%,15%{transform:scale(1);opacity:0}22%{opacity:.85}60%,100%{transform:scale(1.9);opacity:0}}
+.cvc-goster .cvc-ipucu .h{position:relative;animation:cvcBas 1.2s ease-in-out infinite}
+.cvc-goster .cvc-ipucu .h::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;animation:cvcHalka 1.2s ease-out infinite}
+.cvc-goster .cvc-sag .h,.cvc-goster .cvc-sag .h::after{animation-delay:.6s}
 .cvc-nabiz{position:absolute;bottom:44px;width:34px;height:34px;border-radius:50%;border:2px solid #fff;pointer-events:none;animation:cvcNabiz .5s ease-out forwards}
 @media (prefers-reduced-motion:reduce){.cvc-panel{transition:none}.cvc-orta,.cvc-nabiz{animation:none}}
 `;
@@ -1469,6 +1476,8 @@
     const [menu, setMenu] = useState(false);
     const tel = useTelefon();
     const [nabiz, setNabiz] = useState({ n: 0, sol: true });
+    // Telefonda +/− ipuçları sahne ilk kez ekrana gelince birkaç saniye görünür, sonra kaybolur.
+    const [ipucu, setIpucu] = useState("bekle");
     const listeRef = useRef(liste);
     listeRef.current = liste;
     const ara = useRef(null);
@@ -1476,6 +1485,24 @@
     const durum = useRef({ yol: 0, kam: 0, hiz: 0, hedef: null, sonAdet: liste.length, yer: {}, ilk: true, yerler: [], tut: null });
     const ciz = useRef(null);
     const { tuval, kutu, olcekRef } = useSahne(SAHNE_BOY, sahneOlcegi, false, ciz);
+    useEffect(() => {
+      if (!tel || ipucu !== "bekle" || !kutu.current) return;
+      const io = new IntersectionObserver(
+        (g) => {
+          if (!g[g.length - 1].isIntersecting) return;
+          io.disconnect();
+          setIpucu("goster");
+        },
+        { threshold: 0.6 },
+      );
+      io.observe(kutu.current);
+      return () => io.disconnect();
+    }, [tel, ipucu]);
+    useEffect(() => {
+      if (ipucu !== "goster") return;
+      const zaman = setTimeout(() => setIpucu("bitti"), 3800);
+      return () => clearTimeout(zaman);
+    }, [ipucu]);
     ciz.current = (k, en, boy, sn, dt) => {
       const im = tuval.current.__parcalar;
       const d = durum.current;
@@ -1672,7 +1699,7 @@
       tel &&
         oge(
           "div",
-          { className: "cvc-kap", style: { zIndex: 1 } },
+          { className: "cvc-kap cvc-ipuclari" + (ipucu === "goster" ? " cvc-goster" : ""), style: { zIndex: 1 } },
           oge("style", null, CEKMECE_CSS),
           oge(
             "div",
