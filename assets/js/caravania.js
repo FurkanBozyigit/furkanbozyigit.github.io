@@ -1191,7 +1191,8 @@
     );
   }
   // ---------------------------------------------------------------- Telefon: binek çekmecesi
-  // Yolculuk sahnesinde solda bir tutamaç durur; sağa sürüklenince çekmece açılır. İçinde son eklenen binek büyük görünür:
+  // Yolculuk sahnesinde sağda, kenardan biraz içeride bir tutamaç durur; sola sürüklenince ya da dokununca çekmece açılır
+  // (sol kenar iPhone'da "geri" hareketiyle karışıyordu). İçinde son eklenen binek büyük görünür:
   // sağa sola kaydırınca renk, yukarı aşağı kaydırınca binek (hayvan) değişir, ikisi de sonsuza kadar döner.
   const telefonMu = () => window.innerWidth <= 809;
   function useTelefon() {
@@ -1212,27 +1213,27 @@
 .cvc-kap{position:absolute;inset:0;pointer-events:none;overflow:hidden;font-family:'Space Grotesk',sans-serif}
 .cvc-perde{position:absolute;inset:0;background:rgba(20,10,8,.3);opacity:0;pointer-events:none;transition:opacity .3s}
 .cvc-acik .cvc-perde{opacity:1;pointer-events:auto}
-.cvc-panel{position:absolute;left:0;top:0;bottom:0;width:min(330px,calc(100% - 30px));background:#FFF8EE;color:#2B1A1D;border-radius:0 18px 18px 0;transform:translateX(-100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);pointer-events:auto;touch-action:none;box-shadow:none}
-.cvc-acik .cvc-panel{transform:none;box-shadow:6px 0 24px rgba(0,0,0,.28)}
+.cvc-panel{position:absolute;right:0;top:0;bottom:0;width:min(330px,calc(100% - 44px));background:#FFF8EE;color:#2B1A1D;border-radius:18px 0 0 18px;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);pointer-events:auto;touch-action:none;box-shadow:none}
+.cvc-acik .cvc-panel{transform:none;box-shadow:-6px 0 24px rgba(0,0,0,.28)}
 .cvc-surukle .cvc-panel{transition:none}
-.cvc-tutamac{position:absolute;left:100%;top:50%;width:24px;height:96px;margin-top:-48px;padding:0;border:0;border-radius:0 12px 12px 0;background:#fff;box-shadow:3px 3px 10px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
-.cvc-acik .cvc-tutamac{box-shadow:none}
+.cvc-tutamac{position:absolute;right:100%;top:50%;width:24px;height:96px;margin:-48px 12px 0 0;padding:0;border:0;border-radius:12px;background:#fff;box-shadow:-3px 3px 10px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
+.cvc-acik .cvc-tutamac{box-shadow:none;margin-right:0;border-radius:12px 0 0 12px}
 .cvc-tutamac i{display:block;width:4px;height:26px;border-radius:2px;background:#d6c3ac}
-.cvc-ik-grup{position:absolute;right:12px;top:12px;display:flex;gap:3px;padding:3px;border-radius:14px;background:#fbf8f4;border:1.5px solid #ddd3c8}
+.cvc-ik-grup{position:absolute;left:12px;top:12px;display:flex;gap:3px;padding:3px;border-radius:14px;background:#fbf8f4;border:1.5px solid #ddd3c8}
 .cvc-ik{width:42px;height:42px;padding:0;border:0;border-radius:11px;background:transparent;color:#8a7f76;display:grid;place-items:center;cursor:pointer;--cvk-zemin:#fbf8f4}
 .cvc-ik[aria-pressed=true]{background:#F96938;color:#fff;--cvk-zemin:#F96938}
 .cvc-ik:disabled{opacity:.35;cursor:default}
 .cvc-ik svg{width:24px;height:24px;display:block}
-.cvc-onizleme{position:absolute;left:14px;right:64px;top:64px;bottom:44px;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;touch-action:none;cursor:grab}
+.cvc-onizleme{position:absolute;left:64px;right:14px;top:64px;bottom:44px;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;touch-action:none;cursor:grab}
 .cvc-hayalet{flex:none;opacity:.4}.cvc-ust,.cvc-alt{position:absolute;left:50%;transform:translateX(-50%)}.cvc-ust{top:8px}.cvc-alt{bottom:8px}
 .cvc-orta{flex:none;animation-duration:.22s;animation-timing-function:ease-out}
 .cvc-gir-sol{animation-name:cvcSol}.cvc-gir-sag{animation-name:cvcSag}.cvc-gir-yukari{animation-name:cvcYukari}.cvc-gir-asagi{animation-name:cvcAsagi}
-.cvc-adet{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font:700 13px 'Space Grotesk',sans-serif;color:#7a7067}
+.cvc-adet{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font:700 13px 'Space Grotesk',sans-serif;color:#7a7067}
 .cvc-adet button{width:40px;height:40px;padding:0;border-radius:10px;border:1px solid #e6dccf;background:#fff;color:#7a7067;display:grid;place-items:center;cursor:pointer}
 .cvc-adet button:disabled{opacity:.35}
 .cvc-adet svg{width:14px;height:14px;display:block}
-.cvc-not{position:absolute;left:14px;right:64px;bottom:14px;text-align:center;font:500 11px/1.2 'Space Grotesk',sans-serif;opacity:.6}
-.cvc-bilgi{position:absolute;left:14px;right:64px;top:64px;bottom:44px;border-radius:14px;background:rgba(43,26,29,.62);color:#fff;pointer-events:none;font:600 11px/1.25 'Space Grotesk',sans-serif;text-align:center}
+.cvc-not{position:absolute;left:64px;right:14px;bottom:14px;text-align:center;font:500 11px/1.2 'Space Grotesk',sans-serif;opacity:.6}
+.cvc-bilgi{position:absolute;left:64px;right:14px;top:64px;bottom:44px;border-radius:14px;background:rgba(43,26,29,.62);color:#fff;pointer-events:none;font:600 11px/1.25 'Space Grotesk',sans-serif;text-align:center}
 .cvc-bilgi div{position:absolute;display:flex;align-items:center;gap:6px}
 .cvc-bilgi .u{top:10px;left:0;right:0;flex-direction:column;gap:2px}.cvc-bilgi .a{bottom:10px;left:0;right:0;flex-direction:column;gap:2px}
 .cvc-bilgi .l{left:10px;top:50%;transform:translateY(-50%)}.cvc-bilgi .r{right:10px;top:50%;transform:translateY(-50%)}
@@ -1335,7 +1336,7 @@
     // Tutamaç: parmağı izler; sağa bırakılırsa açık kalır, sola bırakılırsa kapanır; sadece dokunulursa tersine döner.
     const tutDown = (e) => {
       const w = panel.current ? panel.current.offsetWidth : 300;
-      tut.current = { x: e.clientX, taban: acik ? 0 : -w, w, dx: 0, hareket: false };
+      tut.current = { x: e.clientX, taban: acik ? 0 : w, w, dx: 0, hareket: false };
       e.currentTarget.setPointerCapture(e.pointerId);
       kap.current.classList.add("cvc-surukle");
     };
@@ -1344,7 +1345,7 @@
       if (!t) return;
       t.dx = e.clientX - t.x;
       if (Math.abs(t.dx) > 6) t.hareket = true;
-      const p = Math.max(-t.w, Math.min(0, t.taban + t.dx));
+      const p = Math.max(0, Math.min(t.w, t.taban + t.dx));
       panel.current.style.transform = "translateX(" + p + "px)";
     };
     const tutUp = () => {
@@ -1354,7 +1355,7 @@
       panel.current.style.transform = "";
       if (!t) return;
       if (!t.hareket) return setAcik(!acik);
-      setAcik(t.taban + t.dx > -t.w / 2);
+      setAcik(t.taban + t.dx < t.w / 2);
     };
     // Önizleme: sağa sola kaydır = renk, yukarı aşağı kaydır = binek
     const onDown = (e) => {
