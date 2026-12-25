@@ -2957,4 +2957,24 @@
   );
   yerlestir(oge(CaravaniaParcalar, null), kutu("parcalar"));
   sahneKaydirma(document.getElementById("caravania-sayfa"));
+  // Tüccar odasının altındaki gezme ipucu: ekrana gelince okunacak kadar kalır, sonra kaybolur (odaya dokununca hemen).
+  const gezIpucu = document.querySelector(".car-ipucu");
+  if (gezIpucu && "IntersectionObserver" in window) {
+    let zaman = 0;
+    const sil = () => {
+      clearTimeout(zaman);
+      gezIpucu.classList.add("car-ipucu--bitti");
+    };
+    const io = new IntersectionObserver(
+      (g) => {
+        if (!g[g.length - 1].isIntersecting) return;
+        io.disconnect();
+        zaman = setTimeout(sil, 4500);
+      },
+      { threshold: 1 },
+    );
+    io.observe(gezIpucu);
+    const oda = document.querySelector('[data-sahne="ticaret"]');
+    if (oda) oda.addEventListener("pointerdown", () => setTimeout(sil, 1200), { once: true });
+  }
 })();

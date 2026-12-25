@@ -3242,6 +3242,11 @@ body,
     animation: carOkSag 1.3s ease-in-out infinite;
   }
 }
+.car-ipucu.car-ipucu--bitti {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
 @keyframes carSuzul {
   0%, 100% { transform: translateX(-6px); }
   50% { transform: translateX(6px); }
