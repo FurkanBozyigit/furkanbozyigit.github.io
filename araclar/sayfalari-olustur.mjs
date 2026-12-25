@@ -606,6 +606,7 @@ sayfa({
   yol: "caravania",
   id: "caravania",
   aktif: "caravania",
+  ust: "#b7dcd7", // fragman kapağının üst kenarı (gökyüzü)
   betikler: ["arayuz", "caravania"],
   baslik: `Caravania · ${ISIM}`,
   aciklama: "Caravania: piksel bir ticaret oyunu. Fragman, yürüyen kervan, tüccar odası ve gece kampı.",
