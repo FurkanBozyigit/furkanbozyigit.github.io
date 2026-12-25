@@ -1213,13 +1213,13 @@
 .cvc-kap{position:absolute;inset:0;pointer-events:none;overflow:hidden;font-family:'Space Grotesk',sans-serif}
 .cvc-perde{position:absolute;inset:0;background:rgba(20,10,8,.3);opacity:0;pointer-events:none;transition:opacity .3s}
 .cvc-acik .cvc-perde{opacity:1;pointer-events:auto}
-.cvc-panel{position:absolute;right:0;top:0;bottom:0;width:min(330px,calc(100% - 44px));background:#FFF8EE;color:#2B1A1D;border-radius:18px 0 0 18px;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);pointer-events:auto;touch-action:none;box-shadow:none}
+.cvc-panel{position:absolute;right:0;top:0;bottom:0;width:min(330px,calc(100% - 44px));background:#fff;color:#2B1A1D;border-radius:18px 0 0 18px;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);pointer-events:auto;touch-action:none;box-shadow:none}
 .cvc-acik .cvc-panel{transform:none;box-shadow:-6px 0 24px rgba(0,0,0,.28)}
 .cvc-surukle .cvc-panel{transition:none}
 .cvc-tutamac{position:absolute;right:100%;top:50%;width:24px;height:96px;margin:-48px 12px 0 0;padding:0;border:0;border-radius:12px;background:#fff;box-shadow:-3px 3px 10px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
 .cvc-acik .cvc-tutamac{box-shadow:none;margin-right:0;border-radius:12px 0 0 12px}
 .cvc-tutamac i{display:block;width:4px;height:26px;border-radius:2px;background:#d6c3ac}
-.cvc-ik-grup{position:absolute;left:12px;top:12px;display:flex;gap:3px;padding:3px;border-radius:14px;background:#fbf8f4;border:1.5px solid #ddd3c8}
+.cvc-ik-grup{position:absolute;left:12px;top:12px;display:flex;gap:3px;padding:3px;border-radius:14px;background:#f6f4f2;border:1.5px solid #ddd3c8}
 .cvc-ik{width:42px;height:42px;padding:0;border:0;border-radius:11px;background:transparent;color:#8a7f76;display:grid;place-items:center;cursor:pointer;--cvk-zemin:#fbf8f4}
 .cvc-ik[aria-pressed=true]{background:#F96938;color:#fff;--cvk-zemin:#F96938}
 .cvc-ik:disabled{opacity:.35;cursor:default}
@@ -1283,8 +1283,21 @@
       return false;
     }
   }
-  function BinekCekmecesi({ liste, degistir }) {
+  // Çekmece açıkken yapılan değişiklikler bir taslakta birikir; çekmece kapanınca sonuc() ile sahneye ara sahne gibi uygulanır.
+  function BinekCekmecesi({ liste: gercek, sonuc }) {
     const [acik, setAcik] = useState(false);
+    const [taslak, setTaslak] = useState(null);
+    const taslakRef = useRef(null);
+    taslakRef.current = taslak;
+    const liste = taslak || gercek;
+    const degistir = setTaslak;
+    useEffect(() => {
+      if (acik) setTaslak(gercek);
+      else if (taslakRef.current) {
+        sonuc(taslakRef.current);
+        setTaslak(null);
+      }
+    }, [acik]);
     const [bilgi, setBilgi] = useState(() => !bilgiGoruldu());
     const kap = useRef(null);
     const panel = useRef(null);
@@ -1635,6 +1648,28 @@
       if (sol) setListe((l) => (l.length < EN_COK ? [...l, yeniBinek(siradaki(l))] : l));
       else setListe((l) => (l.length > 1 ? l.slice(0, -1) : l));
     };
+    // Çekmece kapanınca: renk/hal değişiklikleri hemen, çıkarılanlar sondan tek tek ayrılır, eklenenler tık tık katılır.
+    const sira = useRef([]);
+    useEffect(() => () => sira.current.forEach(clearTimeout), []);
+    const sonucUygula = (hedef) => {
+      sira.current.forEach(clearTimeout);
+      sira.current = [];
+      const simdi = listeRef.current;
+      const hedefler = new Map(hedef.map((x) => [x.id, x]));
+      const varOlan = new Set(simdi.map((x) => x.id));
+      setListe((l) => l.map((x) => (hedefler.has(x.id) ? { ...x, tur: hedefler.get(x.id).tur } : x)));
+      const gidenler = simdi.filter((x) => !hedefler.has(x.id)).reverse();
+      const gelenler = hedef.filter((x) => !varOlan.has(x.id));
+      let t = 450; // çekmece kapanırken bir an bekle
+      for (const g of gidenler) {
+        sira.current.push(setTimeout(() => setListe((l) => (l.length > 1 ? l.filter((x) => x.id !== g.id) : l)), t));
+        t += 320;
+      }
+      for (const g of gelenler) {
+        sira.current.push(setTimeout(() => setListe((l) => (l.length < EN_COK ? [...l, g] : l)), t));
+        t += 480;
+      }
+    };
     const arti = { ...dugme, width: 44, padding: 0, background: "#2B1A1D", color: "#FFF3E2" };
     const bar = {
       display: "flex",
@@ -1758,7 +1793,7 @@
           ),
           nabiz.n ? oge("i", { key: nabiz.n, className: "cvc-nabiz", style: nabiz.sol ? { left: "25%", marginLeft: -17 } : { left: "75%", marginLeft: -17 } }) : null,
         ),
-      tel && oge(BinekCekmecesi, { liste: liste, degistir: setListe }),
+      tel && oge(BinekCekmecesi, { liste: liste, sonuc: sonucUygula }),
       menu && !tel && oge(VaryasyonMenusu, { liste: liste, degistir: setListe, kapat: () => setMenu(false) }),
     );
   }
