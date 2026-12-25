@@ -3208,3 +3208,47 @@ body,
     transition-delay: 0.2s;
   }
 }
+
+.car-ipucu {
+  display: none;
+}
+@media (max-width: 809px) {
+  /* tüccar odasının altında: parmakla gezme ipucu, yavaşça sağa sola süzülür */
+  .car-ipucu.y-tel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    font: 500 13px/1.3 "Space Grotesk", sans-serif;
+    color: rgba(255, 243, 226, 0.75);
+    text-align: center;
+    animation: carSuzul 2.6s ease-in-out infinite;
+  }
+  .car-ipucu__ok {
+    font-size: 20px;
+    line-height: 1;
+    color: #f96938;
+  }
+  .car-ipucu__ok--sol {
+    animation: carOkSol 1.3s ease-in-out infinite;
+  }
+  .car-ipucu__ok--sag {
+    animation: carOkSag 1.3s ease-in-out infinite;
+  }
+}
+@keyframes carSuzul {
+  0%, 100% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+}
+@keyframes carOkSol {
+  0%, 100% { transform: translateX(0); opacity: 0.5; }
+  50% { transform: translateX(-4px); opacity: 1; }
+}
+@keyframes carOkSag {
+  0%, 100% { transform: translateX(0); opacity: 0.5; }
+  50% { transform: translateX(4px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .car-ipucu, .car-ipucu__ok { animation: none !important; }
+}

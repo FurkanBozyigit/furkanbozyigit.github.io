@@ -127,6 +127,7 @@
     "Şehirler, bitkiler, kasalar ve düşmanlar. Oyunun dünyası bu küçük parçaların bir araya gelmesiyle kuruluyor.":
       "Cities, plants, crates and enemies. The game's world is built by putting these small pieces together.",
     "Varyasyonlar": "Variations",
+    "Odada gezmek için parmağını sağa sola kaydır": "Swipe left or right to look around the room",
     "Sola dokun": "Tap left",
     "binek ekle": "add a mount",
     "Sağa dokun": "Tap right",

@@ -627,6 +627,7 @@ sayfa({
       <p class="y-govde y-pc">Tüccarların üstüne gel, ne sattıklarını gör. Sağdaki ilan panosuna tıklayıp bir görev al.</p>
       <p class="y-govde y-tel">Tüccarlara dokun, ne sattıklarını gör. İlan panosuna dokunup bir görev al.</p>
       <div data-sahne="ticaret"></div>
+      <p class="car-ipucu y-tel"><span class="car-ipucu__ok car-ipucu__ok--sol" aria-hidden="true">‹</span>Odada gezmek için parmağını sağa sola kaydır<span class="car-ipucu__ok car-ipucu__ok--sag" aria-hidden="true">›</span></p>
     </div>
   </section>
   <section class="car-sahne car-sahne--gece">
