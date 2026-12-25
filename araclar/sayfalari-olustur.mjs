@@ -357,6 +357,18 @@ function sayfa({ yol, baslik, aciklama, id, aktif, betikler = [], ust, govde }) 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* Dokunmatik tablet (iPad) dik tutulunca site 800px genişliğinde, yani telefon düzeninde açılır; yatayda masaüstü düzeni */
+(function () {
+  var m = document.querySelector('meta[name="viewport"]'), son = "";
+  var ayarla = function () {
+    var kisa = Math.min(screen.width, screen.height), dik = matchMedia("(orientation: portrait)").matches;
+    var icerik = navigator.maxTouchPoints > 0 && kisa >= 700 && kisa <= 1100 && dik ? "width=800, viewport-fit=cover" : "width=device-width, initial-scale=1, viewport-fit=cover";
+    if (icerik !== son) m.setAttribute("content", (son = icerik));
+  };
+  ayarla();
+  addEventListener("orientationchange", function () { setTimeout(ayarla, 60); });
+  matchMedia("(orientation: portrait)").addEventListener("change", ayarla);
+})();</script>
 <title>${k(baslik)}</title>
 <meta name="description" content="${k(aciklama)}">
 <meta property="og:type" content="website">
