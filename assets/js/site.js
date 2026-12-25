@@ -1150,30 +1150,59 @@
 
   /* ---------- Tıklayınca ateş böcekleri ---------- */
 
+  // Dokunmatikte parmak kayarken ateş böcekleri parmağın izinden çıkar (kaydırırken de)
+  function atesBocekleri(x, y, adet, yayilma = 1) {
+    const frag = document.createDocumentFragment();
+    const ogeler = [];
+    for (let i = 0; i < adet; i++) {
+      const b = 3 + Math.random() * 3;
+      const n = document.createElement("span");
+      n.className = "ates-bocegi";
+      n.style.cssText = `left:${x - b / 2}px;top:${y - b / 2}px;width:${b}px;height:${b}px;box-shadow:0 0 ${b * 2.5}px ${b * 0.8}px #F3E38A`;
+      frag.appendChild(n);
+      ogeler.push(n);
+    }
+    document.body.appendChild(frag);
+    ogeler.forEach((n, i) => {
+      const dx = (Math.random() - 0.5) * 90 * yayilma;
+      const dy = -(30 + Math.random() * 80) * yayilma;
+      const k = (x, y, s, o, offset) => ({ transform: `translate(${dx * x}px,${dy * y}px) scale(${s})`, opacity: o, offset });
+      n.animate([k(0, 0, 0.6, 0, 0), k(0.3, 0.3, 1, 1, 0.2), k(0.7, 0.75, 0.9, 0.4, 0.55), k(1, 1, 0.6, 0, 1)], {
+        duration: (1100 + Math.random() * 900) * (yayilma < 1 ? 0.75 : 1),
+        easing: "ease-out",
+        delay: i * 40,
+        fill: "both",
+      }).finished.then(() => n.remove());
+    });
+  }
+  if (!azHareket) {
+    let sonX = 0,
+      sonY = 0;
+    addEventListener(
+      "touchstart",
+      (e) => {
+        sonX = e.touches[0].clientX;
+        sonY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    addEventListener(
+      "touchmove",
+      (e) => {
+        const t = e.touches[0];
+        if (!t || e.touches.length > 1) return;
+        if (Math.hypot(t.clientX - sonX, t.clientY - sonY) < 26) return; // her 26 px'de bir, sayfa yorulmasın
+        sonX = t.clientX;
+        sonY = t.clientY;
+        atesBocekleri(sonX, sonY, 1, 0.6);
+      },
+      { passive: true }
+    );
+  }
+
   if (!azHareket)
     addEventListener("pointerdown", (e) => {
-      const frag = document.createDocumentFragment();
-      const ogeler = [];
-      for (let i = 0; i < 3; i++) {
-        const b = 3 + Math.random() * 3;
-        const n = document.createElement("span");
-        n.className = "ates-bocegi";
-        n.style.cssText = `left:${e.clientX - b / 2}px;top:${e.clientY - b / 2}px;width:${b}px;height:${b}px;box-shadow:0 0 ${b * 2.5}px ${b * 0.8}px #F3E38A`;
-        frag.appendChild(n);
-        ogeler.push(n);
-      }
-      document.body.appendChild(frag);
-      ogeler.forEach((n, i) => {
-        const dx = (Math.random() - 0.5) * 90;
-        const dy = -(30 + Math.random() * 80);
-        const k = (x, y, s, o, offset) => ({ transform: `translate(${dx * x}px,${dy * y}px) scale(${s})`, opacity: o, offset });
-        n.animate([k(0, 0, 0.6, 0, 0), k(0.3, 0.3, 1, 1, 0.2), k(0.7, 0.75, 0.9, 0.4, 0.55), k(1, 1, 0.6, 0, 1)], {
-          duration: 1100 + Math.random() * 900,
-          easing: "ease-out",
-          delay: i * 40,
-          fill: "both",
-        }).finished.then(() => n.remove());
-      });
+      atesBocekleri(e.clientX, e.clientY, 3);
     });
 
   /* ---------- Ana sayfa: Caravania gibi sahne sahne kaydırma ---------- */
