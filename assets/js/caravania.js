@@ -1242,6 +1242,9 @@
 .cvc-ipucu .h{width:34px;height:34px;margin-bottom:5px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.25);display:grid;place-items:center}
 .cvc-ipucu svg{width:14px;height:14px;display:block}
 .cvc-sol{left:0}.cvc-sag{right:0}
+.cvc-durdur{position:absolute;left:50%;top:50%;z-index:3;width:56px;height:56px;margin:-28px 0 0 -28px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#2B1A1D;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer;animation:cvcBelir .3s ease-out}
+.cvc-durdur svg{width:20px;height:20px;display:block}
+@keyframes cvcBelir{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 .cvc-ipuclari .cvc-ipucu{opacity:0;transition:opacity .6s ease}
 .cvc-ipuclari.cvc-goster .cvc-ipucu{opacity:1}
 @keyframes cvcBas{0%,55%,100%{transform:scale(1)}20%{transform:scale(.82)}}
@@ -1284,7 +1287,7 @@
     }
   }
   // Çekmece açıkken yapılan değişiklikler bir taslakta birikir; çekmece kapanınca sonuc() ile sahneye ara sahne gibi uygulanır.
-  function BinekCekmecesi({ liste: gercek, sonuc }) {
+  function BinekCekmecesi({ liste: gercek, sonuc, gizli }) {
     const [acik, setAcik] = useState(false);
     const [taslak, setTaslak] = useState(null);
     const taslakRef = useRef(null);
@@ -1453,7 +1456,7 @@
     const cikar = () => liste.length > 1 && degistir(liste.slice(0, -1));
     return oge(
       "div",
-      { ref: kap, className: "cvc-kap" + (acik ? " cvc-acik" : ""), style: { zIndex: 2 } },
+      { ref: kap, className: "cvc-kap" + (acik ? " cvc-acik" : ""), style: { zIndex: 2, display: gizli ? "none" : "" } },
       oge("style", null, CEKMECE_CSS),
       oge("div", { className: "cvc-perde", onClick: () => setAcik(false) }),
       oge(
@@ -1640,7 +1643,7 @@
       // Telefonda kısa dokunuş: sahnenin solu binek ekler, sağı binek çıkarır.
       const t = d.dokun;
       d.dokun = null;
-      if (!t || !telefonMu() || !e || e.type !== "pointerup" || !kutu.current) return;
+      if (!t || !telefonMu() || !e || e.type !== "pointerup" || !kutu.current || araSahne) return;
       if (Math.abs(e.clientX - t.x) > 10 || Math.abs(e.clientY - t.y) > 10 || performance.now() - t.t > 450) return;
       const r = kutu.current.getBoundingClientRect();
       const sol = e.clientX < r.left + r.width / 2;
@@ -1650,10 +1653,37 @@
     };
     // Çekmece kapanınca: renk/hal değişiklikleri hemen, çıkarılanlar sondan tek tek ayrılır, eklenenler tık tık katılır.
     const sira = useRef([]);
+    const sonHedef = useRef(null);
+    const [araSahne, setAraSahne] = useState(false);
     useEffect(() => () => sira.current.forEach(clearTimeout), []);
+    // Ara sahne sürerken sayfa kaydırılamaz; ortadaki durdur düğmesi sonucu hemen uygular.
+    useEffect(() => {
+      if (!araSahne) return;
+      const kok = document.documentElement;
+      const eski = kok.style.overflow;
+      kok.style.overflow = "hidden";
+      const engel = (e) => {
+        if (!(e.target.closest && e.target.closest(".cvc-durdur"))) e.preventDefault();
+      };
+      window.addEventListener("touchmove", engel, { passive: false });
+      window.addEventListener("wheel", engel, { passive: false });
+      return () => {
+        kok.style.overflow = eski;
+        window.removeEventListener("touchmove", engel);
+        window.removeEventListener("wheel", engel);
+      };
+    }, [araSahne]);
+    const durdur = () => {
+      sira.current.forEach(clearTimeout);
+      sira.current = [];
+      if (sonHedef.current) setListe(sonHedef.current);
+      sonHedef.current = null;
+      setAraSahne(false);
+    };
     const sonucUygula = (hedef) => {
       sira.current.forEach(clearTimeout);
       sira.current = [];
+      sonHedef.current = hedef;
       const simdi = listeRef.current;
       const hedefler = new Map(hedef.map((x) => [x.id, x]));
       const varOlan = new Set(simdi.map((x) => x.id));
@@ -1668,6 +1698,15 @@
       for (const g of gelenler) {
         sira.current.push(setTimeout(() => setListe((l) => (l.length < EN_COK ? [...l, g] : l)), t));
         t += 480;
+      }
+      if (gidenler.length || gelenler.length) {
+        setAraSahne(true);
+        sira.current.push(
+          setTimeout(() => {
+            sonHedef.current = null;
+            setAraSahne(false);
+          }, t + 300),
+        );
       }
     };
     const arti = { ...dugme, width: 44, padding: 0, background: "#2B1A1D", color: "#FFF3E2" };
@@ -1775,7 +1814,7 @@
       tel &&
         oge(
           "div",
-          { className: "cvc-kap cvc-ipuclari" + (ipucu === "goster" ? " cvc-goster" : ""), style: { zIndex: 1 } },
+          { className: "cvc-kap cvc-ipuclari" + (ipucu === "goster" && !araSahne ? " cvc-goster" : ""), style: { zIndex: 1 } },
           oge("style", null, CEKMECE_CSS),
           oge(
             "div",
@@ -1793,7 +1832,14 @@
           ),
           nabiz.n ? oge("i", { key: nabiz.n, className: "cvc-nabiz", style: nabiz.sol ? { left: "25%", marginLeft: -17 } : { left: "75%", marginLeft: -17 } }) : null,
         ),
-      tel && oge(BinekCekmecesi, { liste: liste, sonuc: sonucUygula }),
+      tel &&
+        araSahne &&
+        oge(
+          "button",
+          { type: "button", className: "cvc-durdur", "aria-label": "Ara sahneyi durdur", onClick: durdur },
+          oge("svg", { viewBox: "0 0 14 14", "aria-hidden": "true" }, oge("rect", { x: "3", y: "3", width: "8", height: "8", rx: "1.5", fill: "currentColor" })),
+        ),
+      tel && oge(BinekCekmecesi, { liste: liste, sonuc: sonucUygula, gizli: araSahne }),
       menu && !tel && oge(VaryasyonMenusu, { liste: liste, degistir: setListe, kapat: () => setMenu(false) }),
     );
   }
