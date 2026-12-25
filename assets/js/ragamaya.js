@@ -13,12 +13,12 @@
     { ad: "Gürz", url: U + "gurz.webp" },
     { ad: "Mızrak", url: U + "mizrak.webp" },
   ];
-  const ASAMALAR = [U + "asama-1.jpg", U + "asama-2.jpg", U + "asama-3.jpg", U + "asama-4.jpg"];
+  const ASAMALAR = [U + "asama-1.webp", U + "asama-2.webp", U + "asama-3.webp", U + "asama-4.webp"];
   const UCURUCU = U + "ucurucu.webp";
-  const POZLAR = U + "pozlar.jpg";
-  const SUREC = U + "surec.jpg";
-  const GEMI = U + "gemi.jpg";
-  const KESIT = U + "kesit.jpg";
+  const POZLAR = U + "pozlar.webp";
+  const SUREC = U + "surec.webp";
+  const GEMI = U + "gemi.webp";
+  const KESIT = U + "kesit.webp";
   const BASLIK = "'Montserrat', sans-serif";
   const METIN = "'Space Grotesk', sans-serif";
   const CIZGI = "1px solid #E6E6E4";

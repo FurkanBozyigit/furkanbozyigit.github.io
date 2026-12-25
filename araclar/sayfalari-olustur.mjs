@@ -384,7 +384,7 @@ ${altBilgi(kok, aktif)}
 `;
   const dosya = join(KOK, yol, "index.html");
   mkdirSync(dirname(dosya), { recursive: true });
-  writeFileSync(dosya, html);
+  writeFileSync(dosya, webpla(html));
   console.log("yazıldı:", join(yol, "index.html"));
 }
 
@@ -501,6 +501,13 @@ sayfa({
   </div>
 </section>`,
 });
+
+/* Eser, eskiz ve Caravania jpg'lerinin daha küçük .webp kopyası varsa (araclar/webp-yap.py) sayfa onu kullanır */
+function webpla(html) {
+  return html.replace(/((?:\.\.\/)*)(assets\/img\/(?:eserler|eskizler|caravania)\/[^"' ,)]+?)\.jpg/g, (tum, on, yol) =>
+    existsSync(join(KOK, yol + ".webp")) ? on + yol + ".webp" : tum
+  );
+}
 
 /* ---------- Eser sayfaları ---------- */
 

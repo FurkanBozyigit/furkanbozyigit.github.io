@@ -2946,7 +2946,7 @@
     oge(CaravaniaFragman, {
       // Telefonda dik ekranda videonun yalnızca ortası görünür: o kısmı kırpılmış hafif kopya (16 MB yerine 6,6 MB)
       video: KOK + (matchMedia("(max-width: 809px) and (max-aspect-ratio: 5/7)").matches ? "assets/video/caravania-fragman-telefon.mp4" : "assets/video/caravania-fragman.mp4"),
-      kapak: KOK + "assets/img/caravania/fragman-kapak.jpg",
+      kapak: KOK + "assets/img/caravania/fragman-kapak.webp",
     }),
     kutu("fragman"),
   );
