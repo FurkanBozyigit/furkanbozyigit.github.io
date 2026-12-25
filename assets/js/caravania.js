@@ -2715,28 +2715,22 @@
         document.removeEventListener("visibilitychange", esitle);
       };
     }, []);
-    // Telefonda parçalar çekmece gibi yukarı çıkar: sayfa aşağı kaydıkça kartlar çekmecenin içinden yükselir.
+    // Telefonda parçalar çekmecesi bir kez aşağıdan yukarı açılır: bölüm ekrana girince başlık, yazı, sekmeler ve kartlar sırayla yükselir.
     useEffect(() => {
-      const el = kap.current;
-      if (!el || !window.matchMedia("(max-width: 809px)").matches) return;
-      let istek = 0;
-      const hesapla = () => {
-        istek = 0;
-        const r = el.getBoundingClientRect();
-        const p = Math.max(0, Math.min(1, (window.innerHeight - r.top - 30) / (window.innerHeight * 0.55)));
-        el.style.setProperty("--cp", p.toFixed(3));
-      };
-      const kaydi = () => {
-        if (!istek) istek = requestAnimationFrame(hesapla);
-      };
-      hesapla();
-      window.addEventListener("scroll", kaydi, { passive: true });
-      window.addEventListener("resize", kaydi);
-      return () => {
-        window.removeEventListener("scroll", kaydi);
-        window.removeEventListener("resize", kaydi);
-        if (istek) cancelAnimationFrame(istek);
-      };
+      const bolum = kap.current && kap.current.closest(".car-parcalar");
+      if (!bolum || !window.matchMedia("(max-width: 809px)").matches) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      bolum.classList.add("car-parcalar--bekle");
+      const io = new IntersectionObserver(
+        (g) => {
+          if (!g[g.length - 1].isIntersecting) return;
+          io.disconnect();
+          bolum.classList.add("car-parcalar--acik");
+        },
+        { rootMargin: "0px 0px -18% 0px" },
+      );
+      io.observe(bolum);
+      return () => io.disconnect();
     }, []);
     useEffect(() => {
       const anim = liste.filter((x) => x.f);
@@ -2775,7 +2769,7 @@
 .cv-kart{height:212px}
 @media (min-width:810px){.cv-izgara{grid-template-columns:repeat(4,1fr)}.cv-izgara>.cv-genis{grid-column:span 2}}
 @media (min-width:1200px){.cv-parcalar{height:100%;display:flex;flex-direction:column}.cv-sekmeler{flex:none;margin-bottom:12px}.cv-izgara{flex:1 1 0;min-height:0;grid-template-columns:repeat(var(--sutun),minmax(0,1fr));grid-template-rows:repeat(var(--satir),minmax(0,1fr));grid-auto-flow:dense;gap:12px 14px}.cv-izgara>*{min-height:0;display:flex;flex-direction:column;grid-column:span var(--yay,1)}.cv-izgara>.cv-genis{grid-column:span var(--yay)}.cv-hucre{flex:1 1 0;min-height:0;display:flex;flex-direction:column}.cv-kart{height:auto;flex:1 1 0;min-height:0}}
-@media (max-width:809px){.cv-izgara,.cv-sekmeler{transform:translateY(calc((1 - var(--cp, 1)) * 80px));opacity:calc(.2 + .8 * var(--cp, 1))}}.cv-parca{transition:transform .3s steps(4)}.cv-kart:hover .cv-parca{transform:translateY(-8px)}
+.cv-parca{transition:transform .3s steps(4)}.cv-kart:hover .cv-parca{transform:translateY(-8px)}
 @keyframes cvmYuru{to{transform:translateX(var(--son))}}.cvm-yuru{animation:cvmYuru 1s steps(8) infinite}
 .cv-durgun .cvm-yuru{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.cv-parca{transition:none}.cvm-yuru{animation:none}}`,
