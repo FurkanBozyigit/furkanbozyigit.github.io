@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://furkanbozyigit.github.io/sitemap.xml

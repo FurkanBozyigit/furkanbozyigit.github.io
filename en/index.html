@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* Dokunmatik tablet (iPad) dik tutulunca site 800px genişliğinde, yani telefon düzeninde açılır; yatayda masaüstü düzeni */
+(function () {
+  var m = document.querySelector('meta[name="viewport"]'), son = "";
+  var ayarla = function () {
+    var kisa = Math.min(screen.width, screen.height), dik = matchMedia("(orientation: portrait)").matches;
+    var icerik = navigator.maxTouchPoints > 0 && kisa >= 700 && kisa <= 1100 && dik ? "width=800, viewport-fit=cover" : "width=device-width, initial-scale=1, viewport-fit=cover";
+    if (icerik !== son) m.setAttribute("content", (son = icerik));
+  };
+  ayarla();
+  addEventListener("orientationchange", function () { setTimeout(ayarla, 60); });
+  matchMedia("(orientation: portrait)").addEventListener("change", ayarla);
+})();</script>
+<title>Furkan Taha Bozyiğit · 2D Game Art &amp; Illustration</title>
+<meta name="description" content="2D oyun sanatçısı ve konsept artist Furkan Taha Bozyiğit’in portfolyosu: ortamlar, karakterler ve geliştirilen oyunlar Mikatia ile Caravania.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Furkan Taha Bozyiğit">
+<meta property="og:title" content="Furkan Taha Bozyiğit · 2D Game Art &amp; Illustration">
+<meta property="og:description" content="2D oyun sanatçısı ve konsept artist Furkan Taha Bozyiğit’in portfolyosu: ortamlar, karakterler ve geliştirilen oyunlar Mikatia ile Caravania.">
+<meta property="og:url" content="https://furkanbozyigit.github.io/en/">
+<link rel="canonical" href="https://furkanbozyigit.github.io/en/">
+<link rel="alternate" hreflang="tr" href="https://furkanbozyigit.github.io/">
+<link rel="alternate" hreflang="en" href="https://furkanbozyigit.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://furkanbozyigit.github.io/">
+<meta property="og:image" content="https://furkanbozyigit.github.io/assets/img/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(max-width: 809px)" content="#213033">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../assets/css/site.css?v=ca8a0c30">
+<script src="../assets/js/dil.js?v=84a0d9ec" defer></script>
+<script src="../assets/js/site.js?v=95a78f23" defer></script>
+</head>
+<body data-sayfa="ana" data-kok="../" data-karsi="../index.html" style="--ust:#213033">
+<script>
+(function () {
+  // Sayfalar arası hafıza: açılış görüldü mü, geçiş, dil, ses.
+  // Site dosyadan (çift tıklayarak) açılınca Firefox her sayfayı ayrı site sayar ve tarayıcı hafızasını paylaştırmaz.
+  // O yüzden hafıza orada bir sonraki sayfaya adresin sonunda taşınır, varınca adres temizlenir.
+  var dosyadan = location.protocol === "file:", ISARET = "#ftb=", kutu = {};
+  var sakla = function (adres) {
+    try { history.replaceState({ ftb: kutu }, "", adres || location.href); } catch (e) {}
+  };
+  if (dosyadan) {
+    try {
+      if (location.hash.indexOf(ISARET) === 0) {
+        kutu = JSON.parse(decodeURIComponent(location.hash.slice(ISARET.length)));
+        sakla(location.href.split("#")[0]);
+      } else if (history.state && history.state.ftb) kutu = history.state.ftb;
+    } catch (e) {}
+  }
+  var depo = (window.__ftbDepo = {
+    // kalici: tarayıcı kapansa da hatırlansın (dil)
+    oku: function (ad, kalici) {
+      if (ad in kutu) return kutu[ad];
+      try { return (kalici ? localStorage : sessionStorage).getItem(ad); } catch (e) { return null; }
+    },
+    yaz: function (ad, deger, kalici) {
+      if (dosyadan) {
+        kutu[ad] = deger;
+        if (ad !== "ftb-gecis") sakla(); // geçiş yalnızca sonraki sayfaya gider, geri tuşunda yeniden oynamasın
+      }
+      try { (kalici ? localStorage : sessionStorage).setItem(ad, deger); } catch (e) {}
+    },
+    sil: function (ad) {
+      if (dosyadan) { delete kutu[ad]; sakla(); }
+      try { sessionStorage.removeItem(ad); } catch (e) {}
+    },
+    git: function (adres) {
+      location.href = dosyadan ? adres.split("#")[0] + ISARET + encodeURIComponent(JSON.stringify(kutu)) : adres;
+    },
+  });
+  var g = null, a = depo.oku("ftb-acilis-goruldu"), geri = false;
+  try {
+    g = JSON.parse(depo.oku("ftb-gecis"));
+    geri = performance.getEntriesByType("navigation")[0].type === "back_forward";
+  } catch (e) {}
+  depo.sil("ftb-gecis");
+  window.__ftbSiteIcinden = !!g || geri;
+  window.__ftbUcanYap = function (u) {
+    var d = document.createElement("div"), i = document.createElement("div");
+    var yer = function (n, r) { n.style.left = r[0] + "px"; n.style.top = r[1] + "px"; n.style.width = r[2] + "px"; n.style.height = r[3] + "px"; };
+    d.id = "ucan-gorsel";
+    yer(d, u.kutu);
+    yer(i, u.ic);
+    i.style.backgroundImage = 'url("' + u.src + '")';
+    d.appendChild(i);
+    return d;
+  };
+  var p = document.createElement("div");
+  p.id = "gecis-perdesi";
+  p.setAttribute("aria-hidden", "true");
+  if (!a && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.body.insertAdjacentHTML("afterbegin", '<div class="acilis" id="acilis" aria-hidden="true"><div class="acilis__panel"><div class="acilis__yazi" lang="en">Welcome</div><div class="acilis__bar"><div class="acilis__dolum"></div></div></div></div>');
+  } else if (g) {
+    p.style.background = g.renk;
+    p.style.opacity = "1";
+  }
+  document.body.appendChild(p);
+  var u = g && g.ucus ? document.body.appendChild(window.__ftbUcanYap(g.ucus)) : null;
+  if (!g) return;
+  // Geliş: sayfa hazır olur olmaz perde kalkar. Resimler beklenmez; kart görseli perde kalkarken yerine uçar.
+  var html = document.documentElement, geldi = false;
+  if (u) html.classList.add("ucuyor"); // büyük görsel, kopya yerine varana kadar gizli
+  var gel = function () {
+    if (geldi) return;
+    geldi = true;
+    var ana = u && document.getElementById("ana-gorsel");
+    var ac = p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease-out" });
+    p.style.opacity = "0";
+    ac.onfinish = function () { p.style.pointerEvents = ""; };
+    if (u && ana) uc(u, g.ucus, ana);
+    else if (u) { u.remove(); html.classList.remove("ucuyor"); }
+  };
+  // Hedefin yeri her karede yeniden okunur: sayfa o sırada oynasa da kopya doğru yere varır
+  var uc = function (u, b, ana) {
+    var ic = u.firstElementChild, img = ana.querySelector("img"), t0 = 0, SURE = 420;
+    var kose = parseFloat(getComputedStyle(ana).borderTopLeftRadius) || 0;
+    if (img) ic.style.backgroundPosition = getComputedStyle(img).objectPosition;
+    var yaz = function (n, r) { n.style.left = r[0] + "px"; n.style.top = r[1] + "px"; n.style.width = r[2] + "px"; n.style.height = r[3] + "px"; };
+    var kare = function (t) {
+      if (!u.isConnected) return;
+      t0 = t0 || t;
+      var x = Math.min(1, (t - t0) / SURE), e = 1 - Math.pow(1 - x, 3), h = ana.getBoundingClientRect();
+      var ara = function (a, z) { return a.map(function (n, i) { return n + (z[i] - n) * e; }); };
+      yaz(u, ara(b.kutu, [h.left, h.top, h.width, h.height]));
+      yaz(ic, ara(b.ic, [0, 0, h.width, h.height]));
+      u.style.borderRadius = 10 + (kose - 10) * e + "px";
+      if (x < 1) return requestAnimationFrame(kare);
+      html.classList.remove("ucuyor");
+      // Büyük resim daha inmediyse kart görseli onun yerinde arka plan olarak bekler; başlık ve düğmeler kopyanın altında kalmaz
+      if (img && !img.complete) {
+        ana.style.background = ic.style.backgroundImage + " " + ic.style.backgroundPosition + " / cover no-repeat";
+        img.addEventListener("load", function () { setTimeout(function () { ana.style.background = ""; }, 600); }, { once: true });
+      }
+      u.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" }).onfinish = function () { u.remove(); };
+    };
+    requestAnimationFrame(kare);
+  };
+  document.addEventListener("DOMContentLoaded", gel);
+  // İnternet yavaşsa betikleri de bekleme (İngilizce çeviri ve Caravania sahneleri betikle gelir, onlar bekler)
+  if (depo.oku("ftb-dil", true) !== "en" && document.body.dataset.sayfa !== "caravania")
+    setTimeout(function () { if (document.querySelector("main")) gel(); }, 400);
+})();
+</script>
+<nav class="menu" aria-label="Ana menü">
+  <span class="menu__logo">Furkan Taha Bozyiğit</span>
+  <div class="menu__sag">
+    
+    <a class="menu__baglanti" href="../en/konsept-art/index.html">Gallery</a><a class="menu__baglanti" href="../en/mikatia/index.html">Mikatia</a><a class="menu__baglanti" href="../en/caravania/index.html">Caravania</a><a class="menu__baglanti" href="../en/hakkimda/index.html">Contact me</a>
+    <div class="menu__dil"><button type="button" data-dil="tr" lang="tr">TR</button><span>/</span><button type="button" data-dil="en" lang="en">EN</button></div>
+    <button class="ses-dugmesi" type="button" aria-label="Sesi aç"></button>
+    <button class="menu__ac" type="button" aria-label="Menü" aria-expanded="false" aria-controls="tam-menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="tam-menu" id="tam-menu" inert>
+  <div class="tam-menu__bulanik"></div>
+  <nav class="tam-menu__liste" aria-label="Tam ekran menü">
+    <a class="tam-menu__baglanti" href="../en/index.html" aria-current="page">Home</a>
+    <a class="tam-menu__baglanti" href="../en/konsept-art/index.html">Gallery</a><a class="tam-menu__baglanti" href="../en/mikatia/index.html">Mikatia</a><a class="tam-menu__baglanti" href="../en/caravania/index.html">Caravania</a><a class="tam-menu__baglanti" href="../en/hakkimda/index.html">Contact me</a>
+  </nav>
+  <div class="tam-menu__alt">
+    <div class="menu__dil"><button type="button" data-dil="tr" lang="tr">TR</button><span>/</span><button type="button" data-dil="en" lang="en">EN</button></div>
+    <a href="https://www.artstation.com/yelyre_art" target="_blank" rel="noopener">ArtStation ↗</a>
+  </div>
+</div>
+<main>
+<header class="kapak" id="ana-sayfa">
+  <div class="katman" data-derinlik="24"><picture><source media="(max-width: 809px) and (max-aspect-ratio: 5/7)" srcset="../assets/img/kapak/1-arka-telefon.jpg"><img class="katman__resim" style="--kx:400;--ky:0;--kg:800;--kb:1130" src="../assets/img/kapak/1-arka.jpg" alt="" decoding="async"></picture></div>
+  <div class="katman kapak__sis"></div>
+  <div class="katman" data-derinlik="60"><picture><source media="(max-width: 809px) and (max-aspect-ratio: 5/7)" srcset="../assets/img/kapak/3-kiyi-telefon.webp"><img class="katman__resim" style="--kx:400;--ky:0;--kg:800;--kb:1130" src="../assets/img/kapak/3-kiyi.webp" alt="" decoding="async"></picture></div>
+  <div class="katman" data-derinlik="44"><div class="isiklar" data-adet="26" data-renk="#F3E38A" data-boyut="4.5" data-parlaklik="1" data-ust="8" data-alt="62" data-tohum="3"></div></div>
+  <div class="katman kapak__yazi-katmani" data-derinlik="44" data-solma>
+    <div class="kapak__yazi">
+      <p class="kapak__ust-satir">2D Game Art &amp; Illustrations</p>
+      <h1 class="y-kapak kapak__baslik"><a href="../en/konsept-art/index.html" data-gecis="portfolio"><span class="baslik-ust">Port</span><span class="baslik-alt">folio</span></a></h1>
+    </div>
+  </div>
+  <div class="katman" data-derinlik="120"><picture><source media="(max-width: 809px) and (max-aspect-ratio: 5/7)" srcset="../assets/img/kapak/5-on-sol-telefon.webp"><img class="katman__resim kapak__on-sol" style="--kx:400;--ky:0;--kg:511;--kb:1130" src="../assets/img/kapak/5-on-sol.webp" alt="" decoding="async"></picture></div>
+  <div class="katman" data-derinlik="130"><picture><source media="(max-width: 809px) and (max-aspect-ratio: 5/7)" srcset="../assets/img/kapak/6-on-sag-telefon.webp"><img class="katman__resim" style="--kx:805;--ky:621;--kg:395;--kb:509" src="../assets/img/kapak/6-on-sag.webp" alt="" decoding="async"></picture></div>
+  <div class="katman" data-derinlik="80">
+    <picture><source media="(max-width: 809px) and (max-aspect-ratio: 5/7)" srcset="../assets/img/kapak/4-geyik-govde-telefon.webp"><img class="katman__resim" style="--kx:517;--ky:595;--kg:486;--kb:343" src="../assets/img/kapak/4-geyik-govde.webp" alt="" decoding="async"></picture>
+    <div class="geyik-kafa geyik-kafa--anne" data-pivot="0.5334,0.5778"><picture><source media="(max-width: 809px) and (max-aspect-ratio: 5/7)" srcset="../assets/img/kapak/4a-anne-bas-telefon.webp"><img class="katman__resim" style="--kx:838;--ky:552;--kg:224;--kb:287" src="../assets/img/kapak/4a-anne-bas.webp" alt="" decoding="async"></picture><picture><source media="(max-width: 809px) and (max-aspect-ratio: 5/7)" srcset="../assets/img/kapak/4c-anne-goz-telefon.webp"><img class="katman__resim anne-goz" style="--kx:918;--ky:729;--kg:32;--kb:72" src="../assets/img/kapak/4c-anne-goz.webp" alt="" decoding="async"></picture></div>
+    <div class="geyik-kafa geyik-kafa--yavru" data-pivot="0.4254,0.7398"><picture><source media="(max-width: 809px) and (max-aspect-ratio: 5/7)" srcset="../assets/img/kapak/4b-yavru-bas-telefon.webp"><img class="katman__resim" style="--kx:670;--ky:783;--kg:78;--kb:73" src="../assets/img/kapak/4b-yavru-bas.webp" alt="" decoding="async"></picture></div>
+  </div>
+  <button class="kapak__derinlik" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4.5" width="8" height="15" rx="1.8" transform="rotate(14 12 12)"/><path d="M4 9v6M20 9v6"/></svg><span>Tap for depth</span></button>
+  <div class="kapak__ipucu" aria-hidden="true"><span class="yalniz-genis">Swipe down</span><span class="yalniz-telefon">Tap or scroll down</span><span class="ipucu-cizgi"></span></div>
+</header>
+
+<section class="sanatci" id="hakkimda-bolum" aria-labelledby="sanatci-baslik">
+  <div class="sanatci__cizgi" aria-hidden="true"></div>
+  <div class="kap">
+    <div class="sanatci__metin">
+      <h2 class="y-bolum" id="sanatci-baslik" data-yazi="harf">I'm Furkan.</h2>
+      <p class="y-govde" data-yazi="satir">I'm a 2D game artist and concept artist. I started drawing for games while studying graphic design. Right now I'm building the visual worlds of two indie games: Mikatia, a hand-painted adventure, and Caravania, a pixel art trading game.</p>
+      <a class="buton" href="../en/hakkimda/index.html" data-suzul="6,1"><span class="buton__yazi">Contact me</span><span class="buton__ok"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 128h104M144 56v144l72-72Z"/></svg></span></a>
+    </div>
+    <img class="sanatci__portre" src="../assets/img/ana/portre.png" srcset="../assets/img/ana/portre-720.png 720w, ../assets/img/ana/portre.png 1348w" sizes="(max-width: 809px) 200px, 1348px" width="480" height="480" alt="Furkan Taha Bozyiğit otoportresi" data-suzul="14,1.2">
+  </div>
+</section>
+</main>
+<footer class="alt-bilgi">
+  <div class="alt-bilgi__icerik">
+    <div class="alt-bilgi__kimlik">
+      <p class="alt-bilgi__isim"><a href="../en/index.html">Furkan Taha Bozyiğit</a></p>
+      <p class="alt-bilgi__unvan">2D Game Art &amp; Illustration</p>
+    </div>
+    <div class="alt-bilgi__sutunlar">
+      <div class="alt-bilgi__grup"><a class="alt-bilgi__baglanti" href="../en/mikatia/index.html">Mikatia</a><a class="alt-bilgi__baglanti" href="../en/konsept-art/index.html">Gallery</a><a class="alt-bilgi__baglanti" href="../en/caravania/index.html">Caravania</a><a class="alt-bilgi__baglanti" href="../en/hakkimda/index.html">Contact me</a></div>
+      <div class="alt-bilgi__grup"><a class="alt-bilgi__baglanti" href="https://www.artstation.com/yelyre_art" target="_blank" rel="noopener">ArtStation</a><a class="alt-bilgi__baglanti" href="mailto:furkanbozyigitt@hotmail.com">Email</a></div>
+    </div>
+    <p class="alt-bilgi__telif">© 2026 Furkan Taha Bozyiğit. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

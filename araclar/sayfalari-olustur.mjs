@@ -349,8 +349,72 @@ const ILK_BETIK = `<script>
 // Bu yüzden assets/css ya da assets/js değişince bu dosya yeniden çalıştırılmalı.
 const surumlu = (yol) => `${yol}?v=${createHash("sha256").update(readFileSync(join(KOK, yol))).digest("hex").slice(0, 8)}`;
 
-function sayfa({ yol, baslik, aciklama, id, aktif, betikler = [], ust, govde }) {
-  const kok = "../".repeat(yol.split("/").filter(Boolean).length);
+/* İngilizce sayfalar (en/ klasörü): aynı sayfa, yazılar dil.js'teki SOZLUK ile önceden çevrilmiş halde. Google İngilizce halini de görür.
+   Sayfa açıldıktan sonra gelen yazıları (oyun sahneleri, pencereler) yine dil.js çevirir. */
+const SOZLUK = (() => {
+  const kaynak = readFileSync(join(KOK, "assets/js/dil.js"), "utf8");
+  const bas = kaynak.indexOf("const SOZLUK = {"),
+    son = kaynak.indexOf("\n  };", bas);
+  return Function(`"use strict"; return ${kaynak.slice(bas + "const SOZLUK = ".length, son + 4)}`)();
+})();
+const nz = (t) => t.replace(/[’‘]/g, "'");
+const SOZLUK_N = Object.fromEntries(Object.entries(SOZLUK).map(([a, b]) => [nz(a), b]));
+const HTML_COZ = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
+const coz = (t) => t.replace(/&(amp|lt|gt|quot|#39);/g, (m) => HTML_COZ[m]);
+function ingilizcesi(metin) {
+  const t = coz(metin.trim());
+  if (!t) return null;
+  let hedef = SOZLUK_N[nz(t)] || null;
+  if (!hedef && t.indexOf(" · ") > 0)
+    hedef = t
+      .split(" · ")
+      .map((x) => SOZLUK_N[nz(x)] || x)
+      .join(" · ");
+  if (!hedef || hedef === t) return null;
+  return metin.replace(metin.trim(), () => k(hedef));
+}
+function ingilizceYap(html, kok) {
+  // betik, stil ve data-dil-yok kutuları olduğu gibi kalır
+  const sakla = [];
+  html = html.replace(/<(script|style|textarea)\b[\s\S]*?<\/\1>|<div data-dil-yok>[\s\S]*?<\/div>/g, (m) => `\u0000${sakla.push(m) - 1}\u0000`);
+  html = html.replace(/>([^<>]+)</g, (m, yazi) => ">" + (ingilizcesi(yazi) || yazi) + "<");
+  html = html.replace(/(<meta (?:name="description"|property="og:(?:title|description)") content=")([^"]*)"/g, (m, on, yazi) => on + (ingilizcesi(yazi) || yazi) + '"');
+  html = html.replace(/\u0000(\d+)\u0000/g, (m, i) => sakla[i]);
+  // site içi bağlantılar İngilizce sayfalara gider (stil, betik ve resimler kökte kalır)
+  const kokRe = kok.replace(/\./g, "\\.");
+  html = html.replace(new RegExp(`href="${kokRe}((?:[a-z0-9-]+/)*index\\.html)`, "g"), `href="${kok}en/$1`);
+  return html.replace('<html lang="tr">', '<html lang="en">');
+}
+
+const SITE_HARITASI = []; // sitemap.xml: arama motorları için her sayfanın iki dildeki adresi
+process.on("beforeExit", () => {
+  if (!SITE_HARITASI.length) return;
+  const A = "https://furkanbozyigit.github.io/";
+  const satirlar = SITE_HARITASI.splice(0).map(
+    (y) => `  <url><loc>${A}${y}</loc><xhtml:link rel="alternate" hreflang="tr" href="${A}${y}"/><xhtml:link rel="alternate" hreflang="en" href="${A}en/${y}"/></url>
+  <url><loc>${A}en/${y}</loc><xhtml:link rel="alternate" hreflang="tr" href="${A}${y}"/><xhtml:link rel="alternate" hreflang="en" href="${A}en/${y}"/></url>`
+  );
+  writeFileSync(join(KOK, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${satirlar.join("\n")}
+</urlset>
+`);
+  writeFileSync(join(KOK, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${A}sitemap.xml\n`);
+});
+
+function sayfa(ayar) {
+  const yolBas = ayar.yol ? ayar.yol.replace(/\/?$/, "/") : "";
+  SITE_HARITASI.push(yolBas);
+  const derin = ayar.yol.split("/").filter(Boolean).length;
+  const ADRES = "https://furkanbozyigit.github.io/";
+  const diller = `<link rel="alternate" hreflang="tr" href="${ADRES}${yolBas}">
+<link rel="alternate" hreflang="en" href="${ADRES}en/${yolBas}">
+<link rel="alternate" hreflang="x-default" href="${ADRES}${yolBas}">`;
+  sayfaYaz({ ...ayar, kok: "../".repeat(derin), dil: "tr", diller, karsi: "../".repeat(derin) + "en/" + yolBas + "index.html" });
+  sayfaYaz({ ...ayar, kok: "../".repeat(derin + 1), dil: "en", diller, karsi: "../".repeat(derin + 1) + yolBas + "index.html" });
+}
+
+function sayfaYaz({ yol, baslik, aciklama, id, aktif, betikler = [], ust, govde, kok, dil, diller, karsi }) {
   const js = ["dil", "site", ...betikler].map((ad) => `<script src="${kok}${surumlu(`assets/js/${ad}.js`)}" defer></script>`).join("\n");
   const html = `<!DOCTYPE html>
 <html lang="tr">
@@ -375,7 +439,9 @@ function sayfa({ yol, baslik, aciklama, id, aktif, betikler = [], ust, govde }) 
 <meta property="og:site_name" content="Furkan Taha Bozyiğit">
 <meta property="og:title" content="${k(baslik)}">
 <meta property="og:description" content="${k(aciklama)}">
-<meta property="og:url" content="https://furkanbozyigit.github.io/${yol ? yol.replace(/\/?$/, "/") : ""}">
+<meta property="og:url" content="https://furkanbozyigit.github.io/${dil === "en" ? "en/" : ""}${yol ? yol.replace(/\/?$/, "/") : ""}">
+<link rel="canonical" href="https://furkanbozyigit.github.io/${dil === "en" ? "en/" : ""}${yol ? yol.replace(/\/?$/, "/") : ""}">
+${diller}
 <meta property="og:image" content="https://furkanbozyigit.github.io/assets/img/paylasim.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -384,7 +450,7 @@ ${ust ? `<meta name="theme-color" media="(max-width: 809px)" content="${ust}">\n
 <link rel="stylesheet" href="${kok}${surumlu("assets/css/site.css")}">
 ${js}
 </head>
-<body data-sayfa="${id}" data-kok="${kok}"${ust ? ` style="--ust:${ust}"` : ""}>
+<body data-sayfa="${id}" data-kok="${kok}" data-karsi="${karsi}"${ust ? ` style="--ust:${ust}"` : ""}>
 ${ILK_BETIK}
 ${menu(kok, aktif, id === "ana")}
 <main>
@@ -394,10 +460,10 @@ ${altBilgi(kok, aktif)}
 </body>
 </html>
 `;
-  const dosya = join(KOK, yol, "index.html");
+  const dosya = join(KOK, dil === "en" ? "en" : "", yol, "index.html");
   mkdirSync(dirname(dosya), { recursive: true });
-  writeFileSync(dosya, webpla(html));
-  console.log("yazıldı:", join(yol, "index.html"));
+  writeFileSync(dosya, webpla(dil === "en" ? ingilizceYap(html, kok) : html));
+  console.log("yazıldı:", join(dil === "en" ? "en" : "", yol, "index.html"));
 }
 
 /* ---------- Ana sayfa ---------- */

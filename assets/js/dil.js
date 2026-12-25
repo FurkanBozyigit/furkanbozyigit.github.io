@@ -241,7 +241,10 @@
     return depo.oku(ANAHTAR, true) === "en" ? "en" : "tr";
   }
 
-  let aktif = kayitliDil();
+  // en/ klasöründeki sayfalar baştan İngilizce yazılmıştır (sayfa üreteci çevirir); orada dil hep İngilizce
+  const sayfaDili = document.documentElement.getAttribute("lang") === "en" ? "en" : "tr";
+  if (sayfaDili === "en") depo.yaz(ANAHTAR, "en", true);
+  let aktif = sayfaDili === "en" ? "en" : kayitliDil();
 
   function yaziyaUygula(n, dil) {
     const p = n.parentElement;
@@ -288,6 +291,17 @@
   }
 
   function sec(dil) {
+    // Öbür dilin kendi sayfası var: oraya geçilir (sayfa geçişiyle). Türkçe sayfada İngilizce gösteriliyorsa TR yerinde döner.
+    const karsi = document.body.dataset.karsi;
+    if (karsi && dil !== sayfaDili && !(dil === "tr" && sayfaDili === "tr")) {
+      depo.yaz(ANAHTAR, dil, true);
+      const a = document.createElement("a");
+      a.href = location.protocol === "file:" ? karsi : karsi.replace(/index\.html$/, "");
+      a.hidden = true;
+      document.body.appendChild(a);
+      a.click();
+      return;
+    }
     // Harf harf gelen başlıklar bitmiş sayılır, yoksa çeviri yarım kalır
     if (window.FTB && window.FTB.yazilariBitir) window.FTB.yazilariBitir();
     aktif = dil;
