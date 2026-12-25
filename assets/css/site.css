@@ -3335,7 +3335,7 @@ body[data-sayfa="mikatia-oyun"] .menu.koyu-yazi:not(.acik) {
 }
 
 .mk-kapak .mk-tuval {
-  --tasma: 180px;
+  --tasma: 260px;
 }
 
 .mk-perde {
@@ -3345,60 +3345,42 @@ body[data-sayfa="mikatia-oyun"] .menu.koyu-yazi:not(.acik) {
 }
 
 .mk-kapak .mk-perde {
-  background: linear-gradient(0deg, rgba(5, 10, 8, 0.93) 5%, rgba(5, 10, 8, 0) 28%), linear-gradient(90deg, rgba(5, 16, 13, 0.72), rgba(5, 16, 13, 0) 62%);
+  background: linear-gradient(0deg, #050a08 4%, rgba(5, 10, 8, 0.86) 14%, rgba(5, 10, 8, 0) 32%), linear-gradient(180deg, rgba(5, 16, 13, 0.6), rgba(5, 16, 13, 0) 18%);
 }
 
-/* Bekleme animasyonu: oyundaki 8 kare, saniyede 4 kare */
-.mk-bekleyen {
+/* Yazılar sahnenin altındaki karanlık toprağın üstünde durur, orman bütünüyle görünür */
+.mk-kapak__alt {
   position: absolute;
-  left: 55.3125%;
-  top: 64.5238%;
-  width: 7.9018%;
-  height: 14.7619%;
-  background: url("../img/mikatia/kapak-pc-paladin.webp") 0 0 / 800% 100% no-repeat;
-  animation: mk-bekle 2s steps(8, jump-none) infinite;
+  inset: auto 0 40px;
 }
 
-@keyframes mk-bekle {
-  to {
-    background-position: 100% 0;
-  }
-}
-
-.mk-kapak.uzakta .mk-bekleyen {
-  animation-play-state: paused;
-}
-
-.mk-kapak__yazi {
-  position: absolute;
-  inset: 24% 0 auto;
+.mk-kapak__alt .kap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
 }
 
 .mk-kapak__baslik {
-  margin-left: -8px; /* M'nin boşluğu: harf alttaki yazıyla aynı hizada başlasın */
-  font: 800 176px/1 var(--f-baslik);
+  margin-left: -6px; /* M'nin boşluğu: harf alttaki bölümlerin yazılarıyla aynı hizada başlasın */
+  font: 800 128px/0.86 var(--f-baslik);
   letter-spacing: -0.03em;
-  text-shadow: 0 4px 50px rgba(4, 20, 17, 0.7);
+  text-shadow: 0 4px 40px rgba(4, 12, 10, 0.8);
 }
 
 .mk-kapak__tanitim {
-  max-width: 470px;
-  margin-top: 20px;
+  max-width: 520px;
+  margin-bottom: 18px;
   font-weight: 500;
-  font-size: 22px;
-  line-height: 1.45;
+  font-size: 20px;
+  line-height: 1.4;
   letter-spacing: -0.02em;
-  text-shadow: 0 0 14px #04140f;
 }
 
 .mk-kunye {
-  position: absolute;
-  inset: auto 0 42px;
-}
-
-.mk-kunye dl {
   display: flex;
-  gap: 64px;
+  gap: 48px;
+  margin: 0;
 }
 
 .mk-kunye dt {
@@ -3686,7 +3668,10 @@ body[data-sayfa="mikatia-oyun"] .menu.koyu-yazi:not(.acik) {
     width: 250px;
   }
   .mk-kapak__baslik {
-    font-size: 140px;
+    font-size: 96px;
+  }
+  .mk-kunye {
+    gap: 28px;
   }
   .mk-hikaye h2 {
     font-size: 56px;
@@ -3698,15 +3683,15 @@ body[data-sayfa="mikatia-oyun"] .menu.koyu-yazi:not(.acik) {
   .mk-sahne {
     min-height: 0;
   }
+  .mk-kapak__alt {
+    bottom: 18px;
+  }
   .mk-kapak__baslik {
-    font-size: 84px;
+    font-size: 72px;
   }
   .mk-kapak__tanitim {
-    margin-top: 8px;
-    font-size: 18px;
-  }
-  .mk-kunye {
-    bottom: 20px;
+    margin-bottom: 8px;
+    font-size: 16px;
   }
   .mk-hikaye h2 {
     font-size: 40px;
@@ -3753,37 +3738,33 @@ body[data-sayfa="mikatia-oyun"] .menu.koyu-yazi:not(.acik) {
     }
   }
   .mk-kapak .mk-tuval {
-    --en-boy: 0.52632;
+    --en-boy: 0.56838;
+    --tasma: 180px;
   }
   .mk-kapak .mk-perde {
-    background: linear-gradient(0deg, rgba(5, 10, 8, 0.93) 5%, rgba(5, 10, 8, 0) 28%), linear-gradient(180deg, rgba(5, 16, 13, 0.72), rgba(5, 16, 13, 0) 50%);
+    background: linear-gradient(0deg, #050a08 calc(var(--alt-pay) + 13%), rgba(5, 10, 8, 0.9) calc(var(--alt-pay) + 22%), rgba(5, 10, 8, 0) calc(var(--alt-pay) + 38%)), linear-gradient(180deg, rgba(5, 16, 13, 0.6), rgba(5, 16, 13, 0) 16%);
   }
-  .mk-bekleyen {
-    left: 39%;
-    top: 60.4211%;
-    width: 22%;
-    height: 12.1579%;
-    background-image: url("../img/mikatia/kapak-tel-paladin.webp");
+  .mk-kapak__alt {
+    bottom: calc(34px + var(--alt-pay));
   }
-  .mk-kapak__yazi {
-    top: 15%;
+  .mk-kapak__alt .kap {
+    display: block;
     text-align: center;
   }
   .mk-kapak__baslik {
     margin-left: 0;
     font-size: min(22.5vw, 150px);
+    line-height: 1;
   }
   .mk-kapak__tanitim {
     max-width: 290px;
-    margin: 12px auto 0;
-    font-size: 18px;
+    margin: 8px auto 26px;
+    font-size: 17px;
   }
   .mk-kunye {
-    bottom: calc(34px + var(--alt-pay));
-  }
-  .mk-kunye dl {
     justify-content: space-between;
     gap: 10px;
+    text-align: left;
   }
   .mk-kunye dt {
     font-size: 12px;
@@ -3792,7 +3773,8 @@ body[data-sayfa="mikatia-oyun"] .menu.koyu-yazi:not(.acik) {
     font-size: 14.5px;
   }
   .mk-kapak .kapak__derinlik {
-    bottom: calc(96px + var(--alt-pay));
+    top: 84px;
+    bottom: auto;
   }
 
   .mk-hikaye .mk-perde {
@@ -3927,11 +3909,5 @@ body[data-sayfa="mikatia-oyun"] .menu.koyu-yazi:not(.acik) {
   }
   .mk-izgara[hidden] {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mk-bekleyen {
-    animation: none;
   }
 }

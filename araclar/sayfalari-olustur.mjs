@@ -731,32 +731,35 @@ const CIZIMLER = {
   ],
 };
 
+// Kapaktaki ormanın katmanları, arkadan öne (kapak-pc-1..8.webp); sayı büyüdükçe katman daha çok kayar. Sonuncusu ışık huzmeleri.
+const KAPAK_DERINLIK = [12, 26, 42, 58, 78, 98, 140, 70];
+
 function mikatia(kok) {
   const R = `${kok}assets/img/mikatia/`;
   const resim = (pc, tel, { alt = "", sinif = "", gec = true } = {}) =>
     `<picture${sinif && ` class="${sinif}"`}><source media="(max-width: 809px)" srcset="${R}${tel}.webp"><img src="${R}${pc}.webp" alt="${k(alt)}" decoding="async"${gec ? ' loading="lazy"' : ""}></picture>`;
-  const katman = (derinlik, ad, ek = "") =>
-    `<div class="katman" data-derinlik="${derinlik}"><div class="mk-kutu"><div class="mk-tuval">${resim(`kapak-pc-${ad}`, `kapak-tel-${ad}`, { gec: false })}${ek}</div></div></div>`;
+  const katman = (derinlik, ad) =>
+    `<div class="katman" data-derinlik="${derinlik}"><div class="mk-kutu"><div class="mk-tuval">${resim(`kapak-pc-${ad}`, `kapak-tel-${ad}`, { gec: false })}</div></div></div>`;
   const zemin = (ad, ek = "") => `<div class="mk-kutu" aria-hidden="true"><div class="mk-tuval">${resim(ad, `${ad}-tel`)}${ek}</div></div>
     <div class="mk-perde"></div>`;
   const ok = (yon, ad, yol) =>
     `<button class="mk-ok mk-ok--${yon}" type="button" aria-label="${ad}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${yol}"/></svg></button>`;
   return `<div class="mk-koyu" data-sahneler>
   <header class="mk-sahne mk-kapak">
-    ${katman(24, "arka")}
-    ${katman(60, "orta", '<div class="mk-bekleyen"></div>')}
-    <div class="katman" data-derinlik="44"><div class="isiklar" data-adet="18" data-renk="#F1EDC0" data-boyut="4" data-parlaklik="0.9" data-ust="20" data-alt="80" data-tohum="5"></div></div>
-    ${katman(90, "on")}
+    ${KAPAK_DERINLIK.map((d, i) => katman(d, i + 1)).join("\n    ")}
+    <div class="katman" data-derinlik="88"><div class="isiklar" data-adet="22" data-renk="#F1EDC0" data-boyut="4" data-parlaklik="0.9" data-ust="20" data-alt="76" data-tohum="5"></div></div>
     <div class="mk-perde"></div>
-    <div class="mk-kapak__yazi"><div class="kap">
+    <div class="mk-kapak__alt"><div class="kap">
       <h1 class="mk-kapak__baslik" lang="en">Mikatia</h1>
-      <p class="mk-kapak__tanitim">Bir Paladin, bir balta ve ormanın altında bekleyen zindanlar.</p>
+      <div>
+        <p class="mk-kapak__tanitim">Bir Paladin, bir balta ve ormanın altında bekleyen zindanlar.</p>
+        <dl class="mk-kunye">
+          <div><dt>Tür</dt><dd>2D aksiyon RPG</dd></div>
+          <div><dt>Görsel dünya</dt><dd>Elle çizilmiş</dd></div>
+          <div><dt>Durum</dt><dd>Erken geliştirme</dd></div>
+        </dl>
+      </div>
     </div></div>
-    <div class="mk-kunye"><dl class="kap">
-      <div><dt>Tür</dt><dd>2D aksiyon RPG</dd></div>
-      <div><dt>Görsel dünya</dt><dd>Elle çizilmiş</dd></div>
-      <div><dt>Durum</dt><dd>Erken geliştirme</dd></div>
-    </dl></div>
     ${DERINLIK_DUGMESI}
   </header>
   <section class="mk-sahne mk-hikaye" aria-labelledby="mk-hikaye-baslik">
