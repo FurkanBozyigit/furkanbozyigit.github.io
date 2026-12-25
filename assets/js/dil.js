@@ -116,6 +116,10 @@
     "Tüccar odası": "The merchants' room",
     "Tüccarların üstüne gel, ne sattıklarını gör. Sağdaki ilan panosuna tıklayıp bir görev al.":
       "Hover over the merchants to see what they sell. Click the notice board on the right to pick up a quest.",
+    "Tüccarlara dokun, ne sattıklarını gör. İlan panosuna dokunup bir görev al.":
+      "Tap the merchants to see what they sell. Tap the notice board to pick up a quest.",
+    "Karanlıkta kampa haydutlar ve vahşi hayvanlar yaklaşır. Üstlerine dokunup geri püskürt.":
+      "In the dark, bandits and wild animals close in on the camp. Tap them to drive them back.",
     "Gece olunca kampı koru": "Defend the camp at night",
     "Karanlıkta kampa haydutlar ve vahşi hayvanlar yaklaşır. Üstlerine tıklayıp geri püskürt.":
       "In the dark, bandits and wild animals close in on the camp. Click them to drive them back.",
@@ -123,6 +127,15 @@
     "Şehirler, bitkiler, kasalar ve düşmanlar. Oyunun dünyası bu küçük parçaların bir araya gelmesiyle kuruluyor.":
       "Cities, plants, crates and enemies. The game's world is built by putting these small pieces together.",
     "Varyasyonlar": "Variations",
+    "Sola dokun": "Tap left",
+    "binek ekle": "add a mount",
+    "Sağa dokun": "Tap right",
+    "binek çıkar": "remove a mount",
+    "Yukarı kaydır": "Swipe up",
+    "sonraki binek": "next mount",
+    "Aşağı kaydır": "Swipe down",
+    "önceki binek": "previous mount",
+    "↔ renk · ↕ binek": "↔ colour · ↕ mount",
     "Kervan": "Caravan",
     "Renk": "Color",
     "Yük": "Load",

@@ -3116,3 +3116,71 @@ body,
     color: #fff;
   }
 }
+
+/* ---------- Caravania: telefon sürümü ---------- */
+.y-tel {
+  display: none;
+}
+
+@media (max-width: 809px) {
+  .y-pc {
+    display: none;
+  }
+  .y-tel {
+    display: block;
+  }
+  /* fragman bütün ekranı kaplar; logo videonun üstünde durur */
+  .car-fragman {
+    height: max(100lvh, var(--yuk, 0px));
+    min-height: 0;
+  }
+  .car-fragman .cv-fragman {
+    height: 100%;
+    min-height: 0;
+  }
+  /* "Her yolculuk yeni bir hikâye." bölümünde logo yok; sahne tek mavi, yazı sahnenin üstünde */
+  .car-logo {
+    display: none;
+  }
+  .car-sahne--gunduz .car-sahne__yazi {
+    padding-top: 84px;
+  }
+  /* tüccar odasından gece kampına yumuşak renk geçişi */
+  .car-sahne--gece {
+    position: relative;
+    padding-bottom: 60px; /* sayaç, üstüne gelen parçalar çekmecesinin altında kalmasın */
+  }
+  .car-sahne--gece::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 150px;
+    background: linear-gradient(180deg, #2b1a1d, #1f1c3a);
+    pointer-events: none;
+  }
+  .car-sahne--gece .car-sahne__yazi {
+    padding-top: 150px;
+  }
+  /* parçalar: gece kampının üstüne çıkan çekmece */
+  .car-parcalar {
+    position: relative;
+    z-index: 2;
+    margin-top: -34px;
+    padding-top: 56px;
+    border-radius: 26px 26px 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+  }
+  .car-parcalar::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 14px;
+    width: 46px;
+    height: 5px;
+    margin-left: -23px;
+    border-radius: 3px;
+    background: #d6c3ac;
+  }
+}

@@ -623,14 +623,16 @@ sayfa({
   <section class="car-ticaret">
     <div class="car-ticaret__ic">
       <h2 class="y-bolum">Tüccar odası</h2>
-      <p class="y-govde">Tüccarların üstüne gel, ne sattıklarını gör. Sağdaki ilan panosuna tıklayıp bir görev al.</p>
+      <p class="y-govde y-pc">Tüccarların üstüne gel, ne sattıklarını gör. Sağdaki ilan panosuna tıklayıp bir görev al.</p>
+      <p class="y-govde y-tel">Tüccarlara dokun, ne sattıklarını gör. İlan panosuna dokunup bir görev al.</p>
       <div data-sahne="ticaret"></div>
     </div>
   </section>
   <section class="car-sahne car-sahne--gece">
     <div class="car-sahne__yazi"><div class="kap">
       <h2 class="y-bolum">Gece olunca kampı koru</h2>
-      <p class="y-govde">Karanlıkta kampa haydutlar ve vahşi hayvanlar yaklaşır. Üstlerine tıklayıp geri püskürt.</p>
+      <p class="y-govde y-pc">Karanlıkta kampa haydutlar ve vahşi hayvanlar yaklaşır. Üstlerine tıklayıp geri püskürt.</p>
+      <p class="y-govde y-tel">Karanlıkta kampa haydutlar ve vahşi hayvanlar yaklaşır. Üstlerine dokunup geri püskürt.</p>
     </div></div>
     <div class="car-tuval" data-sahne="kamp"></div>
   </section>

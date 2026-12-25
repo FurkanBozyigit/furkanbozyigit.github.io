@@ -578,7 +578,7 @@
       oge(
         "style",
         null,
-        ".cv-fragman{height:min(56.25vw,100vh);min-height:220px}@media (min-width:1200px){.cv-fragman{height:100vh;min-height:600px}}",
+        ".cv-fragman{height:min(56.25vw,100vh);min-height:220px}@media (min-width:1200px){.cv-fragman{height:100vh;min-height:600px}}.cv-logo{display:none}@media (max-width:809px){.car-fragman .cv-fragman{height:100%;min-height:0}.cv-logo{display:block;position:absolute;left:50%;top:max(110px,17%);width:min(78vw,310px);height:auto;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(59,29,16,.55))}.cv-ipucu-kap{bottom:calc(76px + max(100lvh, var(--yuk, 0px)) - 100svh)!important}}",
       ),
       oge(
         "div",
@@ -620,6 +620,12 @@
             })
           : null,
       ),
+      oge("img", {
+        className: "cv-logo",
+        src: KOK + "assets/img/caravania/logo.png",
+        alt: "Caravania",
+        style: { opacity: oynuyor ? 0 : 1, transition: "opacity 0.6s ease" },
+      }),
       oge("div", {
         style: {
           position: "absolute",
@@ -689,6 +695,7 @@
         ? oge(
             "div",
             {
+              className: "cv-ipucu-kap",
               style: {
                 position: "absolute",
                 left: 0,
@@ -1183,6 +1190,262 @@
       document.body,
     );
   }
+  // ---------------------------------------------------------------- Telefon: binek çekmecesi
+  // Yolculuk sahnesinde solda bir tutamaç durur; sağa sürüklenince çekmece açılır. İçinde son eklenen binek büyük görünür:
+  // sağa sola kaydırınca renk, yukarı aşağı kaydırınca binek (hayvan) değişir, ikisi de sonsuza kadar döner.
+  const telefonMu = () => window.innerWidth <= 809;
+  function useTelefon() {
+    const [t, setT] = useState(telefonMu);
+    useEffect(() => {
+      const f = () => setT(telefonMu());
+      window.addEventListener("resize", f);
+      return () => window.removeEventListener("resize", f);
+    }, []);
+    return t;
+  }
+  const CEKMECE_CSS = `
+@keyframes cvcSol{from{opacity:.2;transform:translateX(-46px)}to{opacity:1;transform:none}}
+@keyframes cvcSag{from{opacity:.2;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes cvcYukari{from{opacity:.2;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes cvcAsagi{from{opacity:.2;transform:translateY(-46px)}to{opacity:1;transform:none}}
+@keyframes cvcNabiz{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.cvc-kap{position:absolute;inset:0;pointer-events:none;overflow:hidden;font-family:'Space Grotesk',sans-serif}
+.cvc-perde{position:absolute;inset:0;background:rgba(20,10,8,.3);opacity:0;pointer-events:none;transition:opacity .3s}
+.cvc-acik .cvc-perde{opacity:1;pointer-events:auto}
+.cvc-panel{position:absolute;left:0;top:0;bottom:0;width:min(330px,calc(100% - 30px));background:#FFF8EE;color:#2B1A1D;border-radius:0 18px 18px 0;transform:translateX(-100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);pointer-events:auto;touch-action:none;box-shadow:none}
+.cvc-acik .cvc-panel{transform:none;box-shadow:6px 0 24px rgba(0,0,0,.28)}
+.cvc-surukle .cvc-panel{transition:none}
+.cvc-tutamac{position:absolute;left:100%;top:50%;width:24px;height:96px;margin-top:-48px;padding:0;border:0;border-radius:0 12px 12px 0;background:#fff;box-shadow:3px 3px 10px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
+.cvc-acik .cvc-tutamac{box-shadow:none}
+.cvc-tutamac i{display:block;width:4px;height:26px;border-radius:2px;background:#d6c3ac}
+.cvc-ik-grup{position:absolute;right:12px;top:12px;display:flex;gap:3px;padding:3px;border-radius:14px;background:#fbf8f4;border:1.5px solid #ddd3c8}
+.cvc-ik{width:42px;height:42px;padding:0;border:0;border-radius:11px;background:transparent;color:#8a7f76;display:grid;place-items:center;cursor:pointer;--cvk-zemin:#fbf8f4}
+.cvc-ik[aria-pressed=true]{background:#F96938;color:#fff;--cvk-zemin:#F96938}
+.cvc-ik:disabled{opacity:.35;cursor:default}
+.cvc-ik svg{width:24px;height:24px;display:block}
+.cvc-onizleme{position:absolute;left:14px;right:64px;top:64px;bottom:44px;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;touch-action:none;cursor:grab}
+.cvc-hayalet{flex:none;opacity:.4}
+.cvc-orta{flex:none;animation-duration:.22s;animation-timing-function:ease-out}
+.cvc-gir-sol{animation-name:cvcSol}.cvc-gir-sag{animation-name:cvcSag}.cvc-gir-yukari{animation-name:cvcYukari}.cvc-gir-asagi{animation-name:cvcAsagi}
+.cvc-adet{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font:700 13px 'Space Grotesk',sans-serif;color:#7a7067}
+.cvc-adet button{width:40px;height:40px;padding:0;border-radius:10px;border:1px solid #e6dccf;background:#fff;color:#7a7067;display:grid;place-items:center;cursor:pointer}
+.cvc-adet button:disabled{opacity:.35}
+.cvc-adet svg{width:14px;height:14px;display:block}
+.cvc-not{position:absolute;left:14px;right:64px;bottom:14px;text-align:center;font:500 11px/1.2 'Space Grotesk',sans-serif;opacity:.6}
+.cvc-bilgi{position:absolute;left:14px;right:64px;top:64px;bottom:44px;border-radius:14px;background:rgba(43,26,29,.62);color:#fff;pointer-events:none;font:600 11px/1.25 'Space Grotesk',sans-serif;text-align:center}
+.cvc-bilgi div{position:absolute;display:flex;align-items:center;gap:6px}
+.cvc-bilgi .u{top:10px;left:0;right:0;flex-direction:column;gap:2px}.cvc-bilgi .a{bottom:10px;left:0;right:0;flex-direction:column;gap:2px}
+.cvc-bilgi .l{left:10px;top:50%;transform:translateY(-50%)}.cvc-bilgi .r{right:10px;top:50%;transform:translateY(-50%)}
+.cvc-bilgi i{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.35);box-shadow:0 0 0 8px rgba(255,255,255,.15)}
+.cvc-ipucu{position:absolute;bottom:16px;width:50%;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font:600 12px/1.2 'Space Grotesk',sans-serif;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.65);pointer-events:none}
+.cvc-ipucu .h{width:34px;height:34px;margin-bottom:5px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.25);display:grid;place-items:center}
+.cvc-ipucu svg{width:14px;height:14px;display:block}
+.cvc-sol{left:0}.cvc-sag{right:0}
+.cvc-nabiz{position:absolute;bottom:44px;width:34px;height:34px;border-radius:50%;border:2px solid #fff;pointer-events:none;animation:cvcNabiz .5s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.cvc-panel{transition:none}.cvc-orta,.cvc-nabiz{animation:none}}
+`;
+  function KeseSimgesi() {
+    return oge(
+      "svg",
+      { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true" },
+      oge("path", { d: "M9 3.5h6l-1.6 3.2c3.1 1.3 5.6 4.6 5.6 8.1 0 3.6-3.1 6.2-7 6.2s-7-2.6-7-6.2c0-3.5 2.5-6.8 5.6-8.1z" }),
+      oge("path", { d: "M9.6 7h4.8", stroke: "var(--cvk-zemin)", strokeWidth: "1.6", strokeLinecap: "round", fill: "none" }),
+    );
+  }
+  function InsanSimgesi() {
+    return oge(
+      "svg",
+      { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true" },
+      oge("circle", { cx: "12", cy: "8.2", r: "4.2" }),
+      oge("path", { d: "M4.5 21.5c0-5.4 3-10.1 7.5-10.1s7.5 4.7 7.5 10.1z" }),
+    );
+  }
+  function ArtiEksi({ eksi }) {
+    return oge(
+      "svg",
+      { viewBox: "0 0 14 14", fill: "none", stroke: "currentColor", strokeWidth: "2.4", strokeLinecap: "round", "aria-hidden": "true" },
+      oge("path", { d: eksi ? "M2 7h10" : "M2 7h10M7 2v10" }),
+    );
+  }
+  const BILGI_ANAHTAR = "ftb-car-cekmece-bilgi";
+  function bilgiGoruldu() {
+    try {
+      return !!localStorage.getItem(BILGI_ANAHTAR);
+    } catch (e) {
+      return false;
+    }
+  }
+  function BinekCekmecesi({ liste, degistir }) {
+    const [acik, setAcik] = useState(false);
+    const [bilgi, setBilgi] = useState(() => !bilgiGoruldu());
+    const [gir, setGir] = useState({ yon: "", n: 0 });
+    const kap = useRef(null);
+    const panel = useRef(null);
+    const orta = useRef(null);
+    const tut = useRef(null);
+    const parmak = useRef(null);
+    useEffect(() => {
+      if (!acik) return;
+      return window.FTB.geriKapat(() => setAcik(false)); // telefonda geri tuşu çekmeceyi kapatır
+    }, [acik]);
+    const son = liste[liste.length - 1];
+    const [a, b, c] = YERI[son.tur];
+    const H = HAYVANLAR[a];
+    const turle = (ai, bi, ci) => HAYVANLAR[ai].halleri[bi][1] + "_" + HAYVANLAR[ai].renkler[ci];
+    const guncelle = (tur) => degistir(liste.map((x) => (x.id === son.id ? { ...x, tur } : x)));
+    const girisYap = (yon) => setGir((g) => ({ yon, n: g.n + 1 }));
+    const renk = (d, yon) => {
+      girisYap(yon);
+      guncelle(turle(a, b, (c + d + 4) % 4));
+    };
+    const hayvan = (d, yon) => {
+      const na = (a + d + 3) % 3;
+      const eskiHal = H.halleri[b][0];
+      let nb = HAYVANLAR[na].halleri.findIndex((x) => x[0] === eskiHal);
+      if (nb < 0) nb = HAYVANLAR[na].halleri.findIndex((x) => x[0] === "Yüksüz");
+      girisYap(yon);
+      guncelle(turle(na, nb, c));
+    };
+    const hal = (ad) => {
+      const nb = H.halleri.findIndex((x) => x[0] === ad);
+      if (nb >= 0) guncelle(turle(a, nb, c));
+    };
+    const yukAcik = H.halleri[b][0] === "Yüklü";
+    const insanAcik = H.halleri[b][0] === "Binicili";
+    const insanVar = H.halleri.some((x) => x[0] === "Binicili");
+    const olcekler = (tur, hedef) => Math.max(1, Math.floor(hedef / BINEK[tur][1]));
+    const onceki = turle(a, b, (c + 3) % 4);
+    const sonraki = turle(a, b, (c + 1) % 4);
+    const bilgiKapat = () => {
+      if (!bilgi) return;
+      setBilgi(false);
+      try {
+        localStorage.setItem(BILGI_ANAHTAR, "1");
+      } catch (e) {}
+    };
+    // Tutamaç: parmağı izler; sağa bırakılırsa açık kalır, sola bırakılırsa kapanır; sadece dokunulursa tersine döner.
+    const tutDown = (e) => {
+      const w = panel.current ? panel.current.offsetWidth : 300;
+      tut.current = { x: e.clientX, taban: acik ? 0 : -w, w, dx: 0, hareket: false };
+      e.currentTarget.setPointerCapture(e.pointerId);
+      kap.current.classList.add("cvc-surukle");
+    };
+    const tutMove = (e) => {
+      const t = tut.current;
+      if (!t) return;
+      t.dx = e.clientX - t.x;
+      if (Math.abs(t.dx) > 6) t.hareket = true;
+      const p = Math.max(-t.w, Math.min(0, t.taban + t.dx));
+      panel.current.style.transform = "translateX(" + p + "px)";
+    };
+    const tutUp = () => {
+      const t = tut.current;
+      tut.current = null;
+      kap.current.classList.remove("cvc-surukle");
+      panel.current.style.transform = "";
+      if (!t) return;
+      if (!t.hareket) return setAcik(!acik);
+      setAcik(t.taban + t.dx > -t.w / 2);
+    };
+    // Önizleme: sağa sola kaydır = renk, yukarı aşağı kaydır = binek
+    const onDown = (e) => {
+      parmak.current = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
+      e.currentTarget.setPointerCapture(e.pointerId);
+      bilgiKapat();
+    };
+    const onMove = (e) => {
+      const g = parmak.current;
+      if (!g) return;
+      g.dx = e.clientX - g.x;
+      g.dy = e.clientY - g.y;
+      const el = e.currentTarget.querySelector(".cvc-orta"); // anahtar değişince eleman yenilenir, ref'e güvenme
+      if (!el) return;
+      el.style.animation = "none";
+      el.style.transform = Math.abs(g.dx) >= Math.abs(g.dy) ? "translateX(" + g.dx * 0.6 + "px)" : "translateY(" + g.dy * 0.6 + "px)";
+    };
+    const onUp = (e) => {
+      const g = parmak.current;
+      parmak.current = null;
+      const el = e.currentTarget.querySelector(".cvc-orta");
+      if (el) {
+        el.style.transform = "";
+        el.style.animation = "";
+      }
+      if (!g) return;
+      const yatay = Math.abs(g.dx) >= Math.abs(g.dy);
+      if (yatay && Math.abs(g.dx) > 28) renk(g.dx < 0 ? 1 : -1, g.dx < 0 ? "sag" : "sol");
+      else if (!yatay && Math.abs(g.dy) > 28) hayvan(g.dy < 0 ? 1 : -1, g.dy < 0 ? "yukari" : "asagi");
+    };
+    const ekle = () => liste.length < EN_COK && degistir([...liste, yeniBinek(siradaki(liste))]);
+    const cikar = () => liste.length > 1 && degistir(liste.slice(0, -1));
+    return oge(
+      "div",
+      { ref: kap, className: "cvc-kap" + (acik ? " cvc-acik" : ""), style: { zIndex: 2 } },
+      oge("style", null, CEKMECE_CSS),
+      oge("div", { className: "cvc-perde", onClick: () => setAcik(false) }),
+      oge(
+        "div",
+        { ref: panel, className: "cvc-panel", "aria-label": "Binek seçimi" },
+        oge(
+          "div",
+          { className: "cvc-ik-grup" },
+          oge(
+            "button",
+            { type: "button", className: "cvc-ik", "aria-label": "Yüklü", "aria-pressed": yukAcik, onClick: () => hal(yukAcik ? "Yüksüz" : "Yüklü") },
+            oge(KeseSimgesi, null),
+          ),
+          oge(
+            "button",
+            { type: "button", className: "cvc-ik", "aria-label": "İnsanlı", "aria-pressed": insanAcik, disabled: !insanVar, onClick: () => hal(insanAcik ? "Yüksüz" : "Binicili") },
+            oge(InsanSimgesi, null),
+          ),
+        ),
+        oge(
+          "div",
+          { className: "cvc-onizleme", onPointerDown: onDown, onPointerMove: onMove, onPointerUp: onUp, onPointerCancel: onUp },
+          oge("span", { className: "cvc-hayalet" }, oge(BinekResmi, { tur: onceki, olcek: olcekler(onceki, 60), yuru: false })),
+          oge(
+            "span",
+            { ref: orta, key: gir.n, className: "cvc-orta" + (gir.yon ? " cvc-gir-" + gir.yon : ""), style: { display: "block" } },
+            oge(BinekResmi, { tur: son.tur, olcek: olcekler(son.tur, 170), yuru: true }),
+          ),
+          oge("span", { className: "cvc-hayalet" }, oge(BinekResmi, { tur: sonraki, olcek: olcekler(sonraki, 60), yuru: false })),
+        ),
+        bilgi && acik
+          ? oge(
+              "div",
+              { className: "cvc-bilgi", "aria-hidden": "true" },
+              oge("div", { className: "u" }, "▲", oge("span", null, "Yukarı kaydır"), oge("span", null, "sonraki binek")),
+              oge("div", { className: "a" }, oge("span", null, "Aşağı kaydır"), oge("span", null, "önceki binek"), "▼"),
+              oge("div", { className: "l" }, "◀", oge("span", null, "Renk")),
+              oge("div", { className: "r" }, oge("span", null, "Renk"), "▶"),
+              oge("i", null),
+            )
+          : null,
+        oge(
+          "div",
+          { className: "cvc-adet" },
+          oge("button", { type: "button", "aria-label": "Kervana binek ekle", disabled: liste.length >= EN_COK, onClick: ekle }, oge(ArtiEksi, { eksi: false })),
+          oge("span", { "aria-live": "polite" }, liste.length),
+          oge("button", { type: "button", "aria-label": "Kervandan binek çıkar", disabled: liste.length <= 1, onClick: cikar }, oge(ArtiEksi, { eksi: true })),
+        ),
+        oge("div", { className: "cvc-not" }, "↔ renk · ↕ binek"),
+        oge(
+          "button",
+          {
+            type: "button",
+            className: "cvc-tutamac",
+            "aria-label": acik ? "Çekmeceyi kapat" : "Çekmeceyi aç",
+            onPointerDown: tutDown,
+            onPointerMove: tutMove,
+            onPointerUp: tutUp,
+            onPointerCancel: tutUp,
+          },
+          oge("i", null),
+        ),
+      ),
+    );
+  }
   const BULUTLAR = [
     ["bulut_kucuk_1", 40, 14, 2.2],
     ["bulut_kucuk_3", 330, 34, 3],
@@ -1192,6 +1455,8 @@
     const { baslangic = 3, gok = "#A9DAD8", style } = props;
     const [liste, setListe] = useState(() => SIRA.slice(0, baslangic).map(yeniBinek));
     const [menu, setMenu] = useState(false);
+    const tel = useTelefon();
+    const [nabiz, setNabiz] = useState({ n: 0, sol: true });
     const listeRef = useRef(liste);
     listeRef.current = liste;
     const ara = useRef(null);
@@ -1274,11 +1539,21 @@
       yansima(k, c, en, boy, sn, gok);
       serit(k, im, "parilti", yol + sn * 4, SU, en);
     };
-    const birak = () => {
+    const birak = (e) => {
       const d = durum.current;
       if (d.tut && performance.now() - d.tut.t > 80) d.hiz = 0;
       d.tut = null;
       if (kutu.current) kutu.current.style.cursor = "grab";
+      // Telefonda kısa dokunuş: sahnenin solu binek ekler, sağı binek çıkarır.
+      const t = d.dokun;
+      d.dokun = null;
+      if (!t || !telefonMu() || !e || e.type !== "pointerup" || !kutu.current) return;
+      if (Math.abs(e.clientX - t.x) > 10 || Math.abs(e.clientY - t.y) > 10 || performance.now() - t.t > 450) return;
+      const r = kutu.current.getBoundingClientRect();
+      const sol = e.clientX < r.left + r.width / 2;
+      setNabiz((n) => ({ n: n.n + 1, sol }));
+      if (sol) setListe((l) => (l.length < EN_COK ? [...l, yeniBinek(siradaki(l))] : l));
+      else setListe((l) => (l.length > 1 ? l.slice(0, -1) : l));
     };
     const arti = { ...dugme, width: 44, padding: 0, background: "#2B1A1D", color: "#FFF3E2" };
     const bar = {
@@ -1302,6 +1577,7 @@
             if (e.button) return;
             const d = durum.current;
             d.tut = { x: e.clientX, t: performance.now() };
+            d.dokun = { x: e.clientX, y: e.clientY, t: performance.now() };
             d.hiz = 0;
             d.hedef = null;
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -1325,6 +1601,7 @@
       oge(
         "div",
         {
+          className: "cv-bar",
           style: {
             position: "absolute",
             left: "50%",
@@ -1335,7 +1612,7 @@
             userSelect: "none",
           },
         },
-        oge("style", null, "@media (max-width:479px){.cv-yazi{display:none}}"),
+        oge("style", null, "@media (max-width:479px){.cv-yazi{display:none}}@media (max-width:809px){.cv-bar{display:none!important}}"),
         oge(
           "div",
           { style: bar },
@@ -1380,7 +1657,29 @@
           ),
         ),
       ),
-      menu && oge(VaryasyonMenusu, { liste: liste, degistir: setListe, kapat: () => setMenu(false) }),
+      tel &&
+        oge(
+          "div",
+          { className: "cvc-kap", style: { zIndex: 1 } },
+          oge("style", null, CEKMECE_CSS),
+          oge(
+            "div",
+            { className: "cvc-ipucu cvc-sol", "aria-hidden": "true" },
+            oge("span", { className: "h" }, oge(ArtiEksi, { eksi: false })),
+            oge("span", null, "Sola dokun"),
+            oge("span", null, "binek ekle"),
+          ),
+          oge(
+            "div",
+            { className: "cvc-ipucu cvc-sag", "aria-hidden": "true" },
+            oge("span", { className: "h" }, oge(ArtiEksi, { eksi: true })),
+            oge("span", null, "Sağa dokun"),
+            oge("span", null, "binek çıkar"),
+          ),
+          nabiz.n ? oge("i", { key: nabiz.n, className: "cvc-nabiz", style: nabiz.sol ? { left: "25%", marginLeft: -17 } : { left: "75%", marginLeft: -17 } }) : null,
+        ),
+      tel && oge(BinekCekmecesi, { liste: liste, degistir: setListe }),
+      menu && !tel && oge(VaryasyonMenusu, { liste: liste, degistir: setListe, kapat: () => setMenu(false) }),
     );
   }
   // Camp.psd içindeki yerler (x, üst y); yer çizgisi 124.
@@ -2074,7 +2373,7 @@
           },
           onPointerMove: (e) => sec(e, false),
           onPointerDown: (e) => sec(e, true),
-          style: { position: "relative", overflow: "hidden", borderRadius: kose },
+          style: { position: "relative", overflow: "hidden", borderRadius: kose, touchAction: "pan-y" },
         },
         oge("canvas", {
           ref: tuval,
@@ -2255,6 +2554,29 @@
         document.removeEventListener("visibilitychange", esitle);
       };
     }, []);
+    // Telefonda parçalar çekmece gibi yukarı çıkar: sayfa aşağı kaydıkça kartlar çekmecenin içinden yükselir.
+    useEffect(() => {
+      const el = kap.current;
+      if (!el || !window.matchMedia("(max-width: 809px)").matches) return;
+      let istek = 0;
+      const hesapla = () => {
+        istek = 0;
+        const r = el.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (window.innerHeight - r.top - 30) / (window.innerHeight * 0.55)));
+        el.style.setProperty("--cp", p.toFixed(3));
+      };
+      const kaydi = () => {
+        if (!istek) istek = requestAnimationFrame(hesapla);
+      };
+      hesapla();
+      window.addEventListener("scroll", kaydi, { passive: true });
+      window.addEventListener("resize", kaydi);
+      return () => {
+        window.removeEventListener("scroll", kaydi);
+        window.removeEventListener("resize", kaydi);
+        if (istek) cancelAnimationFrame(istek);
+      };
+    }, []);
     useEffect(() => {
       const anim = liste.filter((x) => x.f);
       if (!aktif || !anim.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -2292,7 +2614,7 @@
 .cv-kart{height:212px}
 @media (min-width:810px){.cv-izgara{grid-template-columns:repeat(4,1fr)}.cv-izgara>.cv-genis{grid-column:span 2}}
 @media (min-width:1200px){.cv-parcalar{height:100%;display:flex;flex-direction:column}.cv-sekmeler{flex:none;margin-bottom:12px}.cv-izgara{flex:1 1 0;min-height:0;grid-template-columns:repeat(var(--sutun),minmax(0,1fr));grid-template-rows:repeat(var(--satir),minmax(0,1fr));grid-auto-flow:dense;gap:12px 14px}.cv-izgara>*{min-height:0;display:flex;flex-direction:column;grid-column:span var(--yay,1)}.cv-izgara>.cv-genis{grid-column:span var(--yay)}.cv-hucre{flex:1 1 0;min-height:0;display:flex;flex-direction:column}.cv-kart{height:auto;flex:1 1 0;min-height:0}}
-.cv-parca{transition:transform .3s steps(4)}.cv-kart:hover .cv-parca{transform:translateY(-8px)}
+@media (max-width:809px){.cv-izgara,.cv-sekmeler{transform:translateY(calc((1 - var(--cp, 1)) * 80px));opacity:calc(.2 + .8 * var(--cp, 1))}}.cv-parca{transition:transform .3s steps(4)}.cv-kart:hover .cv-parca{transform:translateY(-8px)}
 @keyframes cvmYuru{to{transform:translateX(var(--son))}}.cvm-yuru{animation:cvmYuru 1s steps(8) infinite}
 .cv-durgun .cvm-yuru{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.cv-parca{transition:none}.cvm-yuru{animation:none}}`,
