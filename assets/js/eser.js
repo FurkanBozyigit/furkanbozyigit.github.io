@@ -511,7 +511,9 @@
       // yükseklik: animasyon sırasında ilk katman kapak boyunda olabilir, bu yüzden CSS'teki gerçek boyu ölçülür
       const yuk = parcalar[0].getAnimations().length ? boyYedek : parcalar[0].offsetHeight;
       const aralik = Math.min(110, (innerHeight - 190 - yuk * 1.25) / (n - 1));
-      return aci ? donusum((i - (n - 1) / 2) * aralik, 52, -24, 1) : donusum(0, 0, 0, 1);
+      // En arkadaki katman (0, gökyüzü) en altta, en öndeki en üstte durur. Eğik düzlemlerde ekranda üstte kalan
+      // önde göründüğü için (Safari derinliğe göre çizer ve dokunuşu da öyle dağıtır) sıra z-index ile de uyuşur.
+      return aci ? donusum(((n - 1) / 2 - i) * aralik, 52, -24, 1) : donusum(0, 0, 0, 1);
     };
     const diz = () => {
       const g = parcalar[0].offsetWidth;
