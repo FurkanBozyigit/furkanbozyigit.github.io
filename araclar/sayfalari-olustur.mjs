@@ -204,10 +204,14 @@ const KAPAK_TELEFON = {
 };
 
 function altBilgi(kok, aktif) {
-  // Bütün sayfalarda aynı orman sahnesi; fareyle derinlik kazanır, telefonda gizlenir (site.css)
+  // Aynı orman sahnesi; fareyle derinlik kazanır, telefonda gizlenir (site.css).
+  // "Bana ulaş" sayfasında yoktur: orada kale sahnesi alt bilginin arkasına kadar uzanır.
   const katman = (ad, derinlik, ek = "") =>
     `<div class="alt-bilgi__katman${ek}" data-derinlik="${derinlik}" data-kaydirma="0"><img src="${kok}assets/img/kapak/${ad}" alt="" loading="lazy"></div>`;
-  const sahne = `
+  const sahne =
+    aktif === "hakkimda"
+      ? ""
+      : `
   <div class="alt-bilgi__sahne" aria-hidden="true">
     ${katman("1-arka.jpg", 6, " alt-bilgi__katman--arka")}
     <div class="alt-bilgi__karartma"></div>
