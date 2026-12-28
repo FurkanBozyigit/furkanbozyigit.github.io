@@ -204,13 +204,10 @@ const KAPAK_TELEFON = {
 };
 
 function altBilgi(kok, aktif) {
-  // "Bana ulaş" sayfasında alt bilgi sahnenin devamıdır, ana sayfada düz renktir; ikisinde de orman katmanları olmaz
+  // Bütün sayfalarda aynı orman sahnesi; fareyle derinlik kazanır, telefonda gizlenir (site.css)
   const katman = (ad, derinlik, ek = "") =>
     `<div class="alt-bilgi__katman${ek}" data-derinlik="${derinlik}" data-kaydirma="0"><img src="${kok}assets/img/kapak/${ad}" alt="" loading="lazy"></div>`;
-  const sahne =
-    aktif === "hakkimda" || aktif === ""
-      ? ""
-      : `
+  const sahne = `
   <div class="alt-bilgi__sahne" aria-hidden="true">
     ${katman("1-arka.jpg", 6, " alt-bilgi__katman--arka")}
     <div class="alt-bilgi__karartma"></div>
@@ -225,7 +222,7 @@ function altBilgi(kok, aktif) {
       <p class="alt-bilgi__unvan">2D Oyun Sanatı ve İllüstrasyon</p>
     </div>
     <div class="alt-bilgi__sutunlar">
-      <div class="alt-bilgi__grup">${sayfaBaglantilari(kok, aktif, ["mikatia", "galeri", "caravania", "hakkimda"], "alt-bilgi__baglanti")}</div>
+      <div class="alt-bilgi__grup">${sayfaBaglantilari(kok, aktif, ["galeri", "mikatia", "caravania", "hakkimda"], "alt-bilgi__baglanti")}</div>
       <div class="alt-bilgi__grup"><a class="alt-bilgi__baglanti" href="${ARTSTATION}" target="_blank" rel="noopener">ArtStation</a>${EPOSTA ? `<a class="alt-bilgi__baglanti" href="${EPOSTA}">E-posta</a>` : ""}</div>
     </div>
     <p class="alt-bilgi__telif">© 2026 ${ISIM}. Tüm hakları saklıdır.</p>

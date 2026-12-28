@@ -54,7 +54,7 @@
   --murekkep: #000000;
   --soluk: rgba(0, 0, 0, 0.6);
   --trim: #3e6a54;
-  --kapak-renk: #343c39; /* ana sayfada alt bilginin zemini */
+  --kapak-renk: #343c39; /* telefonda ana sayfanın alt bilgi zemini */
 
   --f-baslik: "Montserrat", system-ui, sans-serif;
   --f-metin: "Space Grotesk", system-ui, sans-serif;
@@ -781,10 +781,6 @@ body[data-sayfa="caravania"] .menu {
   z-index: 1;
   display: flex;
   justify-content: center;
-}
-
-body[data-sayfa="ana"] .alt-bilgi {
-  background: var(--kapak-renk);
 }
 
 .alt-bilgi__sahne {
@@ -1670,7 +1666,7 @@ body[data-sayfa="hakkimda"] {
   min-height: 100vh;
 }
 
-/* Asheswatch sahnesi alt bilginin arkasına kadar uzanır (iletisim.js) */
+/* Asheswatch sahnesi alt bilginin üstünde biter */
 .sahne {
   position: absolute;
   left: 0;
@@ -1708,10 +1704,6 @@ body[data-sayfa="hakkimda"] {
   background:
     linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%) bottom / 100% 14% no-repeat,
     linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.275) 55%, rgba(0, 0, 0, 0.1375) 100%);
-}
-
-body[data-sayfa="hakkimda"] .alt-bilgi {
-  background: transparent;
 }
 
 .iletisim__bolum {
@@ -1944,6 +1936,13 @@ body[data-sayfa="hakkimda"] .alt-bilgi {
   .alt-bilgi {
     padding-left: 20px;
     padding-right: 20px;
+  }
+  body[data-sayfa="ana"] .alt-bilgi {
+    background: var(--kapak-renk);
+  }
+  /* Telefonda alt bilgi düz renktir: ne katmanlar ne ışık topları */
+  .alt-bilgi__sahne {
+    display: none;
   }
 }
 

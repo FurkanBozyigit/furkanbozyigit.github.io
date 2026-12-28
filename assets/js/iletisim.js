@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  /* ---------- Sahne: fare ve kaydırmayla katman katman kayar, alt bilginin arkasına kadar uzanır ---------- */
+  /* ---------- Sahne: fare ve kaydırmayla katman katman kayar ---------- */
 
   // Gökyüzü, kale ve sis tek parça gibi birlikte kayar (ayrı kayarlarsa arkadaki silik kale izi ve kenar ışıkları açığa çıkar).
   // Yalnızca en öndeki yol ve atlı daha fazla kayar.
@@ -14,8 +14,6 @@
     { fare: 40, kaydir: -26 },
   ];
   const sahne = document.querySelector(".sahne");
-  const altBilgi = document.querySelector(".alt-bilgi");
-  new ResizeObserver(() => (sahne.style.bottom = -altBilgi.offsetHeight + "px")).observe(altBilgi);
 
   if (!window.FTB.azHareket) {
     const resimler = [...sahne.querySelectorAll("img")];
