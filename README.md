@@ -31,6 +31,7 @@ assets/js/eser.js          Katmanlar, renk paleti, önce/sonra sürgüsü
 assets/js/ragamaya.js      Ragamaya karakter ekranı
 assets/js/caravania.js     Caravania sahneleri
 assets/js/iletisim.js      Bana ulaş sahnesi ve mail formu
+assets/js/sayac.js         GoatCounter'ın sayaç betiği (olduğu gibi); hesap adı site.js'teki SAYAC
 assets/js/arayuz.js        ragamaya.js ve caravania.js'in kullandığı küçük yardımcı
 assets/img/  assets/font/  Görseller ve yazı tipleri
 assets/ses/  assets/video/ Sesler ve Caravania fragmanı
@@ -48,6 +49,8 @@ node araclar/sayfalari-olustur.mjs
 ```
 
 Renk paletindeki maskeler önceden hesaplanır. Yeni bir eser eklenince ya da görseli değişince önce `node araclar/renk-maskeleri.mjs` (Playwright ister), sonra yukarıdaki betik çalıştırılır.
+
+Bağlantı paylaşılınca görünen resimler `assets/img/paylasim/` klasöründe; bir eserin kapağı değişince `python3 araclar/paylasim-kartlari.py` (Pillow ister), sonra yine sayfa betiği çalıştırılır.
 
 ## Yayına almak (GitHub Pages)
 

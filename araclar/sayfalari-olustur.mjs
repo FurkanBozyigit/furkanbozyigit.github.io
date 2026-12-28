@@ -418,6 +418,14 @@ function sayfa(ayar) {
   sayfaYaz({ ...ayar, kok: "../".repeat(derin + 1), dil: "en", diller, karsi: "../".repeat(derin + 1) + yolBas + "index.html" });
 }
 
+// WhatsApp, Instagram mesajı gibi yerlerde bağlantıyla birlikte görünen resim (araclar/paylasim-kartlari.py hazırlar).
+// Ana sayfa ve Bana ulaş resimlerinde yazı olduğu için İngilizcesi ayrı dosyadır (-en). Kartı olmayan sayfa ana sayfanınkini kullanır.
+function paylasimKarti(yol, dil) {
+  const ad = yol.split("/").filter(Boolean).pop() || "ana-sayfa";
+  const adaylar = [...(dil === "en" ? [`${ad}-en`] : []), ad, "ana-sayfa"].map((a) => `assets/img/paylasim/${a}.jpg`);
+  return adaylar.find((a) => existsSync(join(KOK, a)));
+}
+
 function sayfaYaz({ yol, test, baslik, aciklama, id, aktif, betikler = [], ust, govde, kok, dil, diller, karsi, dosyaAdi, altBilgiYok }) {
   const js = ["dil", "site", ...betikler].map((ad) => `<script src="${kok}${surumlu(`assets/js/${ad}.js`)}" defer></script>`).join("\n");
   const html = `<!DOCTYPE html>
@@ -449,7 +457,7 @@ ${diller}
 <link rel="icon" type="image/png" sizes="32x32" href="${kok}assets/img/ikon/ikon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="${kok}assets/img/ikon/ikon-512.png">
 <link rel="apple-touch-icon" href="${kok}assets/img/ikon/ikon-180.png">
-<meta property="og:image" content="https://furkanbozyigit.github.io/assets/img/paylasim.jpg">
+<meta property="og:image" content="https://furkanbozyigit.github.io/${paylasimKarti(yol, dil)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -463,7 +471,7 @@ ${menu(kok, aktif, id === "ana")}
 <main>
 ${govde(kok).trim()}
 </main>
-${altBilgiYok ? "" : altBilgi(kok, aktif)}
+${altBilgiYok ? "" : YUKARI_OK + "\n" + altBilgi(kok, aktif)}
 </body>
 </html>
 `;
@@ -472,6 +480,10 @@ ${altBilgiYok ? "" : altBilgi(kok, aktif)}
   writeFileSync(dosya, webpla(dil === "en" ? ingilizceYap(html, kok) : html));
   console.log("yazıldı:", dosyaAdi || join(dil === "en" ? "en" : "", yol, "index.html"));
 }
+
+// Uzun sayfalarda sağ altta beliren yukarı oku (ne zaman görüneceğine site.js karar verir)
+const YUKARI_OK =
+  '<button class="yukari-ok" type="button"><svg width="16" height="34" viewBox="0 0 16 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 33V1.5M1.5 8 8 1.5 14.5 8"/></svg><span class="gizli">Yukarı çık</span></button>';
 
 // Telefonu eğince katmanların kaymasını başlatan düğme (yalnızca telefonda görünür)
 const DERINLIK_DUGMESI =

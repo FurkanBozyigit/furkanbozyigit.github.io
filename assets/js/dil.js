@@ -254,6 +254,21 @@
     // Bana ulaş
     "Bir projen mi var?": "Have a project?",
     "Bana ArtStation ya da e-posta üzerinden ulaşabilirsin.": "You can reach me through ArtStation or email.",
+    // Arama sonuçlarında ve paylaşım kartlarında görünen açıklamalar
+    "Yukarı çık": "Back to top",
+    "Oyunlar, kapaklar ve kişisel projeler için çizilmiş ortamlar, karakterler ve süreç çalışmaları.": "Environments, characters and process work drawn for games, covers and personal projects.",
+    "Caravania: piksel bir ticaret oyunu. Fragman, yürüyen kervan, tüccar odası ve gece kampı.": "Caravania: a pixel art trading game. Trailer, travelling caravan, merchant room and night camp.",
+    "Furkan Taha Bozyiğit ile ArtStation ya da e-posta üzerinden iletişim.": "Get in touch with Furkan Taha Bozyiğit through ArtStation or email.",
+    "Mikatia: elle çizilmiş bir 2D aksiyon macera oyunu.": "Mikatia: a hand-drawn 2D action adventure game.",
+    "2D oyun sanatçısı ve konsept artist Furkan Taha Bozyiğit’in portfolyosu: ortamlar, karakterler ve geliştirilen oyunlar Mikatia ile Caravania.": "Portfolio of 2D game artist and concept artist Furkan Taha Bozyiğit: environments, characters and two games in development, Mikatia and Caravania.",
+    "Suncrest Castle – vadide bir kale": "Suncrest Castle: a castle in the valley",
+    "Asheswatch: dumanlı tepede karanlık kale": "Asheswatch: a dark castle on a smoky hill",
+    "Two Cavalry: tepedeki kale ve iki atlı": "Two Cavalry: a hilltop castle and two riders",
+    "Deer in the Mist: sisli ormanda dereden su içen geyik ve yavrusu": "Deer in the Mist: a deer and her fawn drinking from a stream in a misty forest",
+    "Dragon Waterfall: şelaleler arasında uçan ejderha": "Dragon Waterfall: a dragon flying among waterfalls",
+    "Fallen Guardian: ayı postlu kanatlı şövalye": "Fallen Guardian: a winged knight in a bear pelt",
+    "Desert Environment: çölde yüklü bir deve": "Desert Environment: a loaded camel in the desert",
+    "Pluvia Cover Art: mağarada fenerli sarı pelerinli karakter": "Pluvia Cover Art: a character in a yellow cloak with a lantern in a cave",
   };
 
   const ANAHTAR = "ftb-dil";

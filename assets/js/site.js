@@ -531,6 +531,70 @@
       scrollTo({ top: anaKapak.offsetHeight, behavior: azHareket ? "auto" : "smooth" });
     });
 
+  /* ---------- Yukarı oku ---------- */
+
+  // Bir buçuk ekrana yakın inilince sağ altta belirir. Telefonda kaydırma sürerken gizlenir, durunca geri gelir.
+  const yukariOk = document.querySelector(".yukari-ok");
+  if (yukariOk) {
+    let durdu = 0;
+    let sonRenk = 0;
+    // Altındaki bölüm koyuysa ya da resimse beyaz, açıksa siyah
+    const renk = () => {
+      sonRenk = performance.now();
+      const r = yukariOk.getBoundingClientRect();
+      let beyaz = false;
+      for (const el of document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)) {
+        if (yukariOk.contains(el)) continue;
+        if (el.tagName === "IMG" && el.closest(".kart, .eskiz, .ana-gorsel")) {
+          beyaz = true;
+          break;
+        }
+        const m = getComputedStyle(el).backgroundColor.match(/rgba?\(([^)]+)\)/);
+        const p = m ? m[1].split(",").map(parseFloat) : null;
+        if (!p || (p.length > 3 && p[3] <= 0.5)) continue;
+        beyaz = (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255 < 0.45;
+        break;
+      }
+      yukariOk.classList.toggle("beyaz", beyaz);
+    };
+    const bak = () => {
+      const goster = scrollY > innerHeight * 1.25;
+      if (goster && (telefon.matches ? !yukariOk.classList.contains("gorunur") : performance.now() - sonRenk > 90)) renk();
+      yukariOk.classList.toggle("gorunur", goster);
+    };
+    addEventListener(
+      "scroll",
+      () => {
+        if (telefon.matches) yukariOk.classList.remove("gorunur");
+        else bak();
+        clearTimeout(durdu);
+        durdu = setTimeout(() => {
+          sonRenk = -1000;
+          bak();
+        }, telefon.matches ? 450 : 120);
+      },
+      { passive: true }
+    );
+    bak();
+    yukariOk.addEventListener("click", () => {
+      yukariOk.blur();
+      scrollTo({ top: 0, behavior: azHareket ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- Ziyaret sayacı ---------- */
+
+  // GoatCounter (ücretsiz, çerez kullanmaz). SAYAC: hesaptaki "Account name"; boşsa hiçbir şey sayılmaz ve gönderilmez.
+  // Yalnızca yayındaki sitede çalışır; bilgisayardan açılan kopya, /testN-…/ sayfaları ve 404 sayılmaz.
+  const SAYAC = "";
+  if (SAYAC && location.hostname === "furkanbozyigit.github.io" && !document.querySelector('meta[name="robots"][content="noindex"]')) {
+    const s = document.createElement("script");
+    s.dataset.goatcounter = `https://${SAYAC}.goatcounter.com/count`;
+    s.async = true;
+    s.src = kok + "assets/js/sayac.js";
+    document.head.appendChild(s);
+  }
+
   /* ---------- Fare parallax'ı ---------- */
 
   const darEkran = matchMedia("(max-width: 1199px)");
