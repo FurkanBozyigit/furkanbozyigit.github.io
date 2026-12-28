@@ -446,6 +446,9 @@ function sayfaYaz({ yol, test, baslik, aciklama, id, aktif, betikler = [], ust, 
 <meta property="og:url" content="https://furkanbozyigit.github.io/${dil === "en" ? "en/" : ""}${yol ? yol.replace(/\/?$/, "/") : ""}">
 <link rel="canonical" href="https://furkanbozyigit.github.io/${dil === "en" ? "en/" : ""}${yol ? yol.replace(/\/?$/, "/") : ""}">
 ${diller}
+<link rel="icon" type="image/png" sizes="32x32" href="${kok}assets/img/ikon/ikon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="${kok}assets/img/ikon/ikon-512.png">
+<link rel="apple-touch-icon" href="${kok}assets/img/ikon/ikon-180.png">
 <meta property="og:image" content="https://furkanbozyigit.github.io/assets/img/paylasim.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

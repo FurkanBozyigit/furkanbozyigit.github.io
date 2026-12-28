@@ -1598,6 +1598,13 @@ body[data-sayfa="caravania"] .menu {
   color: inherit;
 }
 
+/* Bilgisayarda giriş yazısı kayalık kemere varmadan biter */
+@media (min-width: 810px) {
+  #caravania-sayfa .car-sahne__yazi .y-govde {
+    max-width: 470px;
+  }
+}
+
 .car-tuval {
   width: 100%;
   flex: none;
@@ -2432,7 +2439,8 @@ body,
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.18);
     transition: opacity 0.3s ease, transform 0.3s ease;
   }
-  .duzen.gizli {
+  .duzen.gizli,
+  .duzen.kayiyor {
     opacity: 0;
     transform: translateY(16px);
     pointer-events: none;

@@ -90,6 +90,19 @@
     if (duzen && alt && "IntersectionObserver" in window) {
       new IntersectionObserver((k) => duzen.classList.toggle("gizli", k[0].isIntersecting), { threshold: 0.05 }).observe(alt);
     }
+    // Kaydırırken eser isimlerinin üstünü kapatmasın: kaydırma sürerken gizlenir, durunca geri gelir
+    if (duzen) {
+      let durdu = 0;
+      addEventListener(
+        "scroll",
+        () => {
+          duzen.classList.add("kayiyor");
+          clearTimeout(durdu);
+          durdu = setTimeout(() => duzen.classList.remove("kayiyor"), 450);
+        },
+        { passive: true }
+      );
+    }
     dugmeler.forEach((d) =>
       d.addEventListener("click", () => {
         sec(d.dataset.duzen);
