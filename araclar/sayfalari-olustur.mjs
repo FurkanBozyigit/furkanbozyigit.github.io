@@ -480,7 +480,7 @@ const DERINLIK_DUGMESI =
 /* ---------- Ana sayfa ---------- */
 
 // Ana sayfa kapağı: katmanlı orman, geyikler, ateş böcekleri. 404 sayfası da aynısını kullanır.
-function kapak(kok, { ust, baslik, ipucu }) {
+function kapak(kok, { ust, baslik, ipucu, geyik = true }) {
   const resim = (ad, ek = "") => {
     const [x, y, en, boy] = KAPAK_TELEFON[ad];
     return `<picture><source media="${TELEFON}" srcset="${kok}assets/img/kapak/${ad.replace(".", "-telefon.")}"><img class="katman__resim${ek}" style="--kx:${x};--ky:${y};--kg:${en};--kb:${boy}" src="${kok}assets/img/kapak/${ad}" alt="" decoding="async"></picture>`;
@@ -498,11 +498,11 @@ function kapak(kok, { ust, baslik, ipucu }) {
   </div>
   <div class="katman" data-derinlik="120">${resim("5-on-sol.webp", " kapak__on-sol")}</div>
   <div class="katman" data-derinlik="130">${resim("6-on-sag.webp")}</div>
-  <div class="katman" data-derinlik="80">
+  ${geyik ? `<div class="katman" data-derinlik="80">
     ${resim("4-geyik-govde.webp")}
     <div class="geyik-kafa geyik-kafa--anne" data-pivot="0.5334,0.5778">${resim("4a-anne-bas.webp")}${resim("4c-anne-goz.webp", " anne-goz")}</div>
     <div class="geyik-kafa geyik-kafa--yavru" data-pivot="0.4254,0.7398">${resim("4b-yavru-bas.webp")}</div>
-  </div>
+  </div>` : ""}
   ${DERINLIK_DUGMESI}
   <div class="kapak__ipucu" aria-hidden="true">${ipucu}<span class="ipucu-cizgi"></span></div>
 </header>`;
@@ -537,7 +537,7 @@ sayfa({
 /* ---------- 404: yanlış adres ---------- */
 
 // GitHub Pages olmayan her adreste kökteki 404.html'i gösterir; adres derinliği bilinmediği için yollar kökten (/) başlar.
-// Kapak ana sayfanınkiyle aynı; 404'e basınca PORTFOLYO gibi büyüyüp ana sayfaya geçer. Ses açıkken cırcır böcekleri de öter (site.js).
+// Kapak ana sayfanınkiyle aynı ama geyiksiz; 404'e basınca PORTFOLYO gibi büyüyüp ana sayfaya geçer. Ses açıkken cırcır böcekleri de öter (site.js).
 if (EPOSTA)
   sayfaYaz({
     dosyaAdi: "404.html",
@@ -555,6 +555,7 @@ if (EPOSTA)
     govde: (kok) =>
       kapak(kok, {
         ust: "Kayboldun. Bu yol ormanda bir yere çıkmıyor.",
+        geyik: false,
         baslik: `<a href="${kok}" data-gecis="portfolio" aria-label="Ana sayfaya dön"><span class="baslik-ust">404</span></a>`,
         ipucu: '<span class="yalniz-genis">Ana sayfaya dönmek için 404\'e tıkla</span><span class="yalniz-telefon">Dönmek için 404\'e dokun</span>',
       }),
