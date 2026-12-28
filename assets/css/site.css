@@ -591,6 +591,14 @@ body[data-sayfa="caravania"] .menu {
   transition: color 0.35s;
 }
 
+/* 404 sayfası: üç rakam PORTFOLYO kadar yer kaplasın, geyiğin üstünde okunsun */
+body[data-sayfa="yok"] .kapak__yazi {
+  top: 40%;
+}
+body[data-sayfa="yok"] .kapak__baslik {
+  font-size: 240px;
+}
+
 /* Yalnızca fareyle: dokunmatikte geri dönünce yazı soluk kalıyordu */
 @media (hover: hover) {
   .kapak__baslik a:hover {
@@ -2288,6 +2296,22 @@ body,
   .baslik-alt {
     margin-top: 0.15em;
     font-size: 25.2vw;
+  }
+  body[data-sayfa="yok"] .kapak__baslik {
+    font-size: inherit;
+  }
+  body[data-sayfa="yok"] .baslik-ust {
+    font-size: 36vw;
+  }
+  body[data-sayfa="yok"] .kapak__yazi {
+    left: 50%;
+    width: 88vw;
+    transform: translateX(-50%);
+    align-items: center;
+  }
+  body[data-sayfa="yok"] .kapak__ust-satir {
+    white-space: normal;
+    padding: 0;
   }
   .kapak__derinlik {
     position: absolute;

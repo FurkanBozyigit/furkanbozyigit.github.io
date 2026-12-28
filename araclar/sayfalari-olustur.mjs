@@ -294,7 +294,7 @@ const ILK_BETIK = `<script>
   var p = document.createElement("div");
   p.id = "gecis-perdesi";
   p.setAttribute("aria-hidden", "true");
-  if (!a && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (!a && document.body.getAttribute("data-sayfa") !== "yok" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.body.insertAdjacentHTML("afterbegin", '<div class="acilis" id="acilis" aria-hidden="true"><div class="acilis__panel"><div class="acilis__yazi" lang="en">Welcome</div><div class="acilis__bar"><div class="acilis__dolum"></div></div></div></div>');
   } else if (g) {
     p.style.background = g.renk;
@@ -418,7 +418,7 @@ function sayfa(ayar) {
   sayfaYaz({ ...ayar, kok: "../".repeat(derin + 1), dil: "en", diller, karsi: "../".repeat(derin + 1) + yolBas + "index.html" });
 }
 
-function sayfaYaz({ yol, test, baslik, aciklama, id, aktif, betikler = [], ust, govde, kok, dil, diller, karsi }) {
+function sayfaYaz({ yol, test, baslik, aciklama, id, aktif, betikler = [], ust, govde, kok, dil, diller, karsi, dosyaAdi }) {
   const js = ["dil", "site", ...betikler].map((ad) => `<script src="${kok}${surumlu(`assets/js/${ad}.js`)}" defer></script>`).join("\n");
   const html = `<!DOCTYPE html>
 <html lang="tr">
@@ -467,10 +467,10 @@ ${altBilgi(kok, aktif)}
 </body>
 </html>
 `;
-  const dosya = join(KOK, dil === "en" ? "en" : "", yol, "index.html");
+  const dosya = dosyaAdi ? join(KOK, dosyaAdi) : join(KOK, dil === "en" ? "en" : "", yol, "index.html");
   mkdirSync(dirname(dosya), { recursive: true });
   writeFileSync(dosya, webpla(dil === "en" ? ingilizceYap(html, kok) : html));
-  console.log("yazıldı:", join(dil === "en" ? "en" : "", yol, "index.html"));
+  console.log("yazıldı:", dosyaAdi || join(dil === "en" ? "en" : "", yol, "index.html"));
 }
 
 // Telefonu eğince katmanların kaymasını başlatan düğme (yalnızca telefonda görünür)
@@ -479,27 +479,21 @@ const DERINLIK_DUGMESI =
 
 /* ---------- Ana sayfa ---------- */
 
-sayfa({
-  yol: "",
-  id: "ana",
-  ust: "#213033",
-  aktif: "",
-  baslik: `${ISIM} · 2D Game Art & Illustration`,
-  aciklama: `2D oyun sanatçısı ve konsept artist ${ISIM}’in portfolyosu: ortamlar, karakterler ve geliştirilen oyunlar Mikatia ile Caravania.`,
-  govde: (kok) => {
-    const resim = (ad, ek = "") => {
-      const [x, y, en, boy] = KAPAK_TELEFON[ad];
-      return `<picture><source media="${TELEFON}" srcset="${kok}assets/img/kapak/${ad.replace(".", "-telefon.")}"><img class="katman__resim${ek}" style="--kx:${x};--ky:${y};--kg:${en};--kb:${boy}" src="${kok}assets/img/kapak/${ad}" alt="" decoding="async"></picture>`;
-    };
-    return `<header class="kapak" id="ana-sayfa">
+// Ana sayfa kapağı: katmanlı orman, geyikler, ateş böcekleri. 404 sayfası da aynısını kullanır.
+function kapak(kok, { ust, baslik, ipucu }) {
+  const resim = (ad, ek = "") => {
+    const [x, y, en, boy] = KAPAK_TELEFON[ad];
+    return `<picture><source media="${TELEFON}" srcset="${kok}assets/img/kapak/${ad.replace(".", "-telefon.")}"><img class="katman__resim${ek}" style="--kx:${x};--ky:${y};--kg:${en};--kb:${boy}" src="${kok}assets/img/kapak/${ad}" alt="" decoding="async"></picture>`;
+  };
+  return `<header class="kapak" id="ana-sayfa">
   <div class="katman" data-derinlik="24">${resim("1-arka.jpg")}</div>
   <div class="katman kapak__sis"></div>
   <div class="katman" data-derinlik="60">${resim("3-kiyi.webp")}</div>
   <div class="katman" data-derinlik="44">${isiklar(26, 4.5, 1, 8, 62, 3)}</div>
   <div class="katman kapak__yazi-katmani" data-derinlik="44" data-solma>
     <div class="kapak__yazi">
-      <p class="kapak__ust-satir">2D Oyun Çizimi &amp; İllüstrasyonlar</p>
-      <h1 class="y-kapak kapak__baslik"><a href="${kok}konsept-art/index.html" data-gecis="portfolio"><span class="baslik-ust">Port</span><span class="baslik-alt">folyo</span></a></h1>
+      <p class="kapak__ust-satir">${ust}</p>
+      <h1 class="y-kapak kapak__baslik">${baslik}</h1>
     </div>
   </div>
   <div class="katman" data-derinlik="120">${resim("5-on-sol.webp", " kapak__on-sol")}</div>
@@ -510,8 +504,22 @@ sayfa({
     <div class="geyik-kafa geyik-kafa--yavru" data-pivot="0.4254,0.7398">${resim("4b-yavru-bas.webp")}</div>
   </div>
   ${DERINLIK_DUGMESI}
-  <div class="kapak__ipucu" aria-hidden="true"><span class="yalniz-genis">Aşağı kaydır</span><span class="yalniz-telefon">Dokun veya aşağı kaydır</span><span class="ipucu-cizgi"></span></div>
-</header>
+  <div class="kapak__ipucu" aria-hidden="true">${ipucu}<span class="ipucu-cizgi"></span></div>
+</header>`;
+}
+
+sayfa({
+  yol: "",
+  id: "ana",
+  ust: "#213033",
+  aktif: "",
+  baslik: `${ISIM} · 2D Game Art & Illustration`,
+  aciklama: `2D oyun sanatçısı ve konsept artist ${ISIM}’in portfolyosu: ortamlar, karakterler ve geliştirilen oyunlar Mikatia ile Caravania.`,
+  govde: (kok) => `${kapak(kok, {
+    ust: "2D Oyun Çizimi &amp; İllüstrasyonlar",
+    baslik: `<a href="${kok}konsept-art/index.html" data-gecis="portfolio"><span class="baslik-ust">Port</span><span class="baslik-alt">folyo</span></a>`,
+    ipucu: '<span class="yalniz-genis">Aşağı kaydır</span><span class="yalniz-telefon">Dokun veya aşağı kaydır</span>',
+  })}
 
 <section class="sanatci" id="hakkimda-bolum" aria-labelledby="sanatci-baslik">
   <div class="sanatci__cizgi" aria-hidden="true"></div>
@@ -523,9 +531,34 @@ sayfa({
     </div>
     <img class="sanatci__portre" src="${kok}assets/img/ana/portre.png" srcset="${kok}assets/img/ana/portre-720.png 720w, ${kok}assets/img/ana/portre.png 1348w" sizes="(max-width: 809px) 200px, 1348px" width="480" height="480" alt="${ISIM} otoportresi" data-suzul="14,1.2">
   </div>
-</section>`;
-  },
+</section>`,
 });
+
+/* ---------- 404: yanlış adres ---------- */
+
+// GitHub Pages olmayan her adreste kökteki 404.html'i gösterir; adres derinliği bilinmediği için yollar kökten (/) başlar.
+// Kapak ana sayfanınkiyle aynı; 404'e basınca PORTFOLYO gibi büyüyüp ana sayfaya geçer. Ses açıkken cırcır böcekleri de öter (site.js).
+if (EPOSTA)
+  sayfaYaz({
+    dosyaAdi: "404.html",
+    yol: "",
+    test: true,
+    id: "yok",
+    ust: "#213033",
+    aktif: "",
+    baslik: `Sayfa bulunamadı · ${ISIM}`,
+    aciklama: "Bu adreste bir sayfa yok.",
+    kok: "/",
+    dil: "tr",
+    diller: "",
+    karsi: "/en/index.html",
+    govde: (kok) =>
+      kapak(kok, {
+        ust: "Kayboldun. Bu yol ormanda bir yere çıkmıyor.",
+        baslik: `<a href="${kok}" data-gecis="portfolio" aria-label="Ana sayfaya dön"><span class="baslik-ust">404</span></a>`,
+        ipucu: '<span class="yalniz-genis">Ana sayfaya dönmek için 404\'e tıkla</span><span class="yalniz-telefon">Dönmek için 404\'e dokun</span>',
+      }),
+  });
 
 /* ---------- Galeri ---------- */
 

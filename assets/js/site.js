@@ -1348,7 +1348,9 @@
 
   const sesDugmesi = document.querySelector(".ses-dugmesi");
   if (sesDugmesi) {
-    const SESLER = { orman: 0.6, dere: 0.5, kuslar: 0.35, muzik: 0.5 };
+    // 404 sayfasında ormana cırcır böcekleri eklenir
+    const SESLER = { "site/orman": 0.6, "site/dere": 0.5, "site/kuslar": 0.35, "site/muzik": 0.5 };
+    if (document.body.dataset.sayfa === "yok") Object.assign(SESLER, { "site/kuslar": 0.12, "kamp/bocek": 0.9 });
     const SEVIYE = 0.1;
     const EN_AZ = 0.15;
     const kayit = (ad, deger) => {
@@ -1376,7 +1378,7 @@
       if (!kayit("ftb-ses-basi")) kayit("ftb-ses-basi", String(Date.now()));
       const basi = +kayit("ftb-ses-basi") || Date.now();
       for (const ad in SESLER)
-        FTB.sesOku(kok + "assets/ses/site/" + ad + ".mp3")
+        FTB.sesOku(kok + "assets/ses/" + ad + ".mp3")
           .then((v) => ctx.decodeAudioData(v))
           .then((b) => {
             const s = ctx.createBufferSource();
