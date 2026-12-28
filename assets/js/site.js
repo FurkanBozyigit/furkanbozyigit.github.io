@@ -220,7 +220,14 @@
       if (gecisSuruyor) return;
       gecisSuruyor = true;
       depo.sil("ftb-acilis-goruldu");
-      gec(new URL(yazi.href), { renk: "#fff" }, 260);
+      // Beyaz perde aşağıdan yukarı çıkar, ekranı kaplayınca ana sayfaya geçilir
+      kaydet({ renk: "#fff" });
+      perde.style.background = "#fff";
+      perde.style.pointerEvents = "auto";
+      perde.style.opacity = "1";
+      const SURE = 650;
+      perde.animate([{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: SURE, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" });
+      setTimeout(() => depo.git(new URL(yazi.href).href), SURE + 30);
     };
     addEventListener("wheel", (e) => e.deltaY > 8 && eveDon(), { passive: true });
     addEventListener("keydown", (e) => ["ArrowDown", "PageDown", "End", " "].includes(e.key) && eveDon());
