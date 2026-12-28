@@ -255,7 +255,6 @@
     "Bir projen mi var?": "Have a project?",
     "Bana ArtStation ya da e-posta üzerinden ulaşabilirsin.": "You can reach me through ArtStation or email.",
     // Arama sonuçlarında ve paylaşım kartlarında görünen açıklamalar
-    "Yukarı çık": "Back to top",
     "Oyunlar, kapaklar ve kişisel projeler için çizilmiş ortamlar, karakterler ve süreç çalışmaları.": "Environments, characters and process work drawn for games, covers and personal projects.",
     "Caravania: piksel bir ticaret oyunu. Fragman, yürüyen kervan, tüccar odası ve gece kampı.": "Caravania: a pixel art trading game. Trailer, travelling caravan, merchant room and night camp.",
     "Furkan Taha Bozyiğit ile ArtStation ya da e-posta üzerinden iletişim.": "Get in touch with Furkan Taha Bozyiğit through ArtStation or email.",

@@ -471,7 +471,7 @@ ${menu(kok, aktif, id === "ana")}
 <main>
 ${govde(kok).trim()}
 </main>
-${altBilgiYok ? "" : YUKARI_OK + "\n" + altBilgi(kok, aktif)}
+${altBilgiYok ? "" : altBilgi(kok, aktif)}
 </body>
 </html>
 `;
@@ -480,10 +480,6 @@ ${altBilgiYok ? "" : YUKARI_OK + "\n" + altBilgi(kok, aktif)}
   writeFileSync(dosya, webpla(dil === "en" ? ingilizceYap(html, kok) : html));
   console.log("yazıldı:", dosyaAdi || join(dil === "en" ? "en" : "", yol, "index.html"));
 }
-
-// Uzun sayfalarda beliren yukarı oku (ne zaman görüneceğine site.js karar verir)
-const YUKARI_OK =
-  '<button class="yukari-ok" type="button"><svg width="16" height="34" viewBox="0 0 16 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 33V1.5M1.5 8 8 1.5 14.5 8"/></svg><span class="gizli">Yukarı çık</span></button>';
 
 // Telefonu eğince katmanların kaymasını başlatan düğme (yalnızca telefonda görünür)
 const DERINLIK_DUGMESI =

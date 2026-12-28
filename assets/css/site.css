@@ -2444,54 +2444,6 @@ body,
   }
 }
 
-/* Yukarı oku: uzun sayfalarda üst ortada, menü satırının altında; kutusu yok, rengini altındaki bölüme göre alır (site.js) */
-.yukari-ok {
-  --isik: 255, 255, 255; /* site.js altındaki bölümün rengini yazar */
-  position: fixed;
-  z-index: 900;
-  top: 58px;
-  left: calc(50% - 22px);
-  width: 44px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  color: #111;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-12px);
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
-}
-/* Yazının üstüne denk gelince de okunsun: okun arkasında kenarı olmayan yumuşak bir ışık */
-.yukari-ok::before {
-  content: "";
-  position: absolute;
-  inset: -12px -18px;
-  background: radial-gradient(closest-side, rgba(var(--isik), 0.92) 25%, rgba(var(--isik), 0.6) 55%, rgba(var(--isik), 0));
-  pointer-events: none;
-}
-.yukari-ok.gorunur {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-}
-.yukari-ok.beyaz {
-  color: #fff;
-}
-.yukari-ok svg {
-  position: relative;
-  transition: translate 0.4s var(--yumusak);
-}
-@media (hover: hover) {
-  .yukari-ok:hover svg {
-    translate: 0 -5px;
-  }
-}
-@media (max-width: 809px) {
-  .yukari-ok {
-    top: calc(62px + env(safe-area-inset-top, 0px));
-  }
-}
-
 /* Galeri: telefonda ikili ızgara / tekli düzen seçici */
 .duzen {
   display: none;
