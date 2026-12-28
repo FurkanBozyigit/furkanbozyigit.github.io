@@ -418,7 +418,7 @@ function sayfa(ayar) {
   sayfaYaz({ ...ayar, kok: "../".repeat(derin + 1), dil: "en", diller, karsi: "../".repeat(derin + 1) + yolBas + "index.html" });
 }
 
-function sayfaYaz({ yol, test, baslik, aciklama, id, aktif, betikler = [], ust, govde, kok, dil, diller, karsi, dosyaAdi }) {
+function sayfaYaz({ yol, test, baslik, aciklama, id, aktif, betikler = [], ust, govde, kok, dil, diller, karsi, dosyaAdi, altBilgiYok }) {
   const js = ["dil", "site", ...betikler].map((ad) => `<script src="${kok}${surumlu(`assets/js/${ad}.js`)}" defer></script>`).join("\n");
   const html = `<!DOCTYPE html>
 <html lang="tr">
@@ -463,7 +463,7 @@ ${menu(kok, aktif, id === "ana")}
 <main>
 ${govde(kok).trim()}
 </main>
-${altBilgi(kok, aktif)}
+${altBilgiYok ? "" : altBilgi(kok, aktif)}
 </body>
 </html>
 `;
@@ -537,10 +537,12 @@ sayfa({
 /* ---------- 404: yanlış adres ---------- */
 
 // GitHub Pages olmayan her adreste kökteki 404.html'i gösterir; adres derinliği bilinmediği için yollar kökten (/) başlar.
-// Kapak ana sayfanınkiyle aynı ama geyiksiz; 404'e basınca PORTFOLYO gibi büyüyüp ana sayfaya geçer. Ses açıkken cırcır böcekleri de öter (site.js).
+// Kapak ana sayfanınkiyle aynı ama geyiksiz; 404'e basınca PORTFOLYO gibi büyüyüp, aşağı kaydırınca beyaz perdeyle ana sayfaya geçer,
+// ana sayfa her seferinde "Welcome" açılışıyla gelir. Ses açıkken cırcır böcekleri de öter (site.js).
 if (EPOSTA)
   sayfaYaz({
     dosyaAdi: "404.html",
+    altBilgiYok: true, // aşağısı yok: kaydırınca ana sayfaya geçilir (site.js)
     yol: "",
     test: true,
     id: "yok",
@@ -557,7 +559,7 @@ if (EPOSTA)
         ust: "Kayboldun. Bu yol ormanda bir yere çıkmıyor.",
         geyik: false,
         baslik: `<a href="${kok}" data-gecis="portfolio" aria-label="Ana sayfaya dön"><span class="baslik-ust">404</span></a>`,
-        ipucu: '<span class="yalniz-genis">Ana sayfaya dönmek için 404\'e tıkla</span><span class="yalniz-telefon">Dönmek için 404\'e dokun</span>',
+        ipucu: '<span class="yalniz-genis">Aşağı kaydır</span><span class="yalniz-telefon">Dokun veya aşağı kaydır</span>',
       }),
   });
 

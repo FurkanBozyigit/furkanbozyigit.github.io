@@ -211,6 +211,27 @@
     gec(url, { renk: hedefRengi(url) });
   });
 
+  // 404: aşağı kaydırınca (telefonda kapağa dokununca da) beyaz perdeyle ana sayfaya geçilir.
+  // 404'e basınca da, aşağı kaydırınca da ana sayfa "Welcome" açılışıyla gelir: açılış görüldü bilgisi silinir.
+  if (document.body.dataset.sayfa === "yok") {
+    const yazi = document.querySelector(".kapak__baslik a");
+    yazi.addEventListener("click", () => depo.sil("ftb-acilis-goruldu"), true);
+    const eveDon = () => {
+      if (gecisSuruyor) return;
+      gecisSuruyor = true;
+      depo.sil("ftb-acilis-goruldu");
+      gec(new URL(yazi.href), { renk: "#fff" }, 260);
+    };
+    addEventListener("wheel", (e) => e.deltaY > 8 && eveDon(), { passive: true });
+    addEventListener("keydown", (e) => ["ArrowDown", "PageDown", "End", " "].includes(e.key) && eveDon());
+    let y0 = null;
+    addEventListener("touchstart", (e) => (y0 = e.touches[0].clientY), { passive: true });
+    addEventListener("touchmove", (e) => y0 !== null && y0 - e.touches[0].clientY > 40 && eveDon(), { passive: true });
+    document.querySelector(".kapak").addEventListener("click", (e) => {
+      if (telefon.matches && !e.target.closest("a, button")) eveDon();
+    });
+  }
+
   // PORTFOLIO: yazı biraz büyür, sonra ekranı doldururken beyaza geçilir
   function buyuyerekGec(a, url) {
     const katman = a.closest(".kapak__yazi-katmani");

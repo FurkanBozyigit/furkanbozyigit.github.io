@@ -595,6 +595,11 @@ body[data-sayfa="caravania"] .menu {
 body[data-sayfa="yok"] .kapak__yazi {
   top: 40%;
 }
+/* Aşağısı yok: kaydırma ana sayfaya götürür (site.js) */
+html:has(body[data-sayfa="yok"]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 body[data-sayfa="yok"] .kapak__baslik {
   font-size: 240px;
 }
