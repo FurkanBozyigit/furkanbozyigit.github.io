@@ -481,7 +481,7 @@ ${altBilgiYok ? "" : YUKARI_OK + "\n" + altBilgi(kok, aktif)}
   console.log("yazıldı:", dosyaAdi || join(dil === "en" ? "en" : "", yol, "index.html"));
 }
 
-// Uzun sayfalarda sağ altta beliren yukarı oku (ne zaman görüneceğine site.js karar verir)
+// Uzun sayfalarda beliren yukarı oku (ne zaman görüneceğine site.js karar verir)
 const YUKARI_OK =
   '<button class="yukari-ok" type="button"><svg width="16" height="34" viewBox="0 0 16 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 33V1.5M1.5 8 8 1.5 14.5 8"/></svg><span class="gizli">Yukarı çık</span></button>';
 

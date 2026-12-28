@@ -533,49 +533,43 @@
 
   /* ---------- Yukarı oku ---------- */
 
-  // Bir buçuk ekrana yakın inilince sağ altta belirir. Telefonda kaydırma sürerken gizlenir, durunca geri gelir.
+  // Bir ekrandan fazla inilince üst ortada belirir. Kaydırırken gizlidir, sayfa 1 saniye durunca çıkar.
   const yukariOk = document.querySelector(".yukari-ok");
   if (yukariOk) {
     let durdu = 0;
-    let sonRenk = 0;
-    // Altındaki bölüm koyuysa ya da resimse beyaz, açıksa siyah
-    const renk = () => {
-      sonRenk = performance.now();
-      const r = yukariOk.getBoundingClientRect();
-      let beyaz = false;
-      for (const el of document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)) {
-        if (yukariOk.contains(el)) continue;
-        if (el.tagName === "IMG" && el.closest(".kart, .eskiz, .ana-gorsel")) {
-          beyaz = true;
-          break;
-        }
+    const altindakiler = (x, y) => document.elementsFromPoint(x, y).filter((el) => !yukariOk.contains(el));
+    // Küçük bir düğmenin (Ragamaya silahları, sekmeler) üstüne denk gelirse çıkmaz, düğmeye basılabilsin
+    const dugmeUstunde = (r) =>
+      [[0.5, 0.5], [0, 0], [1, 0], [0, 1], [1, 1]].some(([x, y]) =>
+        altindakiler(r.left + r.width * x, r.top + r.height * y).some((el) => el.matches("button, input, textarea, [role=button]") && el.offsetHeight < 90)
+      );
+    // Altındaki bölümün rengi: ok koyuda ve resimde beyaz, açıkta siyahtır; arkasındaki ışık da bu renktedir
+    const zemin = (r) => {
+      for (const el of altindakiler(r.left + r.width / 2, r.top + r.height / 2)) {
+        if (el.tagName === "IMG" && el.closest(".kart, .eskiz, .ana-gorsel, .yakin, .eski")) return [16, 16, 20];
         const m = getComputedStyle(el).backgroundColor.match(/rgba?\(([^)]+)\)/);
         const p = m ? m[1].split(",").map(parseFloat) : null;
         if (!p || (p.length > 3 && p[3] <= 0.5)) continue;
-        beyaz = (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255 < 0.45;
-        break;
+        return p.slice(0, 3);
       }
-      yukariOk.classList.toggle("beyaz", beyaz);
+      return [255, 255, 255];
     };
     const bak = () => {
-      const goster = scrollY > innerHeight * 1.25;
-      if (goster && (telefon.matches ? !yukariOk.classList.contains("gorunur") : performance.now() - sonRenk > 90)) renk();
-      yukariOk.classList.toggle("gorunur", goster);
+      if (scrollY <= innerHeight * 1.25) return;
+      const r = yukariOk.getBoundingClientRect();
+      if (dugmeUstunde(r)) return;
+      const z = zemin(r);
+      yukariOk.style.setProperty("--isik", z.join(", "));
+      yukariOk.classList.toggle("beyaz", (0.2126 * z[0] + 0.7152 * z[1] + 0.0722 * z[2]) / 255 < 0.45);
+      yukariOk.classList.add("gorunur");
     };
-    addEventListener(
-      "scroll",
-      () => {
-        if (telefon.matches) yukariOk.classList.remove("gorunur");
-        else bak();
-        clearTimeout(durdu);
-        durdu = setTimeout(() => {
-          sonRenk = -1000;
-          bak();
-        }, telefon.matches ? 450 : 120);
-      },
-      { passive: true }
-    );
-    bak();
+    const bekle = () => {
+      yukariOk.classList.remove("gorunur");
+      clearTimeout(durdu);
+      durdu = setTimeout(bak, 1000);
+    };
+    addEventListener("scroll", bekle, { passive: true });
+    bekle();
     yukariOk.addEventListener("click", () => {
       yukariOk.blur();
       scrollTo({ top: 0, behavior: azHareket ? "auto" : "smooth" });
