@@ -20,7 +20,7 @@ const ARTSTATION = "https://www.artstation.com/yelyre_art";
 const EPOSTA = process.env.ILETISIM_EPOSTA ? `mailto:${process.env.ILETISIM_EPOSTA}` : "";
 
 // Galerideki sırayla. Her eserin görselleri assets/img/eserler/<slug>/ klasöründedir:
-//   kapak.jpg, yakin-1..3.jpg, katman-1.jpg (en arka) ve katman-2..4.webp (öne doğru), eski-1..2.jpg, once.jpg
+//   kapak.jpg, yakin-1..3.jpg, katman-1.jpg (en arka) ve katman-2..4.webp (öne doğru), eski-1..2.jpg, surec-1..2.jpg (yapım aşamaları), once.jpg
 // odak: telefonda dik kırpılan kapağın yatay odağı (%)
 // ust: kapağın üst kenarının rengi; telefonda saat ve pil satırı bu renge boyanır
 const ESERLER = [
@@ -55,6 +55,17 @@ const ESERLER = [
     alt: "Two Cavalry: tepedeki kale ve iki atlı",
     yakin: ["kale", "mızraklı süvari", "koşan atlı"],
     katman: ["gökyüzü", "kale ve tepe", "tarla, çit ve koşan atlı", "mızraklı süvari"],
+  },
+  {
+    baslik: "Dustwalker",
+    slug: "dustwalker",
+    odak: 50,
+    ust: "#684a37",
+    kategori: "Çevre",
+    alt: "Dustwalker: gün batımında tozlu çölde yürüyen dikenli dinozor",
+    yakin: ["dinozor", "kayalıklar ve batan güneş", "kuyruk ve toz bulutu"],
+    surec: ["zemin, kayalar ve ilk renkler", "ışık, sis ve dinozorun silueti"],
+    surgu: { once: "once.jpg", sonra: "kapak.jpg", onceAlt: "ilk aşama", sol: "İlk aşama", sag: "Son hali" },
   },
   {
     baslik: "Deer in The Mist",
@@ -683,6 +694,12 @@ function eserSayfasi(kok, e) {
     bolumler.push(`<div class="eskiler">
       <p class="y-etiket">Bu çalışma, daha önce çizdiğim bir görselin yeniden çizimi. Eski hali:</p>
       ${e.eski.map(([yil, a], i) => `<div class="eski"><div><img src="${g(`eski-${i + 1}.jpg`)}" alt="${k(a)}" loading="lazy"><span class="yil">${yil}</span></div></div>`).join("\n      ")}
+    </div>`);
+
+  if (e.surec)
+    bolumler.push(`<div class="eskiler eskiler--yan">
+      <p class="y-etiket">Yapım aşamaları</p>
+      ${e.surec.map((a, i) => `<div class="eski"><div><img src="${g(`surec-${i + 1}.jpg`)}" alt="${alt(a)}" loading="lazy"><span class="yil">${i + 1}. aşama</span></div></div>`).join("\n      ")}
     </div>`);
 
   if (e.surgu)

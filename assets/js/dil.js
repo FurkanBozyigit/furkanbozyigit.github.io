@@ -84,9 +84,13 @@
     "Shadersız": "Non Shader",
     "Gölgesiz": "Before shading",
     "Gölgeli": "Shaded",
+    "İlk aşama": "First stage",
+    "Son hali": "Final",
     "Kahverengi": "Brown",
     "Yeşil": "Green",
     "Mavi": "Blue",
+    "Sarı": "Yellow",
+    "Turuncu": "Orange",
 
     // Ragamaya
     "Yapım aşamaları": "Stages",
@@ -264,6 +268,7 @@
     "Asheswatch: dumanlı tepede karanlık kale": "Asheswatch: a dark castle on a smoky hill",
     "Two Cavalry: tepedeki kale ve iki atlı": "Two Cavalry: a hilltop castle and two riders",
     "Deer in the Mist: sisli ormanda dereden su içen geyik ve yavrusu": "Deer in the Mist: a deer and her fawn drinking from a stream in a misty forest",
+    "Dustwalker: gün batımında tozlu çölde yürüyen dikenli dinozor": "Dustwalker: a spiked dinosaur walking through a dusty desert at sunset",
     "Dragon Waterfall: şelaleler arasında uçan ejderha": "Dragon Waterfall: a dragon flying among waterfalls",
     "Fallen Guardian: ayı postlu kanatlı şövalye": "Fallen Guardian: a winged knight in a bear pelt",
     "Desert Environment: çölde yüklü bir deve": "Desert Environment: a loaded camel in the desert",

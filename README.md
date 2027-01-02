@@ -19,7 +19,7 @@ Klasördeki `index.html` dosyasına çift tıklaman yeterli. İnternet bağlant�
 
 ```
 index.html                 Ana sayfa (kapak + Ben Furkan)
-konsept-art/               Galeri, eskizler ve 9 eserin kendi sayfası
+konsept-art/               Galeri, eskizler ve 10 eserin kendi sayfası
 caravania/                 Caravania
 hakkimda/                  Bana ulaş (adres eski adıyla kaldı)
 mikatia/                   Boş sayfa, sonra eklenecek

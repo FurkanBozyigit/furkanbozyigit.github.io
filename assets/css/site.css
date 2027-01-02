@@ -1371,6 +1371,16 @@ body[data-sayfa="yok"] .kapak__baslik {
   gap: 20px;
 }
 
+/* Yapım aşamaları: iki resim yan yana */
+.eskiler--yan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.eskiler--yan > p {
+  grid-column: 1 / -1;
+}
+
 .eski > div {
   position: relative;
   aspect-ratio: 1.72;

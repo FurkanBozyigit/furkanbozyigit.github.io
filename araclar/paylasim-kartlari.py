@@ -15,6 +15,7 @@ ODAK = {
     "deer-in-the-mist": (0.5, 0.8),
     "desert-environment": (0.5, 0.75),
     "dragon-waterfall": (0.5, 0.3),
+    "dustwalker": (0.5, 0.7),
     "fallen-guardian": (0.5, 0.15),
     "mikatia-castle": (0.5, 0.75),
     "pluvia-cover-art": (0.5, 0.65),

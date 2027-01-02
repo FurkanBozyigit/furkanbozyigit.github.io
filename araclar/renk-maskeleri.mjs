@@ -114,6 +114,8 @@ async function hesapla({ kapak, katmanlar, elMaskeleri }) {
   });
 }
 
+// Hesaplanan renkler birbirine çok yakın çıkarsa düğmenin adı ve rengi elle verilir (Dustwalker: çizimin kendi paleti)
+const ELLE_RENK = { dustwalker: { Kahverengi: ["Kahverengi", "#553a2d"], Yeşil: ["Turuncu", "#a55e32"], Mavi: ["Sarı", "#ffb66c"] } };
 const DOSYA = { Kahverengi: "kahverengi", Yeşil: "yesil", Mavi: "mavi" };
 const tarayici = await chromium.launch();
 const sayfa = await tarayici.newPage();
@@ -125,9 +127,10 @@ for (const eser of readdirSync(ESERLER)) {
     katmanlar: [d("katman-1.jpg"), d("katman-2.webp"), d("katman-3.webp"), d("katman-4.webp")].filter(Boolean),
     elMaskeleri: Object.fromEntries(Object.entries(DOSYA).map(([g, ad]) => [g, d(`maske-${ad}.png`)])),
   });
-  renkler[eser] = sonuc.map(({ ad, renk, veri }) => {
+  renkler[eser] = sonuc.map(({ ad, renk: hesaplanan, veri }) => {
+    const [etiket, renk] = ELLE_RENK[eser]?.[ad] || [ad, hesaplanan];
     writeFileSync(join(ESERLER, eser, `renk-${DOSYA[ad]}.webp`), Buffer.from(veri, "base64"));
-    return { ad, renk, maske: `assets/img/eserler/${eser}/renk-${DOSYA[ad]}.webp` };
+    return { ad: etiket, renk, maske: `assets/img/eserler/${eser}/renk-${DOSYA[ad]}.webp` };
   });
   console.log(eser, sonuc.map((s) => s.renk).join(" "));
 }

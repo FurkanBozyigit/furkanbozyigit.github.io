@@ -67,6 +67,23 @@
       "maske": "assets/img/eserler/dragon-waterfall/renk-mavi.webp"
     }
   ],
+  "dustwalker": [
+    {
+      "ad": "Kahverengi",
+      "renk": "#553a2d",
+      "maske": "assets/img/eserler/dustwalker/renk-kahverengi.webp"
+    },
+    {
+      "ad": "Turuncu",
+      "renk": "#a55e32",
+      "maske": "assets/img/eserler/dustwalker/renk-yesil.webp"
+    },
+    {
+      "ad": "Sarı",
+      "renk": "#ffb66c",
+      "maske": "assets/img/eserler/dustwalker/renk-mavi.webp"
+    }
+  ],
   "fallen-guardian": [
     {
       "ad": "Kahverengi",
